@@ -1,0 +1,3111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GxG UI Kit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root {
+      /* Neutral foundation */
+      --neutral-0:   #FFFFFF;
+      --neutral-10:  #F9FAFB;
+      --neutral-20:  #E5E7EB;
+      --neutral-30:  #D1D5DB;
+      --neutral-40:  #B6BCC6;
+      --neutral-50:  #6B7280;
+      --neutral-60:  #4B5563;
+      --neutral-70:  #374151;
+      --neutral-80:  #1F2937;
+      --neutral-90:  #111827;
+      --neutral-100: #030712;
+
+      /* Brand accents */
+      --accent-pink:   #FF14B1;
+      --accent-violet: #C04DFF;
+      --accent-blue:   #0062FF;
+      --accent-aqua:   #24E0FF;
+      --accent-yellow: #E2E603;
+
+      /* Functional */
+      --error: #EF4444;
+      --success: #16A34A;
+
+      /* Semantic aliases */
+      --color-bg:            var(--neutral-0);
+      --color-surface:       var(--neutral-10);
+      --color-border:        var(--neutral-20);
+      --color-border-input:  var(--neutral-30);
+      --color-muted-display: var(--neutral-40);
+      --color-text-muted:    var(--neutral-50);
+      --color-text-secondary:var(--neutral-70);
+      --color-ink:           var(--neutral-100);
+
+      /* Typography */
+      --font: "Inter Tight", Arial, sans-serif;
+
+      /* Radius */
+      --radius-pill:     100px;
+      --radius-card:     20px;
+      --radius-floating: 8px;
+      --radius-input:    8px;
+
+      /* Spacing */
+      --space-1:  4px;
+      --space-2:  8px;
+      --space-3:  12px;
+      --space-4:  16px;
+      --space-6:  24px;
+      --space-8:  32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-14: 56px;
+      --space-16: 64px;
+      --space-18: 72px;
+      --space-20: 80px;
+
+      /* Container */
+      --container-max: 1440px;
+      --gutter: clamp(20px, 5vw, 72px);
+
+      /* Shadows */
+      --shadow-floating: 0 2px 16px rgba(16, 24, 40, 0.08), 0 4px 6px rgba(16, 24, 40, 0.03);
+
+      /* Motion */
+      --transition: opacity 0.2s;
+      --transition-border: border-color 0.15s;
+
+      /* Logo spectrum — 5 solid stripes, no blending. Order matches the SVG logo exactly. */
+      --logo-spectrum: linear-gradient(
+        90deg,
+        var(--accent-blue)   0%  20%,
+        var(--accent-violet) 20% 40%,
+        var(--accent-pink)   40% 60%,
+        var(--accent-aqua)   60% 80%,
+        var(--accent-yellow) 80% 100%
+      );
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+    body {
+      font-family: var(--font);
+      background: var(--color-bg);
+      color: var(--color-ink);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    img { max-width: 100%; display: block; }
+
+    /* ============================================================
+       LAYOUT UTILITIES
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    .section {
+      padding: var(--space-20) 0;
+    }
+
+    .section--large {
+      padding: 120px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-8);
+    }
+
+    .flex { display: flex; }
+    .flex-center { display: flex; align-items: center; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; }
+    .gap-2 { gap: var(--space-2); }
+    .gap-3 { gap: var(--space-3); }
+    .gap-4 { gap: var(--space-4); }
+    .gap-6 { gap: var(--space-6); }
+
+    /* ============================================================
+       UI KIT PAGE STYLES
+    ============================================================ */
+    .kit-page {
+      background: var(--neutral-10);
+      min-height: 100vh;
+    }
+
+    .kit-header {
+      background: var(--neutral-100);
+      padding: 24px var(--gutter);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .kit-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+
+    .kit-logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -0.02em;
+    }
+
+    .kit-logo span {
+      display: inline-block;
+      width: 100%;
+      height: 2px;
+      background: var(--logo-spectrum);
+      border-radius: 2px;
+      margin-top: 3px;
+    }
+
+    .kit-nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    .kit-nav a {
+      color: var(--neutral-40);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    .kit-nav a:hover { color: white; }
+
+    .kit-badge {
+      background: rgba(255,255,255,0.1);
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 100px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .kit-section {
+      background: white;
+      border-radius: 20px;
+      padding: 48px;
+      margin-bottom: 24px;
+    }
+
+    .kit-section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--neutral-50);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 32px;
+    }
+
+    .kit-divider {
+      height: 1px;
+      background: var(--neutral-20);
+      margin: 32px 0;
+    }
+
+    .kit-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--neutral-50);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .kit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .kit-row:last-child { margin-bottom: 0; }
+
+    .kit-token-name {
+      font-size: 11px;
+      color: var(--neutral-50);
+      font-family: monospace;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-pill);
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0.32px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+      border: 0.8px solid transparent;
+      text-decoration: none;
+    }
+
+    .btn:hover { opacity: 0.6; }
+    .btn:disabled { opacity: 0.3; cursor: not-allowed; pointer-events: none; }
+
+    /* Sizes */
+    .btn-lg {
+      font-size: 22px;
+      line-height: 1.3;
+      padding: 24px 48px;
+      min-height: 78px;
+    }
+
+    .btn-md {
+      padding: 16px 20px;
+      min-height: 58px;
+    }
+
+    .btn-sm {
+      padding: 12px 20px;
+      min-height: 50px;
+    }
+
+    /* Variants */
+    .btn-primary {
+      background: var(--color-ink);
+      color: white;
+      border-color: var(--color-ink);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--color-ink);
+      border-color: var(--color-ink);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-ink);
+      border-color: transparent;
+    }
+
+    .btn-ghost:hover { background: var(--neutral-10); opacity: 1; }
+
+    /* On dark */
+    .btn-primary-inverse {
+      background: white;
+      color: var(--color-ink);
+      border-color: white;
+    }
+
+    .btn-outline-inverse {
+      background: transparent;
+      color: white;
+      border-color: white;
+    }
+
+    /* Icon button */
+    .btn-icon {
+      padding: 12px 24px;
+      gap: 8px;
+    }
+
+    /* ============================================================
+       INPUTS
+    ============================================================ */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--neutral-70);
+      letter-spacing: 0.01em;
+    }
+
+    .input {
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--color-ink);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--neutral-30);
+      padding: 0 16px 16px;
+      letter-spacing: 0.02em;
+      outline: none;
+      transition: border-color 0.15s;
+      width: 100%;
+    }
+
+    .input::placeholder { color: var(--neutral-50); }
+    .input:focus { border-bottom-color: var(--color-ink); }
+    .input.error { border-bottom-color: var(--error); }
+
+    .input-helper {
+      font-size: 12px;
+      color: var(--neutral-50);
+    }
+
+    .input-error-msg {
+      font-size: 12px;
+      color: var(--error);
+    }
+
+    /* Bordered input variant */
+    .input-bordered {
+      border: 1px solid var(--neutral-30);
+      border-radius: var(--radius-input);
+      padding: 12px 16px;
+    }
+
+    .input-bordered:focus { border-color: var(--color-ink); }
+
+    /* ============================================================
+       CARDS
+    ============================================================ */
+    .card {
+      padding: 32px;
+      border: 1px solid var(--neutral-20);
+      border-radius: var(--radius-card);
+      background: transparent;
+      transition: border-color 0.15s;
+    }
+
+    .card:hover { border-color: var(--color-ink); }
+
+    .card-surface {
+      background: var(--neutral-0);
+      box-shadow: none;
+    }
+
+    .card-subtle {
+      background: var(--neutral-10);
+      border-color: var(--neutral-20);
+    }
+
+    .card-floating {
+      background: var(--neutral-0);
+      border: none;
+      border-radius: var(--radius-floating);
+      box-shadow: var(--shadow-floating);
+    }
+
+    /* Accent cards */
+    .card-pink   { background: var(--accent-pink);   border-color: transparent; color: var(--color-ink); }
+    .card-violet { background: var(--accent-violet); border-color: transparent; color: var(--color-ink); }
+    .card-blue   { background: var(--accent-blue);   border-color: transparent; color: white; }
+    .card-aqua   { background: var(--accent-aqua);   border-color: transparent; color: var(--color-ink); }
+    .card-yellow { background: var(--accent-yellow); border-color: transparent; color: var(--color-ink); }
+    .card-dark   { background: var(--neutral-100);   border-color: transparent; color: white; }
+
+    .card-title {
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .card-body {
+      font-size: 18px;
+      line-height: 26px;
+      color: var(--color-text-secondary);
+    }
+
+    .card-pink .card-body,
+    .card-violet .card-body,
+    .card-aqua .card-body,
+    .card-yellow .card-body { color: rgba(0,0,0,0.7); }
+
+    .card-blue .card-body,
+    .card-dark .card-body { color: rgba(255,255,255,0.7); }
+
+    /* ============================================================
+       TAGS & BADGES
+    ============================================================ */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 22px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--neutral-20);
+      background: var(--neutral-10);
+      color: var(--color-ink);
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .tag-success { background: #EAF8EE; border-color: #86EFAC; color: #16A34A; }
+    .tag-error   { background: #FEF2F2; border-color: #FCA5A5; color: #DC2626; }
+    .tag-warning { background: #FEFCE8; border-color: #FDE047; color: #CA8A04; }
+
+    /* Neutral grayscale tag variants */
+    .tag-white  { background: #FFFFFF;  border-color: var(--neutral-20); color: var(--color-ink); }
+    .tag-subtle { background: var(--neutral-10); border-color: var(--neutral-20); color: var(--neutral-60); }
+    .tag-mid    { background: var(--neutral-20); border-color: var(--neutral-30); color: var(--neutral-70); }
+    .tag-strong { background: var(--neutral-30); border-color: var(--neutral-40); color: var(--color-ink); }
+    .tag-dark   { background: var(--neutral-80); border-color: transparent; color: var(--neutral-20); }
+    .tag-black  { background: var(--color-ink);  border-color: transparent; color: #FFFFFF; }
+
+    /* ============================================================
+       TABS
+    ============================================================ */
+    .tabs {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      font-family: var(--font);
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 27px;
+      padding: 8px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--neutral-50);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab:hover { color: var(--color-ink); }
+
+    .tab.active {
+      background: var(--neutral-10);
+      border-color: var(--neutral-20);
+      color: var(--color-ink);
+    }
+
+    /* ============================================================
+       TYPOGRAPHY SCALE
+    ============================================================ */
+    .type-h1 {
+      font-size: 104px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--color-ink);
+    }
+
+    .type-h2 {
+      font-size: 72px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .type-h3 {
+      font-size: 64px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .type-h4 {
+      font-size: 56px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .type-h5 {
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .type-h6 {
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .type-xl {
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 33.6px;
+    }
+
+    .type-lg {
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 28.6px;
+    }
+
+    .type-md {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 27px;
+    }
+
+    .type-base {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+    }
+
+    .type-sm {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 21px;
+    }
+
+    .type-caption {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 18px;
+    }
+
+    .text-muted    { color: var(--neutral-40); }
+    .text-secondary { color: var(--neutral-70); }
+    .text-tertiary  { color: var(--neutral-50); }
+
+    /* ============================================================
+       HEADER COMPONENT
+    ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: white;
+      border-bottom: 1px solid var(--neutral-20);
+    }
+
+    .site-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    .site-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .site-logo-text {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-ink);
+    }
+
+    .site-logo-line {
+      height: 2px;
+      background: var(--logo-spectrum);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .site-nav a {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--neutral-70);
+      transition: color 0.15s;
+    }
+
+    .site-nav a:hover { color: var(--color-ink); }
+
+    .site-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    .hero {
+      background: var(--neutral-0);
+      padding: 120px 0 100px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--neutral-70);
+      margin-bottom: 24px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-headline {
+      font-size: 104px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--color-ink);
+      margin-bottom: 32px;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-headline .muted {
+      color: var(--neutral-40);
+    }
+
+    .hero-subline {
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 29px;
+      color: var(--neutral-70);
+      max-width: 600px;
+      margin: 0 auto 48px;
+    }
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    /* ============================================================
+       LOGO BAR
+    ============================================================ */
+    .logo-bar {
+      padding: 48px 0;
+      border-top: 1px solid var(--neutral-20);
+      border-bottom: 1px solid var(--neutral-20);
+      overflow: hidden;
+    }
+
+    .logo-bar-label {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--neutral-50);
+      margin-bottom: 32px;
+      letter-spacing: 0.03em;
+    }
+
+    .logo-bar-track {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 64px;
+      flex-wrap: wrap;
+    }
+
+    .logo-placeholder {
+      height: 28px;
+      width: 80px;
+      background: var(--neutral-20);
+      border-radius: 4px;
+      opacity: 0.6;
+    }
+
+    /* ============================================================
+       FEATURE GRID
+    ============================================================ */
+    .feature-grid {
+      padding: 80px 0;
+    }
+
+    .feature-grid-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 64px;
+    }
+
+    .feature-grid-eyebrow {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--neutral-50);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+
+    .feature-grid-title {
+      font-size: 56px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .feature-grid-desc {
+      font-size: 18px;
+      line-height: 26px;
+      color: var(--neutral-70);
+    }
+
+    .feature-card {
+      padding: 32px;
+      border: 1px solid var(--neutral-20);
+      border-radius: var(--radius-card);
+      transition: border-color 0.15s;
+    }
+
+    .feature-card:hover { border-color: var(--color-ink); }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--neutral-10);
+      border: 1px solid var(--neutral-20);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 20px;
+    }
+
+    .feature-title {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+
+    .feature-desc {
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--neutral-70);
+    }
+
+    /* ============================================================
+       ACCENT SECTION
+    ============================================================ */
+    .accent-section {
+      padding: 80px;
+      border-radius: var(--radius-card);
+      margin: 0 auto;
+    }
+
+    .accent-section.pink   { background: var(--accent-pink); }
+    .accent-section.violet { background: var(--accent-violet); }
+    .accent-section.blue   { background: var(--accent-blue); color: white; }
+    .accent-section.aqua   { background: var(--accent-aqua); }
+    .accent-section.yellow { background: var(--accent-yellow); }
+    .accent-section.dark   { background: var(--neutral-100); color: white; }
+
+    /* ============================================================
+       CTA SECTION
+    ============================================================ */
+    .cta-section {
+      background: var(--neutral-100);
+      padding: 100px 0;
+      text-align: center;
+      color: white;
+    }
+
+    .cta-title {
+      font-size: 72px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      color: white;
+    }
+
+    .cta-subtitle {
+      font-size: 22px;
+      line-height: 29px;
+      color: var(--neutral-40);
+      margin-bottom: 48px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ============================================================
+       TESTIMONIAL
+    ============================================================ */
+    .testimonial-card {
+      padding: 40px;
+      border: 1px solid var(--neutral-20);
+      border-radius: var(--radius-card);
+      background: white;
+    }
+
+    .testimonial-quote {
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 29px;
+      color: var(--color-ink);
+      margin-bottom: 32px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .testimonial-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--neutral-20);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .testimonial-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+
+    .testimonial-role {
+      font-size: 14px;
+      color: var(--neutral-50);
+    }
+
+    /* ============================================================
+       METRICS
+    ============================================================ */
+    .metric-card {
+      text-align: center;
+      padding: 40px 32px;
+      border: 1px solid var(--neutral-20);
+      border-radius: var(--radius-card);
+      background: white;
+    }
+
+    .metric-number {
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--color-ink);
+      margin-bottom: 8px;
+    }
+
+    .metric-label {
+      font-size: 16px;
+      color: var(--neutral-70);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .site-footer {
+      border-top: 1px solid var(--neutral-20);
+      padding: 64px 0;
+    }
+
+    .site-footer-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    .site-footer-top {
+      display: grid;
+      grid-template-columns: 200px repeat(3, 1fr);
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--neutral-50);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 15px;
+      color: var(--neutral-70);
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--color-ink); }
+
+    .site-footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 32px;
+      border-top: 1px solid var(--neutral-20);
+    }
+
+    .footer-legal {
+      font-size: 14px;
+      color: var(--neutral-50);
+    }
+
+    /* ============================================================
+       SPACING SWATCH
+    ============================================================ */
+    .space-swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+    }
+
+    .space-bar {
+      height: 16px;
+      background: var(--neutral-100);
+      border-radius: 2px;
+    }
+
+    /* ============================================================
+       COLOR SWATCH
+    ============================================================ */
+    .color-swatch {
+      width: 80px;
+      text-align: center;
+    }
+
+    .color-dot {
+      width: 80px;
+      height: 80px;
+      border-radius: 16px;
+      border: 1px solid var(--neutral-20);
+      margin-bottom: 8px;
+    }
+
+    .color-hex {
+      font-size: 11px;
+      font-family: monospace;
+      color: var(--neutral-50);
+    }
+
+    .color-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--neutral-70);
+      margin-bottom: 2px;
+    }
+
+    /* ============================================================
+       ELEVATION DEMO
+    ============================================================ */
+    .elevation-demo {
+      width: 120px;
+      height: 80px;
+      border-radius: 12px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--neutral-50);
+      text-align: center;
+    }
+
+    .elevation-flat    { border: 1px solid var(--neutral-20); }
+    .elevation-border  { border: 1px solid var(--neutral-30); }
+    .elevation-float   { box-shadow: var(--shadow-floating); border: none; }
+
+    /* ============================================================
+       SPECTRUM BADGE
+    ============================================================ */
+    .spectrum-bar {
+      height: 4px;
+      background: var(--logo-spectrum);
+    }
+
+    /* ============================================================
+       FORM EXAMPLE
+    ============================================================ */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 24px;
+    }
+
+    .form-full { grid-column: 1 / -1; }
+
+    /* ============================================================
+       PRICING CARD
+    ============================================================ */
+    .pricing-card {
+      padding: 40px 32px;
+      border: 1px solid var(--neutral-20);
+      border-radius: var(--radius-card);
+      background: white;
+    }
+
+    .pricing-card.featured {
+      background: var(--neutral-100);
+      color: white;
+      border-color: transparent;
+    }
+
+    .pricing-tier {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--neutral-50);
+      margin-bottom: 16px;
+    }
+
+    .pricing-card.featured .pricing-tier { color: var(--neutral-40); }
+
+    .pricing-price {
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .pricing-period {
+      font-size: 14px;
+      color: var(--neutral-50);
+      margin-bottom: 32px;
+    }
+
+    .pricing-card.featured .pricing-period { color: var(--neutral-40); }
+
+    .pricing-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .pricing-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--neutral-70);
+    }
+
+    .pricing-card.featured .pricing-features li { color: var(--neutral-40); }
+
+    .pricing-check {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--neutral-100);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pricing-card.featured .pricing-check { background: white; }
+
+    .pricing-check::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    .pricing-card.featured .pricing-check::after { background: var(--neutral-100); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 991px) {
+      :root { --gutter: 40px; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .site-footer-top { grid-template-columns: 1fr 1fr; }
+      .hero-headline { font-size: 72px; }
+      .kit-section { padding: 32px 24px; }
+    }
+
+    @media (max-width: 767px) {
+      :root { --gutter: 20px; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .hero-headline { font-size: 60px; }
+      .cta-title { font-size: 56px; }
+      .feature-grid-title { font-size: 40px; }
+      .site-footer-top { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .kit-nav { display: none; }
+      .accent-section { padding: 48px 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body class="kit-page">
+
+  <!-- ====================================================================
+       KIT NAVIGATION HEADER
+  ==================================================================== -->
+  <header class="kit-header">
+    <div class="kit-header-inner">
+      <img src="gxg-logo-light.svg" width="117" height="26" alt="GxG" style="display:block;">
+      <nav class="kit-nav">
+        <a href="#tokens">Tokens</a>
+        <a href="#typography">Typography</a>
+        <a href="#buttons">Buttons</a>
+        <a href="#inputs">Inputs</a>
+        <a href="#cards">Cards</a>
+        <a href="#sections">Sections</a>
+        <a href="#patterns">Patterns</a>
+        <a href="#layouts">Layouts</a>
+      </nav>
+      <span class="kit-badge">UI Kit v1.0</span>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       HERO / TITLE
+  ==================================================================== -->
+  <div style="background: var(--neutral-100); padding: 80px var(--gutter) 64px; text-align: center;">
+    <div style="max-width: 1440px; margin: 0 auto;">
+      <p style="font-size: 14px; font-weight: 600; color: var(--neutral-40); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px;">GxG Design System</p>
+      <h1 style="font-size: clamp(56px, 8vw, 104px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: white; margin-bottom: 20px;">UI Kit Reference</h1>
+      <div class="spectrum-bar" style="max-width: 400px; margin: 0 auto 32px; height: 4px;"></div>
+      <p style="font-size: 20px; color: var(--neutral-40); max-width: 560px; margin: 0 auto;">Inter Tight · White Canvas · Five-Color Spectrum · Pill Controls</p>
+    </div>
+  </div>
+
+  <div style="max-width: 1440px; margin: 0 auto; padding: 48px var(--gutter);">
+
+    <!-- ================================================================
+         SECTION: DESIGN TOKENS
+    ================================================================ -->
+    <div id="tokens">
+
+      <!-- Color: Neutral Foundation -->
+      <div class="kit-section">
+        <p class="kit-section-title">01 — Color / Neutral Foundation</p>
+        <div class="kit-row">
+          <div class="color-swatch">
+            <div class="color-dot" style="background: #FFFFFF;"></div>
+            <div class="color-name">neutral-0</div>
+            <div class="color-hex">#FFFFFF</div>
+            <div class="kit-token-name">Canvas</div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-dot" style="background: #F9FAFB;"></div>
+            <div class="color-name">neutral-10</div>
+            <div class="color-hex">#F9FAFB</div>
+            <div class="kit-token-name">Surface</div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-dot" style="background: #E5E7EB;"></div>
+            <div class="color-name">neutral-20</div>
+            <div class="color-hex">#E5E7EB</div>
+            <div class="kit-token-name">Border</div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-dot" style="background: #D1D5DB;"></div>
+            <div class="color-name">neutral-30</div>
+            <div class="color-hex">#D1D5DB</div>
+            <div class="kit-token-name">Input line</div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-dot" style="background: #B6BCC6;"></div>
+            <div class="color-name">neutral-40</div>
+            <div class="color-hex">#B6BCC6</div>
+            <div class="kit-token-name">Muted display</div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-dot" style="background: #6B7280;"></div>
+            <div class="color-name">neutral-50</div>
+            <div class="color-hex">#6B7280</div>
+            <div class="kit-token-name">Tertiary text</div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-dot" style="background: #4B5563;"></div>
+            <div class="color-name">neutral-60</div>
+            <div class="color-hex">#4B5563</div>
+            <div class="kit-token-name">Secondary UI</div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-dot" style="background: #374151;"></div>
+            <div class="color-name">neutral-70</div>
+            <div class="color-hex">#374151</div>
+            <div class="kit-token-name">Body copy</div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-dot" style="background: #1F2937;"></div>
+            <div class="color-name">neutral-80</div>
+            <div class="color-hex">#1F2937</div>
+            <div class="kit-token-name">Strong label</div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-dot" style="background: #111827;"></div>
+            <div class="color-name">neutral-90</div>
+            <div class="color-hex">#111827</div>
+            <div class="kit-token-name">Deep neutral</div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-dot" style="background: #030712;"></div>
+            <div class="color-name">neutral-100</div>
+            <div class="color-hex">#030712</div>
+            <div class="kit-token-name">Primary ink / CTA</div>
+          </div>
+        </div>
+
+        <div class="kit-divider"></div>
+
+        <!-- Color: Brand Accent Spectrum -->
+        <p class="kit-section-title">01 — Color / Brand Accent Spectrum</p>
+        <div class="kit-row">
+          <div class="color-swatch" style="width: 120px;">
+            <div class="color-dot" style="background: #FF14B1; width: 120px; height: 120px; border: none;"></div>
+            <div class="color-name" style="margin-top: 10px;">accent-pink</div>
+            <div class="color-hex">#FF14B1</div>
+            <div class="kit-token-name">Vivid / expressive</div>
+          </div>
+          <div class="color-swatch" style="width: 120px;">
+            <div class="color-dot" style="background: #C04DFF; width: 120px; height: 120px; border: none;"></div>
+            <div class="color-name" style="margin-top: 10px;">accent-violet</div>
+            <div class="color-hex">#C04DFF</div>
+            <div class="kit-token-name">Digital / imaginative</div>
+          </div>
+          <div class="color-swatch" style="width: 120px;">
+            <div class="color-dot" style="background: #0062FF; width: 120px; height: 120px; border: none;"></div>
+            <div class="color-name" style="margin-top: 10px;">accent-blue</div>
+            <div class="color-hex">#0062FF</div>
+            <div class="kit-token-name">Technical / precise</div>
+          </div>
+          <div class="color-swatch" style="width: 120px;">
+            <div class="color-dot" style="background: #24E0FF; width: 120px; height: 120px; border: none;"></div>
+            <div class="color-name" style="margin-top: 10px;">accent-aqua</div>
+            <div class="color-hex">#24E0FF</div>
+            <div class="kit-token-name">Luminous / fresh</div>
+          </div>
+          <div class="color-swatch" style="width: 120px;">
+            <div class="color-dot" style="background: #E2E603; width: 120px; height: 120px; border: none;"></div>
+            <div class="color-name" style="margin-top: 10px;">accent-yellow</div>
+            <div class="color-hex">#E2E603</div>
+            <div class="kit-token-name">Electric / attention</div>
+          </div>
+        </div>
+
+        <div style="padding: 24px; background: var(--neutral-10); border-radius: 12px; border: 1px solid var(--neutral-20);">
+          <p class="kit-label">Logo Spectrum (ordered — 5 solid stripes, wordmark underline only)</p>
+          <div style="display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 16px;">
+            <div style="flex: 1; background: #0062FF;"></div>
+            <div style="flex: 1; background: #C04DFF;"></div>
+            <div style="flex: 1; background: #FF14B1;"></div>
+            <div style="flex: 1; background: #24E0FF;"></div>
+            <div style="flex: 1; background: #E2E603;"></div>
+          </div>
+          <div style="display: flex; gap: 0; margin-bottom: 12px;">
+            <div style="flex: 1; font-size: 11px; color: var(--neutral-50); font-family: monospace; text-align: center;">Blue</div>
+            <div style="flex: 1; font-size: 11px; color: var(--neutral-50); font-family: monospace; text-align: center;">Violet</div>
+            <div style="flex: 1; font-size: 11px; color: var(--neutral-50); font-family: monospace; text-align: center;">Pink</div>
+            <div style="flex: 1; font-size: 11px; color: var(--neutral-50); font-family: monospace; text-align: center;">Aqua</div>
+            <div style="flex: 1; font-size: 11px; color: var(--neutral-50); font-family: monospace; text-align: center;">Yellow</div>
+          </div>
+          <p style="font-size: 14px; color: var(--neutral-50);">
+            Solid stripes — no blending. Exact order matches the SVG logo: Blue → Violet → Pink → Aqua → Yellow.
+            Outside the logo, each accent is used independently as a standalone block, card or surface color.
+          </p>
+        </div>
+      </div>
+
+      <!-- Spacing -->
+      <div class="kit-section">
+        <p class="kit-section-title">02 — Spacing Scale</p>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; align-items: center; gap: 24px;" data-tokens="space-1,space-2,space-3,space-4,space-6,space-8,space-10,space-12,space-16,space-18,space-20">
+            <div style="width: 120px; font-size: 12px; color: var(--neutral-50); font-family: monospace;">--space-1</div>
+            <div style="height: 16px; width: 4px; background: var(--neutral-100); border-radius: 2px;"></div>
+            <div style="font-size: 12px; color: var(--neutral-50);">4px — optical adjustment</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 24px;">
+            <div style="width: 120px; font-size: 12px; color: var(--neutral-50); font-family: monospace;">--space-2</div>
+            <div style="height: 16px; width: 8px; background: var(--neutral-100); border-radius: 2px;"></div>
+            <div style="font-size: 12px; color: var(--neutral-50);">8px — icon gap, tag gap</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 24px;">
+            <div style="width: 120px; font-size: 12px; color: var(--neutral-50); font-family: monospace;">--space-3</div>
+            <div style="height: 16px; width: 12px; background: var(--neutral-100); border-radius: 2px;"></div>
+            <div style="font-size: 12px; color: var(--neutral-50);">12px — tab group gap</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 24px;">
+            <div style="width: 120px; font-size: 12px; color: var(--neutral-50); font-family: monospace;">--space-4</div>
+            <div style="height: 16px; width: 16px; background: var(--neutral-100); border-radius: 2px;"></div>
+            <div style="font-size: 12px; color: var(--neutral-50);">16px — compact padding</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 24px;">
+            <div style="width: 120px; font-size: 12px; color: var(--neutral-50); font-family: monospace;">--space-6</div>
+            <div style="height: 16px; width: 24px; background: var(--neutral-100); border-radius: 2px;"></div>
+            <div style="font-size: 12px; color: var(--neutral-50);">24px — grid gap</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 24px;">
+            <div style="width: 120px; font-size: 12px; color: var(--neutral-50); font-family: monospace;">--space-8</div>
+            <div style="height: 16px; width: 32px; background: var(--neutral-100); border-radius: 2px;"></div>
+            <div style="font-size: 12px; color: var(--neutral-50);">32px — card padding</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 24px;">
+            <div style="width: 120px; font-size: 12px; color: var(--neutral-50); font-family: monospace;">--space-10</div>
+            <div style="height: 16px; width: 40px; background: var(--neutral-100); border-radius: 2px;"></div>
+            <div style="font-size: 12px; color: var(--neutral-50);">40px — heading separation</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 24px;">
+            <div style="width: 120px; font-size: 12px; color: var(--neutral-50); font-family: monospace;">--space-12</div>
+            <div style="height: 16px; width: 48px; background: var(--neutral-100); border-radius: 2px;"></div>
+            <div style="font-size: 12px; color: var(--neutral-50);">48px — large control padding</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 24px;">
+            <div style="width: 120px; font-size: 12px; color: var(--neutral-50); font-family: monospace;">--space-16</div>
+            <div style="height: 16px; width: 64px; background: var(--neutral-100); border-radius: 2px;"></div>
+            <div style="font-size: 12px; color: var(--neutral-50);">64px — generous content gap</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 24px;">
+            <div style="width: 120px; font-size: 12px; color: var(--neutral-50); font-family: monospace;">--space-18</div>
+            <div style="height: 16px; width: 72px; background: var(--neutral-100); border-radius: 2px;"></div>
+            <div style="font-size: 12px; color: var(--neutral-50);">72px — desktop gutter</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 24px;">
+            <div style="width: 120px; font-size: 12px; color: var(--neutral-50); font-family: monospace;">--space-20</div>
+            <div style="height: 16px; width: 80px; background: var(--neutral-100); border-radius: 2px;"></div>
+            <div style="font-size: 12px; color: var(--neutral-50);">80px — section air</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Radius & Elevation -->
+      <div class="kit-section">
+        <p class="kit-section-title">03 — Radius &amp; Elevation</p>
+
+        <div class="kit-row" style="margin-bottom: 40px;">
+          <div style="text-align: center;">
+            <div style="width: 100px; height: 60px; background: var(--neutral-10); border: 1px solid var(--neutral-20); border-radius: 4px; margin-bottom: 8px;"></div>
+            <div class="kit-label">4px</div>
+            <div class="color-hex">input, compact</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 100px; height: 60px; background: var(--neutral-10); border: 1px solid var(--neutral-20); border-radius: 8px; margin-bottom: 8px;"></div>
+            <div class="kit-label">8px (floating)</div>
+            <div class="color-hex">overlays</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 100px; height: 60px; background: var(--neutral-10); border: 1px solid var(--neutral-20); border-radius: 12px; margin-bottom: 8px;"></div>
+            <div class="kit-label">12px</div>
+            <div class="color-hex">icons, media</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 100px; height: 60px; background: var(--neutral-10); border: 1px solid var(--neutral-20); border-radius: 20px; margin-bottom: 8px;"></div>
+            <div class="kit-label">20px (card)</div>
+            <div class="color-hex">cards, panels</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 100px; height: 60px; background: var(--neutral-10); border: 1px solid var(--neutral-20); border-radius: 100px; margin-bottom: 8px;"></div>
+            <div class="kit-label">100px (pill)</div>
+            <div class="color-hex">buttons, tags</div>
+          </div>
+        </div>
+
+        <div class="kit-divider"></div>
+        <p class="kit-section-title">Elevation Levels</p>
+        <div class="kit-row">
+          <div>
+            <div class="elevation-demo elevation-flat">Flat<br/><span style="font-size:10px;">1px border</span></div>
+            <div class="kit-token-name" style="text-align:left; margin-top: 8px;">border: 1px solid #E5E7EB</div>
+          </div>
+          <div>
+            <div class="elevation-demo elevation-float">Float<br/><span style="font-size:10px;">box-shadow</span></div>
+            <div class="kit-token-name" style="text-align:left; margin-top: 8px;">--shadow-floating</div>
+          </div>
+          <div style="flex: 1;">
+            <div style="background: var(--neutral-10); border-radius: 12px; padding: 16px 20px; border: 1px solid var(--neutral-20);">
+              <p style="font-size: 12px; font-family: monospace; color: var(--neutral-60); line-height: 1.8;">
+                --shadow-floating:<br>
+                0 2px 16px rgba(16,24,40,0.08),<br>
+                0 4px 6px rgba(16,24,40,0.03);
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         SECTION: TYPOGRAPHY
+    ================================================================ -->
+    <div id="typography">
+      <div class="kit-section">
+        <p class="kit-section-title">04 — Typography / Heading Scale (Inter Tight)</p>
+
+        <div style="margin-bottom: 40px;">
+          <div style="display: flex; align-items: baseline; gap: 24px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--neutral-20);">
+            <div style="width: 180px; flex-shrink: 0;">
+              <div class="kit-label">Hero H1</div>
+              <div style="font-size: 11px; color: var(--neutral-50);">104px / 700 / −0.02em<br>Mobile: 60px</div>
+            </div>
+            <div class="type-h1" style="font-size: clamp(40px, 7vw, 80px);">Display</div>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 24px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--neutral-20);">
+            <div style="width: 180px; flex-shrink: 0;">
+              <div class="kit-label">H2</div>
+              <div style="font-size: 11px; color: var(--neutral-50);">72px / 600 / −0.02em<br>Mobile: 56px</div>
+            </div>
+            <div class="type-h2" style="font-size: clamp(36px, 5vw, 64px);">Section</div>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 24px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--neutral-20);">
+            <div style="width: 180px; flex-shrink: 0;">
+              <div class="kit-label">H3</div>
+              <div style="font-size: 11px; color: var(--neutral-50);">64px / 600 / −0.02em<br>Mobile: 48px</div>
+            </div>
+            <div class="type-h3" style="font-size: clamp(32px, 4.5vw, 56px);">Headline</div>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 24px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--neutral-20);">
+            <div style="width: 180px; flex-shrink: 0;">
+              <div class="kit-label">H4</div>
+              <div style="font-size: 11px; color: var(--neutral-50);">56px / 600 / −0.02em<br>Mobile: 36px</div>
+            </div>
+            <div class="type-h4" style="font-size: clamp(28px, 4vw, 48px);">Statement</div>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 24px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--neutral-20);">
+            <div style="width: 180px; flex-shrink: 0;">
+              <div class="kit-label">H5</div>
+              <div style="font-size: 11px; color: var(--neutral-50);">40px / 600 / −0.02em<br>Mobile: 32px</div>
+            </div>
+            <div class="type-h5">Module title</div>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 24px; padding-bottom: 20px;">
+            <div style="width: 180px; flex-shrink: 0;">
+              <div class="kit-label">H6</div>
+              <div style="font-size: 11px; color: var(--neutral-50);">32px / 600 / −0.02em<br>Mobile: 28px</div>
+            </div>
+            <div class="type-h6">Card title</div>
+          </div>
+        </div>
+
+        <div class="kit-divider"></div>
+        <p class="kit-section-title">04 — Typography / Body Scale</p>
+
+        <div>
+          <div style="display: flex; align-items: baseline; gap: 24px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--neutral-20);">
+            <div style="width: 180px; flex-shrink: 0;">
+              <div class="kit-label">Extra Large</div>
+              <div style="font-size: 11px; color: var(--neutral-50);">28px / 400 / 33.6px lh</div>
+            </div>
+            <div class="type-xl">Impact phrase, hero accent</div>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 24px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--neutral-20);">
+            <div style="width: 180px; flex-shrink: 0;">
+              <div class="kit-label">Large</div>
+              <div style="font-size: 11px; color: var(--neutral-50);">22px / 400 / 28.6px lh</div>
+            </div>
+            <div class="type-lg" style="color: var(--neutral-70);">Hero support copy, intro text</div>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 24px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--neutral-20);">
+            <div style="width: 180px; flex-shrink: 0;">
+              <div class="kit-label">Medium</div>
+              <div style="font-size: 11px; color: var(--neutral-50);">18px / 400 / 27px lh</div>
+            </div>
+            <div class="type-md" style="color: var(--neutral-70);">Tabs, card descriptions</div>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 24px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--neutral-20);">
+            <div style="width: 180px; flex-shrink: 0;">
+              <div class="kit-label">Base</div>
+              <div style="font-size: 11px; color: var(--neutral-50);">16px / 400 / 24px lh</div>
+            </div>
+            <div class="type-base" style="color: var(--neutral-70);">Button labels, form controls, standard body copy</div>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 24px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--neutral-20);">
+            <div style="width: 180px; flex-shrink: 0;">
+              <div class="kit-label">Small</div>
+              <div style="font-size: 11px; color: var(--neutral-50);">14px / 400 / 21px lh</div>
+            </div>
+            <div class="type-sm" style="color: var(--neutral-50);">Tags, metadata, nav items</div>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 24px;">
+            <div style="width: 180px; flex-shrink: 0;">
+              <div class="kit-label">Caption</div>
+              <div style="font-size: 11px; color: var(--neutral-50);">12px / 400 / 18px lh</div>
+            </div>
+            <div class="type-caption" style="color: var(--neutral-50);">Micro labels, timestamps, legal</div>
+          </div>
+        </div>
+
+        <div class="kit-divider"></div>
+        <p class="kit-section-title">Muted Display Technique</p>
+        <div style="padding: 32px; background: var(--neutral-10); border-radius: 12px; border: 1px solid var(--neutral-20);">
+          <p style="font-size: 64px; font-weight: 700; line-height: 1; letter-spacing: -0.02em;">
+            Build agents <span style="color: var(--neutral-40);">that work</span>
+          </p>
+          <p style="font-size: 13px; color: var(--neutral-50); margin-top: 16px;">
+            Muted phrase uses <code style="background: white; padding: 2px 6px; border-radius: 4px; font-size: 11px;">color: #B6BCC6</code> — only on white backgrounds
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         SECTION: BUTTONS
+    ================================================================ -->
+    <div id="buttons">
+      <div class="kit-section">
+        <p class="kit-section-title">05 — Buttons</p>
+
+        <p class="kit-label">Primary — L (22px / 24px+48px / h≈78px) · M (16px / 16px+20px / h≈58px) · S (16px / 12px+20px / h≈50px)</p>
+        <div class="kit-row" style="align-items: center;">
+          <button class="btn btn-primary btn-lg">Get Started</button>
+          <button class="btn btn-primary btn-md">Get Started</button>
+          <button class="btn btn-primary btn-sm">Get Started</button>
+          <button class="btn btn-primary btn-md" disabled>Disabled</button>
+        </div>
+
+        <p class="kit-label">Outline — L · M · S</p>
+        <div class="kit-row" style="align-items: center;">
+          <button class="btn btn-outline btn-lg">Learn More</button>
+          <button class="btn btn-outline btn-md">Learn More</button>
+          <button class="btn btn-outline btn-sm">Learn More</button>
+        </div>
+
+        <p class="kit-label">Ghost</p>
+        <div class="kit-row">
+          <button class="btn btn-ghost btn-md">View all →</button>
+          <button class="btn btn-ghost btn-sm">View all →</button>
+        </div>
+
+        <p class="kit-label">With Icon</p>
+        <div class="kit-row">
+          <button class="btn btn-primary btn-md btn-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Start now
+          </button>
+          <button class="btn btn-outline btn-md btn-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+            Watch demo
+          </button>
+        </div>
+
+        <div class="kit-divider"></div>
+
+        <p class="kit-label">On Dark Surface</p>
+        <div class="kit-row" style="background: var(--neutral-100); padding: 32px; border-radius: 16px;">
+          <button class="btn btn-primary-inverse btn-md">Get Started</button>
+          <button class="btn btn-outline-inverse btn-md">Learn More</button>
+        </div>
+
+        <div class="kit-divider"></div>
+
+        <p class="kit-label">On Accent Surfaces</p>
+        <div class="kit-row">
+          <div style="background: var(--accent-pink); padding: 24px 32px; border-radius: 16px;">
+            <button class="btn btn-primary btn-md">Action</button>
+          </div>
+          <div style="background: var(--accent-blue); padding: 24px 32px; border-radius: 16px;">
+            <button class="btn btn-primary-inverse btn-md">Action</button>
+          </div>
+          <div style="background: var(--accent-yellow); padding: 24px 32px; border-radius: 16px;">
+            <button class="btn btn-primary btn-md">Action</button>
+          </div>
+          <div style="background: var(--accent-aqua); padding: 24px 32px; border-radius: 16px;">
+            <button class="btn btn-primary btn-md">Action</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         SECTION: INPUTS
+    ================================================================ -->
+    <div id="inputs">
+      <div class="kit-section">
+        <p class="kit-section-title">06 — Form Inputs</p>
+
+        <div class="form-grid" style="max-width: 700px; margin-bottom: 40px;">
+          <div class="input-group">
+            <label class="input-label">First name</label>
+            <input class="input" type="text" placeholder="John">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Last name</label>
+            <input class="input" type="text" placeholder="Doe">
+          </div>
+          <div class="input-group form-full">
+            <label class="input-label">Email address</label>
+            <input class="input" type="email" placeholder="john@example.com">
+            <span class="input-helper">We'll never share your email with anyone else.</span>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Company (error state)</label>
+            <input class="input error" type="text" value="Invalid company">
+            <span class="input-error-msg">This field is required</span>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Bordered variant</label>
+            <input class="input input-bordered" type="text" placeholder="Type here...">
+          </div>
+        </div>
+
+        <div class="kit-divider"></div>
+        <p class="kit-label">Tabs / Filter Controls</p>
+        <div class="kit-row" style="flex-direction: column; gap: 20px;">
+          <div class="tabs">
+            <button class="tab active">All features</button>
+            <button class="tab">Automation</button>
+            <button class="tab">Analytics</button>
+            <button class="tab">Integrations</button>
+          </div>
+          <div class="tabs">
+            <span class="tag">All</span>
+            <span class="tag">Active</span>
+            <span class="tag">Archived</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         SECTION: BADGES & TAGS
+    ================================================================ -->
+    <div class="kit-section">
+      <p class="kit-section-title">07 — Tags &amp; Badges</p>
+
+      <p class="kit-label">Neutral scale</p>
+      <div class="kit-row">
+        <span class="tag tag-white">White</span>
+        <span class="tag">Default</span>
+        <span class="tag tag-subtle">Subtle</span>
+        <span class="tag tag-mid">Mid</span>
+        <span class="tag tag-strong">Strong</span>
+        <span class="tag tag-dark">Dark</span>
+        <span class="tag tag-black">Black</span>
+      </div>
+
+      <p class="kit-label" style="margin-top: 20px;">With dot — status</p>
+      <div class="kit-row">
+        <span class="tag"><span class="tag-dot" style="background: var(--neutral-50);"></span>Label</span>
+        <span class="tag tag-success"><span class="tag-dot"></span>Published</span>
+        <span class="tag tag-error"><span class="tag-dot"></span>Error</span>
+        <span class="tag tag-warning"><span class="tag-dot"></span>Pending</span>
+      </div>
+
+      <p class="kit-label" style="margin-top: 20px; color: var(--neutral-50); font-style: italic;">Brand accent colors are not used in badges — only in card/block backgrounds, illustrations, and small decorative details.</p>
+    </div>
+
+    <!-- ================================================================
+         SECTION: CARDS
+    ================================================================ -->
+    <div id="cards">
+      <div class="kit-section">
+        <p class="kit-section-title">08 — Cards</p>
+
+        <p class="kit-label">Default Card (border-led)</p>
+        <div class="grid-3" style="margin-bottom: 40px;">
+          <div class="card">
+            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <div class="feature-title">Automation Engine</div>
+            <p class="feature-desc">Orchestrate complex multi-step workflows without writing a single line of code.</p>
+          </div>
+          <div class="card card-surface">
+            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+            <div class="feature-title">Smart Routing</div>
+            <p class="feature-desc">Intelligently route tasks to the right agents based on context and capability.</p>
+          </div>
+          <div class="card card-subtle">
+            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+            <div class="feature-title">Analytics</div>
+            <p class="feature-desc">Real-time visibility into agent performance, cost and conversion metrics.</p>
+          </div>
+        </div>
+
+        <div class="kit-divider"></div>
+        <p class="kit-label">Accent Cards (one color per card)</p>
+        <div class="grid-3" style="margin-bottom: 16px;">
+          <div class="card card-pink">
+            <div class="card-title">Pink</div>
+            <p class="card-body">Vivid accent for feature highlights and expressive product moments.</p>
+          </div>
+          <div class="card card-violet">
+            <div class="card-title">Violet</div>
+            <p class="card-body">Digital and imaginative — ideal for AI and creative workflow sections.</p>
+          </div>
+          <div class="card card-blue">
+            <div class="card-title">Blue</div>
+            <p class="card-body">Technical and precise — strong for integrations and infrastructure features.</p>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-bottom: 40px;">
+          <div class="card card-aqua">
+            <div class="card-title">Aqua</div>
+            <p class="card-body">Luminous and synthetic — automation and system capability showcase.</p>
+          </div>
+          <div class="card card-yellow">
+            <div class="card-title">Yellow</div>
+            <p class="card-body">Electric and disruptive — metrics, callouts, attention-driving stats.</p>
+          </div>
+          <div class="card card-dark">
+            <div class="card-title">Dark</div>
+            <p class="card-body">Inverse surface for conversion sections and strong emphasis areas.</p>
+          </div>
+        </div>
+
+        <div class="kit-divider"></div>
+        <p class="kit-label">Floating Card</p>
+        <div style="background: var(--neutral-10); padding: 40px; border-radius: 16px;">
+          <div class="card card-floating" style="max-width: 400px;">
+            <div class="feature-title" style="font-size: 20px; margin-bottom: 8px;">Floating Panel</div>
+            <p style="font-size: 15px; color: var(--neutral-60);">Used for overlays, dropdowns, and popover content. 8px radius, shadow-elevated.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         SECTION: NAVIGATION COMPONENT
+    ================================================================ -->
+    <div class="kit-section">
+      <p class="kit-section-title">09 — Navigation Header</p>
+      <div style="border: 1px solid var(--neutral-20); border-radius: 16px; overflow: hidden;">
+        <!-- Live header preview -->
+        <header class="site-header" style="position: relative;">
+          <div class="site-header-inner">
+            <a href="#" style="display:inline-block; line-height:0;">
+              <img src="gxg-logo-dark.svg" width="117" height="26" alt="GxG">
+            </a>
+            <nav class="site-nav">
+              <a href="#">Product</a>
+              <a href="#">Solutions</a>
+              <a href="#">Pricing</a>
+              <a href="#">Docs</a>
+            </nav>
+            <div class="site-header-actions">
+              <button class="btn btn-ghost btn-sm">Sign in</button>
+              <button class="btn btn-outline btn-sm">Get Started</button>
+            </div>
+          </div>
+        </header>
+      </div>
+      <p style="font-size: 13px; color: var(--neutral-50); margin-top: 12px;">
+        Height: 72px desktop / 62px mobile. Logo carries the five-color spectrum underline.
+        Mobile: text CTA removed, compact pill controls only.
+      </p>
+    </div>
+
+    <!-- ================================================================
+         SECTION: PAGE SECTIONS
+    ================================================================ -->
+    <div id="sections">
+
+      <!-- Hero Section Preview -->
+      <div class="kit-section">
+        <p class="kit-section-title">10 — Hero Section</p>
+        <div style="border: 1px solid var(--neutral-20); border-radius: 16px; overflow: hidden;">
+          <section class="hero">
+            <div class="container">
+              <p class="hero-eyebrow">AI-native platform for operators</p>
+              <h1 class="hero-headline">
+                Agents that <span class="muted">think.</span><br>
+                Workflows that ship.
+              </h1>
+              <p class="hero-subline">
+                GxG orchestrates your AI workforce — from first contact to closed deal — with zero manual handoffs.
+              </p>
+              <div class="hero-cta">
+                <button class="btn btn-primary btn-lg">Start free trial</button>
+                <button class="btn btn-outline btn-lg">Watch demo</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Logo Bar -->
+      <div class="kit-section">
+        <p class="kit-section-title">11 — Logo Bar / Trust Strip</p>
+        <div style="border: 1px solid var(--neutral-20); border-radius: 16px; overflow: hidden;">
+          <div class="logo-bar" style="background: white;">
+            <div class="container">
+              <p class="logo-bar-label">TRUSTED BY TEAMS AT</p>
+              <div class="logo-bar-track">
+                <div class="logo-placeholder"></div>
+                <div class="logo-placeholder" style="width: 100px;"></div>
+                <div class="logo-placeholder" style="width: 60px;"></div>
+                <div class="logo-placeholder" style="width: 90px;"></div>
+                <div class="logo-placeholder" style="width: 110px;"></div>
+                <div class="logo-placeholder" style="width: 70px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Grid -->
+      <div class="kit-section">
+        <p class="kit-section-title">12 — Feature Grid (3-column)</p>
+        <div style="border: 1px solid var(--neutral-20); border-radius: 16px; overflow: hidden; background: white; padding: 64px 48px;">
+          <div class="feature-grid-header">
+            <p class="feature-grid-eyebrow">Platform Features</p>
+            <h2 class="feature-grid-title">Everything your agents need</h2>
+            <p class="feature-grid-desc">Built for scale, designed for operators who demand precision and speed.</p>
+          </div>
+          <div class="grid-3">
+            <div class="feature-card">
+              <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="5" r="1" fill="currentColor" stroke="none"/><line x1="8" y1="16" x2="8" y2="16" stroke-width="2.5" stroke-linecap="round"/><line x1="12" y1="16" x2="12" y2="16" stroke-width="2.5" stroke-linecap="round"/><line x1="16" y1="16" x2="16" y2="16" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+              <div class="feature-title">AI Agents</div>
+              <p class="feature-desc">Deploy specialized agents for every part of your funnel — instantly.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+              <div class="feature-title">Workflows</div>
+              <p class="feature-desc">Orchestrate multi-step processes with deterministic logic and AI flexibility.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg></div>
+              <div class="feature-title">Integrations</div>
+              <p class="feature-desc">Connect your CRM, data warehouse and communication tools in minutes.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+              <div class="feature-title">Analytics</div>
+              <p class="feature-desc">Track every agent action, cost and outcome with granular attribution.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+              <div class="feature-title">Security</div>
+              <p class="feature-desc">SOC 2 Type II, role-based access control and full audit logs.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+              <div class="feature-title">Multi-tenant</div>
+              <p class="feature-desc">Run isolated environments for every client with one control plane.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accent Section -->
+      <div class="kit-section">
+        <p class="kit-section-title">13 — Accent Sections (color-led blocks)</p>
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <div class="accent-section pink">
+            <h3 style="font-size: 48px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; margin-bottom: 16px; color: var(--neutral-100);">Vivid by design</h3>
+            <p style="font-size: 20px; color: rgba(0,0,0,0.6); margin-bottom: 32px; max-width: 480px;">One accent color. One section. Full focus.</p>
+            <button class="btn btn-primary btn-md">Explore features</button>
+          </div>
+          <div class="accent-section blue">
+            <h3 style="font-size: 48px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; margin-bottom: 16px; color: white;">Technical. Precise.</h3>
+            <p style="font-size: 20px; color: rgba(255,255,255,0.65); margin-bottom: 32px; max-width: 480px;">Infrastructure-grade reliability for mission-critical agents.</p>
+            <button class="btn btn-primary-inverse btn-md">View architecture</button>
+          </div>
+          <div class="accent-section yellow">
+            <h3 style="font-size: 48px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; margin-bottom: 16px; color: var(--neutral-100);">10× faster. Verified.</h3>
+            <p style="font-size: 20px; color: rgba(0,0,0,0.6); margin-bottom: 32px; max-width: 480px;">Reduce manual work by an order of magnitude, day one.</p>
+            <button class="btn btn-primary btn-md">See results</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metrics Row -->
+      <div class="kit-section">
+        <p class="kit-section-title">14 — Metrics / Stats</p>
+        <div class="grid-3">
+          <div class="metric-card">
+            <div class="metric-number">10×</div>
+            <div class="metric-label">Faster lead processing</div>
+          </div>
+          <div class="metric-card" style="background: var(--accent-yellow); border-color: transparent;">
+            <div class="metric-number">98%</div>
+            <div class="metric-label">Agent uptime SLA</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-number">3min</div>
+            <div class="metric-label">Time to first deployment</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="kit-section">
+        <p class="kit-section-title">15 — Testimonials</p>
+        <div class="grid-2">
+          <div class="testimonial-card">
+            <p class="testimonial-quote">"GxG cut our outbound qualification time in half. The agents handle intent scoring better than our best SDRs did."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar"></div>
+              <div>
+                <div class="testimonial-name">Sarah Chen</div>
+                <div class="testimonial-role">Head of Revenue · Vertex AI</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <p class="testimonial-quote">"We went from prototype to production in a single sprint. The multi-tenant architecture saved us months of engineering."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar"></div>
+              <div>
+                <div class="testimonial-name">Marcus Webb</div>
+                <div class="testimonial-role">CTO · Streamline Corp</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing -->
+      <div class="kit-section">
+        <p class="kit-section-title">16 — Pricing Cards</p>
+        <div class="grid-3">
+          <div class="pricing-card">
+            <div class="pricing-tier">Starter</div>
+            <div class="pricing-price">$0</div>
+            <div class="pricing-period">per month · no credit card</div>
+            <ul class="pricing-features">
+              <li><span class="pricing-check"></span>3 agents</li>
+              <li><span class="pricing-check"></span>1,000 runs/mo</li>
+              <li><span class="pricing-check"></span>Basic analytics</li>
+            </ul>
+            <button class="btn btn-outline btn-md" style="width: 100%;">Start free</button>
+          </div>
+          <div class="pricing-card featured">
+            <div class="pricing-tier">Growth</div>
+            <div class="pricing-price">$299</div>
+            <div class="pricing-period">per month · billed annually</div>
+            <ul class="pricing-features">
+              <li><span class="pricing-check"></span>Unlimited agents</li>
+              <li><span class="pricing-check"></span>50,000 runs/mo</li>
+              <li><span class="pricing-check"></span>Full analytics</li>
+              <li><span class="pricing-check"></span>Multi-tenant</li>
+            </ul>
+            <button class="btn btn-primary-inverse btn-md" style="width: 100%;">Get started</button>
+          </div>
+          <div class="pricing-card">
+            <div class="pricing-tier">Enterprise</div>
+            <div class="pricing-price">Custom</div>
+            <div class="pricing-period">volume pricing available</div>
+            <ul class="pricing-features">
+              <li><span class="pricing-check"></span>Unlimited everything</li>
+              <li><span class="pricing-check"></span>SLA guarantee</li>
+              <li><span class="pricing-check"></span>Dedicated support</li>
+              <li><span class="pricing-check"></span>Custom contracts</li>
+            </ul>
+            <button class="btn btn-outline btn-md" style="width: 100%;">Talk to sales</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Section -->
+      <div class="kit-section">
+        <p class="kit-section-title">17 — CTA Band</p>
+        <div style="border-radius: 20px; overflow: hidden;">
+          <section class="cta-section" style="border-radius: 0;">
+            <div class="container">
+              <h2 class="cta-title">Ready to ship?</h2>
+              <p class="cta-subtitle">Join 2,000+ teams running AI agents on GxG. Start in minutes, scale without limits.</p>
+              <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+                <button class="btn btn-primary-inverse btn-lg">Start free trial</button>
+                <button class="btn btn-outline-inverse btn-lg">Talk to sales</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="kit-section">
+        <p class="kit-section-title">18 — Footer</p>
+        <div style="border: 1px solid var(--neutral-20); border-radius: 16px; overflow: hidden;">
+          <footer class="site-footer">
+            <div class="site-footer-inner">
+              <div class="site-footer-top">
+                <div>
+                  <div style="margin-bottom: 16px; line-height: 0;">
+                    <img src="gxg-logo-light.svg" width="117" height="26" alt="GxG">
+                  </div>
+                  <p style="font-size: 14px; color: var(--neutral-50); max-width: 160px;">AI-native platform for operators.</p>
+                </div>
+                <div>
+                  <div class="footer-col-title">Product</div>
+                  <div class="footer-links">
+                    <a href="#">Agents</a>
+                    <a href="#">Workflows</a>
+                    <a href="#">Analytics</a>
+                    <a href="#">Integrations</a>
+                    <a href="#">Pricing</a>
+                  </div>
+                </div>
+                <div>
+                  <div class="footer-col-title">Company</div>
+                  <div class="footer-links">
+                    <a href="#">About</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                  </div>
+                </div>
+                <div>
+                  <div class="footer-col-title">Legal</div>
+                  <div class="footer-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Security</a>
+                    <a href="#">DPA</a>
+                  </div>
+                </div>
+              </div>
+              <div class="site-footer-bottom">
+                <p class="footer-legal">© 2026 GxG Labs, Inc. All rights reserved.</p>
+                <div style="display: flex; gap: 16px;">
+                  <a href="#" style="font-size: 14px; color: var(--neutral-50); transition: color 0.15s;">Twitter</a>
+                  <a href="#" style="font-size: 14px; color: var(--neutral-50); transition: color 0.15s;">LinkedIn</a>
+                  <a href="#" style="font-size: 14px; color: var(--neutral-50); transition: color 0.15s;">GitHub</a>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         SECTION: PAGE PATTERNS
+    ================================================================ -->
+    <div id="patterns">
+      <div class="kit-section">
+        <p class="kit-section-title">19 — Page Composition Patterns</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+
+          <!-- Landing Page -->
+          <div style="padding: 32px; background: var(--neutral-10); border-radius: 16px; border: 1px solid var(--neutral-20);">
+            <p style="font-size: 14px; font-weight: 600; color: var(--color-ink); margin-bottom: 20px;">Standard Landing Page</p>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <div style="padding: 10px 14px; background: var(--neutral-100); color: white; border-radius: 8px; font-size: 12px; font-weight: 500;">1. Header — sticky, logo + nav + CTA</div>
+              <div style="padding: 10px 14px; background: white; border: 1px solid var(--neutral-20); border-radius: 8px; font-size: 12px; font-weight: 500;">2. Hero — white, oversized headline, 2 CTAs</div>
+              <div style="padding: 10px 14px; background: white; border: 1px solid var(--neutral-20); border-radius: 8px; font-size: 12px; font-weight: 500; color: var(--neutral-50);">3. Logo Bar — gray client logos</div>
+              <div style="padding: 10px 14px; background: white; border: 1px solid var(--neutral-20); border-radius: 8px; font-size: 12px; font-weight: 500;">4. Feature Grid — 3 cols, border cards</div>
+              <div style="padding: 10px 14px; background: var(--accent-yellow); border-radius: 8px; font-size: 12px; font-weight: 500;">5. Accent Section — one bold color block</div>
+              <div style="padding: 10px 14px; background: white; border: 1px solid var(--neutral-20); border-radius: 8px; font-size: 12px; font-weight: 500;">6. Metrics / Stats</div>
+              <div style="padding: 10px 14px; background: white; border: 1px solid var(--neutral-20); border-radius: 8px; font-size: 12px; font-weight: 500;">7. Testimonials</div>
+              <div style="padding: 10px 14px; background: white; border: 1px solid var(--neutral-20); border-radius: 8px; font-size: 12px; font-weight: 500;">8. Pricing — 3 tiers</div>
+              <div style="padding: 10px 14px; background: var(--neutral-100); color: white; border-radius: 8px; font-size: 12px; font-weight: 500;">9. CTA Band — dark inverse</div>
+              <div style="padding: 10px 14px; background: white; border: 1px solid var(--neutral-20); border-radius: 8px; font-size: 12px; font-weight: 500; color: var(--neutral-50);">10. Footer — sitemap + legal</div>
+            </div>
+          </div>
+
+          <!-- Color Rhythm Rules -->
+          <div style="padding: 32px; background: var(--neutral-10); border-radius: 16px; border: 1px solid var(--neutral-20);">
+            <p style="font-size: 14px; font-weight: 600; color: var(--color-ink); margin-bottom: 20px;">Color Rhythm Rules</p>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div style="padding: 14px; background: white; border-radius: 10px; border: 1px solid var(--neutral-20);">
+                <p style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">✅ One accent block per page section</p>
+                <p style="font-size: 12px; color: var(--neutral-50);">Use one color per block. Never mix two accents in the same section.</p>
+              </div>
+              <div style="padding: 14px; background: white; border-radius: 10px; border: 1px solid var(--neutral-20);">
+                <p style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">✅ Separate accent blocks with white sections</p>
+                <p style="font-size: 12px; color: var(--neutral-50);">Always return to white/neutral between two color sections.</p>
+              </div>
+              <div style="padding: 14px; background: white; border-radius: 10px; border: 1px solid var(--neutral-20);">
+                <p style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">✅ Dark CTA band = final conversion moment</p>
+                <p style="font-size: 12px; color: var(--neutral-50);">One dark (#030712) full-width band, typically at page bottom.</p>
+              </div>
+              <div style="padding: 14px; background: #FEF2F2; border-radius: 10px; border: 1px solid #FCA5A5;">
+                <p style="font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #DC2626;">❌ Never use gradients with brand colors</p>
+                <p style="font-size: 12px; color: #9B1C1C;">The spectrum underline is 5 solid stripes — no blending. Brand accents are always solid, never blended gradients.</p>
+              </div>
+              <div style="padding: 14px; background: #FEF2F2; border-radius: 10px; border: 1px solid #FCA5A5;">
+                <p style="font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #DC2626;">❌ Never scatter accent colors as micro-elements</p>
+                <p style="font-size: 12px; color: #9B1C1C;">Color should appear in full sections or large blocks — not bullets, icons, borders.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Do's and Don'ts -->
+      <div class="kit-section">
+        <p class="kit-section-title">20 — Do's &amp; Don'ts</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+          <div>
+            <p class="kit-label" style="color: #16A34A; margin-bottom: 16px;">✅ Do</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <span style="color: #16A34A; font-size: 14px; margin-top: 1px; flex-shrink: 0;">✓</span>
+                <p style="font-size: 14px; color: var(--neutral-70);">Use <strong>Inter Tight</strong> throughout, with bold compressed display type (weight 600–700)</p>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <span style="color: #16A34A; font-size: 14px; margin-top: 1px; flex-shrink: 0;">✓</span>
+                <p style="font-size: 14px; color: var(--neutral-70);">Use <strong>white, near-black and cool grays</strong> as the structural foundation</p>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <span style="color: #16A34A; font-size: 14px; margin-top: 1px; flex-shrink: 0;">✓</span>
+                <p style="font-size: 14px; color: var(--neutral-70);">Keep <strong>CTAs pill-shaped</strong> (border-radius: 100px) and generously sized</p>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <span style="color: #16A34A; font-size: 14px; margin-top: 1px; flex-shrink: 0;">✓</span>
+                <p style="font-size: 14px; color: var(--neutral-70);">Use individual accents as <strong>full-surface block colors</strong> for single sections</p>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <span style="color: #16A34A; font-size: 14px; margin-top: 1px; flex-shrink: 0;">✓</span>
+                <p style="font-size: 14px; color: var(--neutral-70);">Maintain the <strong>exact five-color order</strong> in the logo underline: Pink → Violet → Blue → Aqua → Yellow</p>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <span style="color: #16A34A; font-size: 14px; margin-top: 1px; flex-shrink: 0;">✓</span>
+                <p style="font-size: 14px; color: var(--neutral-70);"><strong>Verify contrast</strong> on every saturated surface before using dark text</p>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <span style="color: #16A34A; font-size: 14px; margin-top: 1px; flex-shrink: 0;">✓</span>
+                <p style="font-size: 14px; color: var(--neutral-70);">Use <strong>#B6BCC6</strong> (not #AEB2BA) for muted display phrases on white</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="kit-label" style="color: #DC2626; margin-bottom: 16px;">❌ Don't</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <span style="color: #DC2626; font-size: 14px; margin-top: 1px; flex-shrink: 0;">✗</span>
+                <p style="font-size: 14px; color: var(--neutral-70);">Don't apply <strong>logo spectrum order</strong> to independent color blocks — use one color per block</p>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <span style="color: #DC2626; font-size: 14px; margin-top: 1px; flex-shrink: 0;">✗</span>
+                <p style="font-size: 14px; color: var(--neutral-70);">Don't make every small component colorful — <strong>reserve saturation for meaningful surfaces</strong></p>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <span style="color: #DC2626; font-size: 14px; margin-top: 1px; flex-shrink: 0;">✗</span>
+                <p style="font-size: 14px; color: var(--neutral-70);">Don't introduce <strong>generic gradients, deep shadows or glass effects</strong> unrelated to the GxG language</p>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <span style="color: #DC2626; font-size: 14px; margin-top: 1px; flex-shrink: 0;">✗</span>
+                <p style="font-size: 14px; color: var(--neutral-70);">Don't use <strong>color to weaken typography</strong> hierarchy or reduce readability</p>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <span style="color: #DC2626; font-size: 14px; margin-top: 1px; flex-shrink: 0;">✗</span>
+                <p style="font-size: 14px; color: var(--neutral-70);">Don't introduce a <strong>second typeface</strong> — Inter Tight is the only font family</p>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <span style="color: #DC2626; font-size: 14px; margin-top: 1px; flex-shrink: 0;">✗</span>
+                <p style="font-size: 14px; color: var(--neutral-70);">Don't use <strong>rounded-rectangle buttons</strong> — all controls must be pill-shaped</p>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: flex-start;">
+                <span style="color: #DC2626; font-size: 14px; margin-top: 1px; flex-shrink: 0;">✗</span>
+                <p style="font-size: 14px; color: var(--neutral-70);">Don't ship a <strong>global dark theme</strong> — dark surfaces are local composition tools only</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CSS Token Starter -->
+      <div class="kit-section">
+        <p class="kit-section-title">21 — CSS Token Starter</p>
+        <div style="background: var(--neutral-100); border-radius: 16px; padding: 32px; overflow-x: auto;">
+          <pre style="font-family: monospace; font-size: 13px; line-height: 1.7; color: var(--neutral-40); white-space: pre-wrap;">:root {
+  <span style="color: var(--accent-aqua);">/* Neutral foundation */</span>
+  --color-bg:              #FFFFFF;
+  --color-surface:         #F9FAFB;
+  --color-border:          #E5E7EB;
+  --color-border-input:    #D1D5DB;
+  --color-display-muted:   #B6BCC6;
+  --color-text-muted:      #6B7280;
+  --color-text-secondary:  #374151;
+  --color-ink:             #030712;
+  --color-error:           #EF4444;
+
+  <span style="color: var(--accent-aqua);">/* Brand accent spectrum */</span>
+  --color-accent-pink:   #FF14B1;
+  --color-accent-violet: #C04DFF;
+  --color-accent-blue:   #0062FF;
+  --color-accent-aqua:   #24E0FF;
+  --color-accent-yellow: #E2E603;
+
+  <span style="color: var(--accent-aqua);">/* Typography */</span>
+  --font: "Inter Tight", Arial, sans-serif;
+
+  <span style="color: var(--accent-aqua);">/* Radius */</span>
+  --radius-pill:     100px;
+  --radius-card:     20px;
+  --radius-floating: 8px;
+
+  <span style="color: var(--accent-aqua);">/* Spacing */</span>
+  --space-2:  8px;   --space-4: 16px;
+  --space-6: 24px;   --space-8: 32px;
+  --space-10: 40px;  --space-12: 48px;
+  --space-16: 64px;  --space-18: 72px;
+  --space-20: 80px;
+
+  <span style="color: var(--accent-aqua);">/* Container */</span>
+  --container-max: 1440px;
+  --gutter: clamp(20px, 5vw, 72px);
+
+  <span style="color: var(--accent-aqua);">/* Shadow */</span>
+  --shadow-floating: 0 2px 16px rgba(16,24,40,0.08),
+                     0 4px 6px rgba(16,24,40,0.03);
+
+  <span style="color: var(--accent-aqua);">/* Logo spectrum — 5 solid stripes, wordmark underline only */</span>
+  --logo-spectrum: linear-gradient(
+    90deg,
+    #0062FF 0%  20%, #C04DFF 20% 40%,
+    #FF14B1 40% 60%, #24E0FF 60% 80%,
+    #E2E603 80% 100%
+  );
+}</pre>
+        </div>
+      </div>
+
+      <!-- Agent Prompt -->
+      <div class="kit-section">
+        <p class="kit-section-title">22 — Agent Prompt Guide</p>
+        <div style="padding: 32px; background: var(--neutral-10); border-radius: 16px; border: 1px solid var(--neutral-20); margin-bottom: 24px;">
+          <p style="font-size: 16px; line-height: 28px; color: var(--neutral-80);">
+            Generate a spacious GxG B2B marketing interface using <strong>Inter Tight</strong>, oversized near-black compressed headlines (<code style="background: white; padding: 2px 6px; border-radius: 4px; font-size: 13px;">letter-spacing: -0.02em</code>), cool gray supporting copy, wide white layouts, fine outlined cards and pill-shaped black CTAs (<code style="background: white; padding: 2px 6px; border-radius: 4px; font-size: 13px;">border-radius: 100px</code>). Preserve the GxG logo underline as an ordered five-color spectrum: pink (<code style="background: white; padding: 2px 6px; border-radius: 4px; font-size: 13px;">#FF14B1</code>), violet (<code style="background: white; padding: 2px 6px; border-radius: 4px; font-size: 13px;">#C04DFF</code>), blue (<code style="background: white; padding: 2px 6px; border-radius: 4px; font-size: 13px;">#0062FF</code>), aqua (<code style="background: white; padding: 2px 6px; border-radius: 4px; font-size: 13px;">#24E0FF</code>), yellow (<code style="background: white; padding: 2px 6px; border-radius: 4px; font-size: 13px;">#E2E603</code>). Separately, allow any single brand accent to become a bold background for one section, feature block, card or illustration frame — accent surfaces are independent and do not follow spectrum order. Keep saturated fields intentional and verify foreground contrast.
+          </p>
+        </div>
+
+        <p class="kit-label">Quick Lookup</p>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+          <div style="padding: 14px 18px; background: var(--neutral-10); border-radius: 10px; border: 1px solid var(--neutral-20); display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 13px; color: var(--neutral-60);">Canvas</span>
+            <code style="font-size: 12px; background: white; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--neutral-20);">#FFFFFF</code>
+          </div>
+          <div style="padding: 14px 18px; background: var(--neutral-10); border-radius: 10px; border: 1px solid var(--neutral-20); display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 13px; color: var(--neutral-60);">Primary ink / CTA fill</span>
+            <code style="font-size: 12px; background: var(--neutral-100); color: white; padding: 3px 8px; border-radius: 6px;">#030712</code>
+          </div>
+          <div style="padding: 14px 18px; background: var(--neutral-10); border-radius: 10px; border: 1px solid var(--neutral-20); display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 13px; color: var(--neutral-60);">Body / paragraph copy</span>
+            <code style="font-size: 12px; background: white; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--neutral-20);">#374151</code>
+          </div>
+          <div style="padding: 14px 18px; background: var(--neutral-10); border-radius: 10px; border: 1px solid var(--neutral-20); display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 13px; color: var(--neutral-60);">Muted display phrase</span>
+            <code style="font-size: 12px; background: white; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--neutral-20);">#B6BCC6</code>
+          </div>
+          <div style="padding: 14px 18px; background: var(--neutral-10); border-radius: 10px; border: 1px solid var(--neutral-20); display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 13px; color: var(--neutral-60);">Neutral card border</span>
+            <code style="font-size: 12px; background: white; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--neutral-20);">#E5E7EB</code>
+          </div>
+          <div style="padding: 14px 18px; background: var(--neutral-10); border-radius: 10px; border: 1px solid var(--neutral-20); display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 13px; color: var(--neutral-60);">Button border-radius</span>
+            <code style="font-size: 12px; background: white; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--neutral-20);">100px</code>
+          </div>
+          <div style="padding: 14px 18px; background: var(--neutral-10); border-radius: 10px; border: 1px solid var(--neutral-20); display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 13px; color: var(--neutral-60);">Hero H1 desktop</span>
+            <code style="font-size: 12px; background: white; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--neutral-20);">104px / 700</code>
+          </div>
+          <div style="padding: 14px 18px; background: var(--neutral-10); border-radius: 10px; border: 1px solid var(--neutral-20); display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 13px; color: var(--neutral-60);">Hero H1 mobile</span>
+            <code style="font-size: 12px; background: white; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--neutral-20);">60px / 700</code>
+          </div>
+          <div style="padding: 14px 18px; background: var(--neutral-10); border-radius: 10px; border: 1px solid var(--neutral-20); display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 13px; color: var(--neutral-60);">Desktop gutter</span>
+            <code style="font-size: 12px; background: white; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--neutral-20);">72px</code>
+          </div>
+          <div style="padding: 14px 18px; background: var(--neutral-10); border-radius: 10px; border: 1px solid var(--neutral-20); display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 13px; color: var(--neutral-60);">Mobile gutter</span>
+            <code style="font-size: 12px; background: white; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--neutral-20);">20px</code>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================================================================
+       SECTION: CORRECTIONS FROM LIVE SITE
+  ================================================================ -->
+  <div style="max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter) 48px;">
+
+    <!-- Corrected Typography tracking -->
+    <div class="kit-section">
+      <p class="kit-section-title">23 — Typography / Confirmed Tracking Values (from live site)</p>
+      <p style="font-size: 13px; color: var(--neutral-50); margin-bottom: 24px;">
+        Headings use <strong>negative tracking</strong>; body text uses <strong>positive tracking</strong> (~+0.02em). Confirmed from gxg-labs.com computed styles.
+      </p>
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--neutral-20);">
+              <th style="text-align: left; padding: 10px 16px; color: var(--neutral-50); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;">Style</th>
+              <th style="text-align: left; padding: 10px 16px; color: var(--neutral-50); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;">Size</th>
+              <th style="text-align: left; padding: 10px 16px; color: var(--neutral-50); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;">Line Height</th>
+              <th style="text-align: left; padding: 10px 16px; color: var(--neutral-50); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;">Weight</th>
+              <th style="text-align: left; padding: 10px 16px; color: var(--neutral-50); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;">Letter Spacing</th>
+              <th style="text-align: left; padding: 10px 16px; color: var(--neutral-50); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;">Preview</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--neutral-20);">
+              <td style="padding: 14px 16px; font-weight: 500;">H1 Hero</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">104px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">104px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">700</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--accent-blue);">−2.08px (−0.02em)</td>
+              <td style="padding: 14px 16px; font-size: 28px; font-weight: 700; line-height: 1; letter-spacing: -0.02em;">GxG</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--neutral-20);">
+              <td style="padding: 14px 16px; font-weight: 500;">H2</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">72px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">72px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">600</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--accent-blue);">−1.44px (−0.02em)</td>
+              <td style="padding: 14px 16px; font-size: 22px; font-weight: 600; line-height: 1; letter-spacing: -0.02em;">Section</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--neutral-20);">
+              <td style="padding: 14px 16px; font-weight: 500;">H3</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">64px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">64px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">600</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--accent-blue);">−1.28px (−0.02em)</td>
+              <td style="padding: 14px 16px; font-size: 18px; font-weight: 600; line-height: 1; letter-spacing: -0.02em;">Headline</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--neutral-20);">
+              <td style="padding: 14px 16px; font-weight: 500;">H4</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">56px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">56px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">600</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--accent-blue);">−1.12px (−0.02em)</td>
+              <td style="padding: 14px 16px; font-size: 16px; font-weight: 600; line-height: 1; letter-spacing: -0.02em;">Statement</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--neutral-20); background: #FFFBEB;">
+              <td style="padding: 14px 16px; font-weight: 500;">text-xl (body)</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">22px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">28.6px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">400–700</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: #CA8A04;">+0.44px (+0.02em) ★</td>
+              <td style="padding: 14px 16px; font-size: 14px; color: var(--neutral-60); letter-spacing: 0.44px;">Impact phrase</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--neutral-20); background: #FFFBEB;">
+              <td style="padding: 14px 16px; font-weight: 500;">text-l (body)</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">18px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">27px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">400–700</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: #CA8A04;">+0.36px (+0.02em) ★</td>
+              <td style="padding: 14px 16px; font-size: 13px; color: var(--neutral-60); letter-spacing: 0.36px;">Hero support copy</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--neutral-20); background: #FFFBEB;">
+              <td style="padding: 14px 16px; font-weight: 500;">text-r (body)</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">16px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">24px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">400–700</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: #CA8A04;">+0.32px (+0.02em) ★</td>
+              <td style="padding: 14px 16px; font-size: 12px; color: var(--neutral-60); letter-spacing: 0.32px;">Buttons, copy</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--neutral-20); background: #FFFBEB;">
+              <td style="padding: 14px 16px; font-weight: 500;">text-s</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">14px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">21px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">400–700</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: #CA8A04;">+0.14px (+0.01em) ★</td>
+              <td style="padding: 14px 16px; font-size: 12px; color: var(--neutral-60); letter-spacing: 0.14px;">Tags, metadata</td>
+            </tr>
+            <tr>
+              <td style="padding: 14px 16px; font-weight: 500;">text-xs / caption</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">12px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">20px</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: var(--neutral-60);">400–700</td>
+              <td style="padding: 14px 16px; font-family: monospace; color: #CA8A04;">+0.12px</td>
+              <td style="padding: 14px 16px; font-size: 11px; color: var(--neutral-60);">Micro labels</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 12px; color: #CA8A04; margin-top: 12px;">★ Body text uses <strong>positive</strong> letter-spacing — the opposite of headings. Confirmed from live site computed styles.</p>
+    </div>
+
+    <!-- Corrected Button Sizes -->
+    <div class="kit-section">
+      <p class="kit-section-title">24 — Buttons / Confirmed Sizes (from live site)</p>
+      <p style="font-size: 13px; color: var(--neutral-50); margin-bottom: 24px;">
+        Border is <strong>0.8px</strong> (not 1px). Button-L uses <strong>22px font</strong> (text-l size). Button letter-spacing is <strong>+0.32px</strong>.
+      </p>
+
+      <div class="kit-row" style="align-items: flex-start; gap: 32px; flex-direction: column;">
+
+        <div>
+          <p class="kit-label">Button Large — .button-l (font-size: 22px)</p>
+          <div class="kit-row">
+            <a href="#" class="btn btn-primary" style="padding: 24px 48px; font-size: 22px; font-weight: 600; letter-spacing: 0.32px; border: 0.8px solid var(--color-ink); min-height: 79px;">Get Started</a>
+            <a href="#" class="btn btn-outline" style="padding: 24px 48px; font-size: 22px; font-weight: 600; letter-spacing: 0.32px; border: 0.8px solid var(--color-ink); min-height: 79px;">Learn More</a>
+          </div>
+          <p style="font-size: 12px; color: var(--neutral-50); margin-top: 8px; font-family: monospace;">padding: 24px 48px · height: 79px · font: 600 22px · tracking: +0.32px · border: 0.8px solid</p>
+        </div>
+
+        <div>
+          <p class="kit-label">Button Medium — .button-m (font-size: 16px)</p>
+          <div class="kit-row">
+            <a href="#" class="btn btn-primary" style="padding: 16px 20px; font-size: 16px; font-weight: 600; letter-spacing: 0.32px; border: 0.8px solid var(--color-ink); min-height: 58px;">Get Started</a>
+            <a href="#" class="btn btn-outline" style="padding: 16px 20px; font-size: 16px; font-weight: 600; letter-spacing: 0.32px; border: 0.8px solid var(--color-ink); min-height: 58px;">Learn More</a>
+          </div>
+          <p style="font-size: 12px; color: var(--neutral-50); margin-top: 8px; font-family: monospace;">padding: 16px 20px · height: 58px · font: 600 16px · tracking: +0.32px · border: 0.8px solid</p>
+        </div>
+
+        <div>
+          <p class="kit-label">Button Small — .button-s (font-size: 16px)</p>
+          <div class="kit-row">
+            <a href="#" class="btn btn-primary" style="padding: 12px 20px; font-size: 16px; font-weight: 600; letter-spacing: 0.32px; border: 0.8px solid var(--color-ink); min-height: 50px;">Sign In</a>
+            <a href="#" class="btn btn-outline" style="padding: 12px 20px; font-size: 16px; font-weight: 600; letter-spacing: 0.32px; border: 0.8px solid var(--color-ink); min-height: 50px;">Let's Talk</a>
+            <a href="#" class="btn btn-outline" style="padding: 12px 24px; font-size: 16px; font-weight: 600; letter-spacing: 0.32px; border: 0.8px solid var(--color-ink); min-height: 50px; gap: 8px; display: inline-flex; align-items: center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </a>
+          </div>
+          <p style="font-size: 12px; color: var(--neutral-50); margin-top: 8px; font-family: monospace;">padding: 12px 20px · height: 50px · font: 600 16px · tracking: +0.32px · border: 0.8px solid</p>
+        </div>
+
+        <div>
+          <p class="kit-label">Social / Footer Tags — pill tags on dark background</p>
+          <div style="background: var(--neutral-100); padding: 24px 32px; border-radius: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="#" style="display: inline-flex; align-items: center; padding: 8px 20px; border-radius: 100px; background: var(--neutral-100); border: 0.8px solid var(--neutral-60); color: white; font-size: 16px; font-weight: 500; letter-spacing: -0.32px; text-decoration: none; transition: opacity 0.2s;">Instagram</a>
+            <a href="#" style="display: inline-flex; align-items: center; padding: 8px 20px; border-radius: 100px; background: var(--neutral-100); border: 0.8px solid var(--neutral-60); color: white; font-size: 16px; font-weight: 500; letter-spacing: -0.32px; text-decoration: none; transition: opacity 0.2s;">Behance</a>
+            <a href="#" style="display: inline-flex; align-items: center; padding: 8px 20px; border-radius: 100px; background: var(--neutral-100); border: 0.8px solid var(--neutral-60); color: white; font-size: 16px; font-weight: 500; letter-spacing: -0.32px; text-decoration: none; transition: opacity 0.2s;">Twitter</a>
+            <a href="#" style="display: inline-flex; align-items: center; padding: 8px 20px; border-radius: 100px; background: var(--neutral-100); border: 0.8px solid var(--neutral-60); color: white; font-size: 16px; font-weight: 500; letter-spacing: -0.32px; text-decoration: none; transition: opacity 0.2s;">LinkedIn</a>
+          </div>
+          <p style="font-size: 12px; color: var(--neutral-50); margin-top: 8px; font-family: monospace;">bg: #030712 · border: 0.8px solid #4B5563 · font: 500 16px · tracking: -0.32px · radius: 100px</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blog / Post Cards -->
+    <div class="kit-section">
+      <p class="kit-section-title">25 — Blog &amp; Post Cards</p>
+
+      <!-- Featured post card -->
+      <p class="kit-label" style="margin-bottom: 16px;">Featured Post (horizontal, flex row, gap: 32px)</p>
+      <div style="display: flex; gap: 32px; margin-bottom: 40px; border: 1px solid var(--neutral-20); border-radius: 20px; overflow: hidden; padding: 0;">
+        <div style="flex: 0 0 55%; background: var(--neutral-20); border-radius: 20px; min-height: 280px; overflow: hidden; position: relative;">
+          <div style="position: absolute; inset: 0; background: linear-gradient(135deg, var(--neutral-20) 0%, var(--neutral-30) 100%); display: flex; align-items: center; justify-content: center; color: var(--neutral-50); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500;">Post Image</div>
+        </div>
+        <div style="flex: 1; padding: 40px 40px 40px 0; display: flex; flex-direction: column; justify-content: center; gap: 16px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span class="tag">Design</span>
+            <span style="font-size: 14px; color: var(--neutral-50);">May 5, 2024</span>
+          </div>
+          <h3 style="font-size: 40px; font-weight: 600; line-height: 1; letter-spacing: -0.02em;">Exploring Minimal Design Systems</h3>
+          <p style="font-size: 18px; line-height: 27px; color: var(--neutral-70); letter-spacing: 0.36px;">In the fast-paced visual world, minimal design creates focus and clarity for users navigating complex products.</p>
+          <a href="#" class="btn btn-outline" style="align-self: flex-start; padding: 12px 20px; font-size: 16px; font-weight: 600; letter-spacing: 0.32px; border: 0.8px solid var(--color-ink);">Read Article →</a>
+        </div>
+      </div>
+
+      <!-- Blog grid -->
+      <p class="kit-label" style="margin-bottom: 16px;">Blog Grid (3 columns, gap: 24px)</p>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="border-radius: 20px; overflow: hidden; background: var(--neutral-20); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; color: var(--neutral-50); font-size: 13px;">Image</div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="tag">Branding</span>
+            <span style="font-size: 12px; color: var(--neutral-50);">Jun 12, 2024</span>
+          </div>
+          <h4 style="font-size: 22px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em;">How Brand Identity Drives Growth</h4>
+          <p style="font-size: 16px; line-height: 24px; color: var(--neutral-70); letter-spacing: 0.32px;">A strong visual identity is a competitive moat that compounds over time.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="border-radius: 20px; overflow: hidden; background: var(--accent-aqua); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; color: rgba(0,0,0,0.5); font-size: 13px;">Image</div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="tag">AI</span>
+            <span style="font-size: 12px; color: var(--neutral-50);">May 28, 2024</span>
+          </div>
+          <h4 style="font-size: 22px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em;">AI Agents in Modern Sales Pipelines</h4>
+          <p style="font-size: 16px; line-height: 24px; color: var(--neutral-70); letter-spacing: 0.32px;">How leading teams automate high-touch workflows without sacrificing quality.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="border-radius: 20px; overflow: hidden; background: var(--accent-yellow); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; color: rgba(0,0,0,0.4); font-size: 13px;">Image</div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="tag">Growth</span>
+            <span style="font-size: 12px; color: var(--neutral-50);">Apr 15, 2024</span>
+          </div>
+          <h4 style="font-size: 22px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em;">Revenue Operations at Scale</h4>
+          <p style="font-size: 16px; line-height: 24px; color: var(--neutral-70); letter-spacing: 0.32px;">Aligning marketing, sales and CS around a unified data model that actually ships.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dividers -->
+    <div class="kit-section">
+      <p class="kit-section-title">25A — Blog Post / Exact Vertical Rhythm</p>
+      <p style="font-size: 14px; line-height: 22px; color: var(--neutral-60); margin-bottom: 24px; max-width: 720px;">Measured from the Showcasy post template. Use the preceding element’s bottom margin for separation: rich-text headings never receive added top padding.</p>
+      <div style="max-width: 804px; padding: 32px; border: 1px solid var(--neutral-20); border-radius: 20px;">
+        <p style="font-size: 18px; line-height: 27px; letter-spacing: 0.02em; color: var(--neutral-70); margin-bottom: 16px;">Paragraph — 18px / 27px, 16px below</p>
+        <h5 style="font-size: 40px; font-weight: 600; line-height: 40px; letter-spacing: -0.02em; margin-bottom: 32px;">H5 — 40px / 40px, 32px below</h5>
+        <p style="font-size: 18px; line-height: 27px; letter-spacing: 0.02em; color: var(--neutral-70); margin-bottom: 16px;">The paragraph supplies the full gap before the next heading.</p>
+        <h6 style="font-size: 32px; font-weight: 600; line-height: 32px; letter-spacing: -0.02em; margin-bottom: 16px;">H6 — 32px / 32px, 16px below</h6>
+        <p style="font-size: 18px; line-height: 27px; letter-spacing: 0.02em; color: var(--neutral-70); margin-bottom: 16px;">H2, H3, and H5 all use a 32px bottom margin. H6 and paragraphs use 16px.</p>
+        <blockquote style="border-left: 3px solid var(--neutral-100); color: var(--neutral-50); letter-spacing: 0.14px; margin: 40px 0; padding: 32px; font-size: 28px; line-height: 42px;">Blockquote — GxG exception: 28px / 42px, 32px inset padding, 40px external margin.</blockquote>
+      </div>
+    </div>
+
+    <!-- Dividers -->
+    <div class="kit-section">
+      <p class="kit-section-title">26 — Dividers &amp; Structural Lines</p>
+      <div style="display: flex; flex-direction: column; gap: 32px;">
+        <div>
+          <p class="kit-label">Horizontal Divider (--neutral-20)</p>
+          <hr style="border: none; border-top: 1px solid var(--neutral-20); margin: 0;">
+          <p style="font-size: 12px; font-family: monospace; color: var(--neutral-50); margin-top: 8px;">border-top: 1px solid #E5E7EB</p>
+        </div>
+        <div>
+          <p class="kit-label">Section Divider with Spectrum Accent</p>
+          <div style="display: flex; height: 2px; overflow: hidden;">
+            <div style="flex:1; background:#0062FF;"></div>
+            <div style="flex:1; background:#C04DFF;"></div>
+            <div style="flex:1; background:#FF14B1;"></div>
+            <div style="flex:1; background:#24E0FF;"></div>
+            <div style="flex:1; background:#E2E603;"></div>
+          </div>
+          <p style="font-size: 12px; font-family: monospace; color: var(--neutral-50); margin-top: 8px;">5 equal solid stripes · height: 2px · use sparingly for brand moments only</p>
+        </div>
+        <div>
+          <p class="kit-label">Section Vertical Spacing (confirmed: 72px standard)</p>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <div style="width: 8px; height: 72px; background: var(--neutral-100); border-radius: 2px; flex-shrink: 0;"></div>
+              <div>
+                <p style="font-size: 13px; font-weight: 500;">Standard section padding: <code style="background: var(--neutral-10); padding: 2px 8px; border-radius: 4px; font-size: 12px;">72px top / 72px bottom</code></p>
+                <p style="font-size: 12px; color: var(--neutral-50);">Used for most content sections on gxg-labs.com and Showcasy</p>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <div style="width: 8px; height: 80px; background: var(--neutral-60); border-radius: 2px; flex-shrink: 0;"></div>
+              <div>
+                <p style="font-size: 13px; font-weight: 500;">CTA section padding: <code style="background: var(--neutral-10); padding: 2px 8px; border-radius: 4px; font-size: 12px;">80px top / 80px bottom</code></p>
+                <p style="font-size: 12px; color: var(--neutral-50);">Used for CTA and conversion sections</p>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <div style="width: 8px; height: 120px; background: var(--neutral-40); border-radius: 2px; flex-shrink: 0;"></div>
+              <div>
+                <p style="font-size: 13px; font-weight: 500;">Hero padding: <code style="background: var(--neutral-10); padding: 2px 8px; border-radius: 4px; font-size: 12px;">120px top / 100px bottom</code></p>
+                <p style="font-size: 12px; color: var(--neutral-50);">Used for hero sections with maximum breathing room</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Marquee / Ticker -->
+    <div class="kit-section">
+      <p class="kit-section-title">27 — Marquee / Continuous Scroll</p>
+      <p style="font-size: 13px; color: var(--neutral-50); margin-bottom: 24px;">
+        Marquee direction: left · duration: 60s (CSS var: <code style="background: var(--neutral-10); padding: 2px 6px; border-radius: 4px; font-size: 11px;">--marquee-duration: 60s</code>) · gap: 40px between items. Only for logos/supporting content — never for primary CTAs.
+      </p>
+      <div style="overflow: hidden; padding: 24px 0; border: 1px solid var(--neutral-20); border-radius: 16px; background: var(--neutral-10);">
+        <div style="display: flex; gap: 40px; animation: marquee-demo 8s linear infinite; width: max-content;">
+          <div class="logo-placeholder"></div>
+          <div class="logo-placeholder" style="width: 100px;"></div>
+          <div class="logo-placeholder" style="width: 60px;"></div>
+          <div class="logo-placeholder" style="width: 90px;"></div>
+          <div class="logo-placeholder" style="width: 110px;"></div>
+          <div class="logo-placeholder" style="width: 70px;"></div>
+          <div class="logo-placeholder"></div>
+          <div class="logo-placeholder" style="width: 100px;"></div>
+          <div class="logo-placeholder" style="width: 60px;"></div>
+          <div class="logo-placeholder" style="width: 90px;"></div>
+        </div>
+      </div>
+      <style>
+        @keyframes marquee-demo {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .marquee-demo { animation: none; }
+        }
+      </style>
+      <div style="margin-top: 16px; padding: 16px 20px; background: var(--neutral-10); border-radius: 12px; border: 1px solid var(--neutral-20);">
+        <pre style="font-size: 12px; font-family: monospace; color: var(--neutral-60); line-height: 1.6; white-space: pre-wrap;">.marquee-track {
+  display: flex;
+  gap: 40px;
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+  width: max-content;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }  /* duplicate content for seamless loop */
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}</pre>
+      </div>
+    </div>
+
+    <!-- Footer Dark Pattern -->
+    <div class="kit-section">
+      <p class="kit-section-title">28 — Footer (Dark Pattern — confirmed from gxg-labs.com)</p>
+      <p style="font-size: 13px; color: var(--neutral-50); margin-bottom: 24px;">
+        Footer background: <code style="background: var(--neutral-10); padding: 2px 6px; border-radius: 4px; font-size: 11px;">#030712</code> · Padding: 72px top / 48px bottom · Social links as pill tags with <code style="background: var(--neutral-10); padding: 2px 6px; border-radius: 4px; font-size: 11px;">0.8px solid #4B5563</code> border.
+      </p>
+      <div style="border-radius: 20px; overflow: hidden;">
+        <footer style="background: var(--neutral-100); padding: 72px var(--gutter) 48px; color: white;">
+          <div style="max-width: 1440px; margin: 0 auto;">
+            <!-- Top: logo + social -->
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 64px; gap: 40px; flex-wrap: wrap;">
+              <div>
+                <div style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: white; margin-bottom: 6px;">GxG</div>
+                <div style="display:flex; height:2px; width:40px; overflow:hidden;"><div style="flex:1;background:#0062FF;"></div><div style="flex:1;background:#C04DFF;"></div><div style="flex:1;background:#FF14B1;"></div><div style="flex:1;background:#24E0FF;"></div><div style="flex:1;background:#E2E603;"></div></div>
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="#" style="display: inline-flex; align-items: center; padding: 8px 20px; border-radius: 100px; background: transparent; border: 0.8px solid #4B5563; color: white; font-size: 16px; font-weight: 500; letter-spacing: -0.32px; text-decoration: none; transition: opacity 0.2s;">Instagram</a>
+                <a href="#" style="display: inline-flex; align-items: center; padding: 8px 20px; border-radius: 100px; background: transparent; border: 0.8px solid #4B5563; color: white; font-size: 16px; font-weight: 500; letter-spacing: -0.32px; text-decoration: none; transition: opacity 0.2s;">LinkedIn</a>
+                <a href="#" style="display: inline-flex; align-items: center; padding: 8px 20px; border-radius: 100px; background: transparent; border: 0.8px solid #4B5563; color: white; font-size: 16px; font-weight: 500; letter-spacing: -0.32px; text-decoration: none; transition: opacity 0.2s;">Twitter</a>
+              </div>
+            </div>
+            <!-- Nav columns -->
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-bottom: 64px;">
+              <div>
+                <p style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #4B5563; margin-bottom: 20px;">Product</p>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                  <a href="#" style="font-size: 16px; color: #B6BCC6; text-decoration: none; transition: color 0.15s; letter-spacing: 0.32px;">Agents</a>
+                  <a href="#" style="font-size: 16px; color: #B6BCC6; text-decoration: none; transition: color 0.15s; letter-spacing: 0.32px;">Workflows</a>
+                  <a href="#" style="font-size: 16px; color: #B6BCC6; text-decoration: none; transition: color 0.15s; letter-spacing: 0.32px;">Analytics</a>
+                </div>
+              </div>
+              <div>
+                <p style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #4B5563; margin-bottom: 20px;">Company</p>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                  <a href="#" style="font-size: 16px; color: #B6BCC6; text-decoration: none; transition: color 0.15s; letter-spacing: 0.32px;">About</a>
+                  <a href="#" style="font-size: 16px; color: #B6BCC6; text-decoration: none; transition: color 0.15s; letter-spacing: 0.32px;">Blog</a>
+                  <a href="#" style="font-size: 16px; color: #B6BCC6; text-decoration: none; transition: color 0.15s; letter-spacing: 0.32px;">Careers</a>
+                </div>
+              </div>
+              <div>
+                <p style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #4B5563; margin-bottom: 20px;">Resources</p>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                  <a href="#" style="font-size: 16px; color: #B6BCC6; text-decoration: none; transition: color 0.15s; letter-spacing: 0.32px;">Docs</a>
+                  <a href="#" style="font-size: 16px; color: #B6BCC6; text-decoration: none; transition: color 0.15s; letter-spacing: 0.32px;">Changelog</a>
+                  <a href="#" style="font-size: 16px; color: #B6BCC6; text-decoration: none; transition: color 0.15s; letter-spacing: 0.32px;">Status</a>
+                </div>
+              </div>
+              <div>
+                <p style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #4B5563; margin-bottom: 20px;">Legal</p>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                  <a href="#" style="font-size: 16px; color: #B6BCC6; text-decoration: none; transition: color 0.15s; letter-spacing: 0.32px;">Privacy</a>
+                  <a href="#" style="font-size: 16px; color: #B6BCC6; text-decoration: none; transition: color 0.15s; letter-spacing: 0.32px;">Terms</a>
+                  <a href="#" style="font-size: 16px; color: #B6BCC6; text-decoration: none; transition: color 0.15s; letter-spacing: 0.32px;">Security</a>
+                </div>
+              </div>
+            </div>
+            <!-- Bottom bar -->
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 0.8px solid #1F2937; flex-wrap: wrap; gap: 16px;">
+              <p style="font-size: 14px; color: #4B5563; letter-spacing: 0.14px;">© 2026 GxG Labs, Inc. All rights reserved.</p>
+              <p style="font-size: 14px; color: #4B5563; letter-spacing: 0.14px;">Built with AI, shipped with care.</p>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- CTA with Neutral-20 background -->
+    <div class="kit-section">
+      <p class="kit-section-title">29 — CTA Section Variants</p>
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+
+        <div>
+          <p class="kit-label">Variant A — Dark (#030712)</p>
+          <div style="border-radius: 20px; overflow: hidden;">
+            <div style="background: var(--neutral-100); padding: 80px 48px; text-align: center;">
+              <h2 style="font-size: 64px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; color: white; margin-bottom: 20px;">Ready to ship?</h2>
+              <p style="font-size: 22px; color: var(--neutral-40); margin-bottom: 40px; letter-spacing: 0.44px;">Join 2,000+ teams running AI agents on GxG.</p>
+              <a href="#" class="btn btn-primary-inverse" style="padding: 24px 48px; font-size: 22px; font-weight: 600; letter-spacing: 0.32px; border: 0.8px solid white;">Start free trial</a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="kit-label">Variant B — Neutral-20 (#E5E7EB) — confirmed from home-v2</p>
+          <div style="border-radius: 20px; overflow: hidden;">
+            <div style="background: #E5E7EB; padding: 80px 48px; text-align: center;">
+              <h2 style="font-size: 64px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; color: var(--neutral-100); margin-bottom: 20px;">Let's build together.</h2>
+              <p style="font-size: 22px; color: var(--neutral-70); margin-bottom: 40px; letter-spacing: 0.44px;">Scale your go-to-market with AI agents that never sleep.</p>
+              <a href="#" class="btn btn-primary" style="padding: 24px 48px; font-size: 22px; font-weight: 600; letter-spacing: 0.32px; border: 0.8px solid var(--color-ink);">Get started</a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="kit-label">Variant C — Accent (e.g. Yellow)</p>
+          <div style="border-radius: 20px; overflow: hidden;">
+            <div style="background: var(--accent-yellow); padding: 80px 48px; text-align: center;">
+              <h2 style="font-size: 64px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; color: var(--neutral-100); margin-bottom: 20px;">10× results. Day one.</h2>
+              <p style="font-size: 22px; color: rgba(0,0,0,0.6); margin-bottom: 40px; letter-spacing: 0.44px;">Start your free trial and see the impact immediately.</p>
+              <a href="#" class="btn btn-primary" style="padding: 24px 48px; font-size: 22px; font-weight: 600; letter-spacing: 0.32px; border: 0.8px solid var(--color-ink);">Try it free</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Link Styles -->
+    <div class="kit-section">
+      <p class="kit-section-title">30 — Link Styles</p>
+      <div class="kit-row" style="flex-direction: column; align-items: flex-start; gap: 20px;">
+        <div>
+          <p class="kit-label">Text Link (in body copy)</p>
+          <p style="font-size: 18px; line-height: 27px; color: var(--neutral-70); letter-spacing: 0.36px;">
+            Our platform supports <a href="#" style="color: var(--neutral-100); text-decoration: underline; text-underline-offset: 3px; font-weight: 500;">custom integrations</a> with all major CRMs.
+          </p>
+        </div>
+        <div>
+          <p class="kit-label">Navigation Link</p>
+          <div style="display: flex; gap: 32px;">
+            <a href="#" style="font-size: 16px; font-weight: 500; color: var(--neutral-70); letter-spacing: 0.32px; text-decoration: none; transition: color 0.15s;">Product</a>
+            <a href="#" style="font-size: 16px; font-weight: 500; color: var(--neutral-70); letter-spacing: 0.32px; text-decoration: none; transition: color 0.15s;">Solutions</a>
+            <a href="#" style="font-size: 16px; font-weight: 500; color: var(--neutral-100); letter-spacing: 0.32px; text-decoration: none; font-weight: 600; border-bottom: 1.5px solid var(--neutral-100);">Pricing ← active</a>
+          </div>
+        </div>
+        <div>
+          <p class="kit-label">Link with Arrow (→ pattern)</p>
+          <a href="#" style="font-size: 16px; font-weight: 600; color: var(--neutral-100); text-decoration: none; letter-spacing: 0.32px; display: inline-flex; align-items: center; gap: 6px; transition: opacity 0.2s;">
+            View all case studies →
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================================================================
+       SECTION 31: LAYOUT COMPOSITIONS
+  ================================================================ -->
+  <div class="kit-section" id="layouts">
+    <p class="kit-section-title">31 — Layout Compositions</p>
+    <p style="font-size: 15px; color: var(--neutral-60); margin-bottom: 40px; max-width: 640px;">
+      All sections use <strong>72px</strong> vertical padding. Columns are flex or grid. Container max-width: <strong>1440px</strong> with <code style="background: var(--neutral-10); padding: 2px 8px; border-radius: 4px; font-size: 13px;">clamp(20px, 5vw, 72px)</code> gutters. Gaps and proportions are confirmed from live sites.
+    </p>
+
+    <!-- 1. Single column centered -->
+    <p class="kit-label">A — Single column centered (editorial / CTA)</p>
+    <div style="border: 1px solid var(--neutral-20); border-radius: 16px; overflow: hidden; margin-bottom: 40px;">
+      <div style="padding: 72px 48px; background: white; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0;">
+        <p style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--neutral-50); margin-bottom: 20px;">Eyebrow label</p>
+        <h2 style="font-size: clamp(40px, 5vw, 62px); font-weight: 700; line-height: 1; letter-spacing: -0.045em; color: var(--color-ink); margin-bottom: 24px; max-width: 640px;">One focused headline<br>that earns its space</h2>
+        <p style="font-size: 20px; line-height: 1.5; color: var(--neutral-60); margin-bottom: 40px; max-width: 520px;">Supporting copy sits below at a comfortable reading width. Never wider than 560–640px in a centered layout.</p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+          <button class="btn btn-primary btn-lg">Get started</button>
+          <button class="btn btn-outline btn-lg">Learn more</button>
+        </div>
+      </div>
+    </div>
+    <p style="font-size: 12px; font-family: monospace; color: var(--neutral-50); margin-bottom: 48px;">max-width: 640px on headline · 520px on body · section padding: 72px · button row gap: 12px</p>
+
+    <div class="kit-divider"></div>
+
+    <!-- 2. Two column equal 50/50 -->
+    <p class="kit-label">B — Two columns equal (50/50) — heading + body block</p>
+    <div style="border: 1px solid var(--neutral-20); border-radius: 16px; overflow: hidden; margin-bottom: 40px;">
+      <div style="padding: 72px 48px; background: white;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;">
+          <!-- Left: section heading -->
+          <div>
+            <p style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--neutral-50); margin-bottom: 16px;">Section label</p>
+            <h2 style="font-size: clamp(34px, 3.5vw, 48px); font-weight: 700; line-height: 1.05; letter-spacing: -0.04em; color: var(--color-ink); margin-bottom: 0;">Two equal columns with generous gap between them</h2>
+          </div>
+          <!-- Right: body + CTA -->
+          <div style="display: flex; flex-direction: column; gap: 24px; padding-top: 8px;">
+            <p style="font-size: 18px; line-height: 1.6; color: var(--neutral-60);">The right column holds supporting copy, a list, or a CTA. Columns align to the top — never force-stretch vertically to match heights.</p>
+            <p style="font-size: 18px; line-height: 1.6; color: var(--neutral-60);">Gap between columns is 48–56px. Never less than 40px — the whitespace is doing composition work.</p>
+            <div>
+              <button class="btn btn-outline btn-md">View all work →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size: 12px; font-family: monospace; color: var(--neutral-50); margin-bottom: 48px;">grid: 1fr 1fr · gap: 56px · section padding: 72px · align-items: start</p>
+
+    <div class="kit-divider"></div>
+
+    <!-- 3. Two column asymmetric 2:1 -->
+    <p class="kit-label">C — Two columns asymmetric (≈2:1) — large heading left, compact block right</p>
+    <div style="border: 1px solid var(--neutral-20); border-radius: 16px; overflow: hidden; margin-bottom: 40px;">
+      <div style="padding: 72px 48px; background: white;">
+        <div style="display: flex; gap: 24px; align-items: flex-start;">
+          <!-- Left: big heading — ~65% -->
+          <div style="flex: 2; min-width: 0;">
+            <h2 style="font-size: clamp(40px, 4.5vw, 62px); font-weight: 700; line-height: 1; letter-spacing: -0.045em; color: var(--color-ink); margin: 0;">A large statement headline that takes most of the horizontal space</h2>
+          </div>
+          <!-- Right: compact body — ~35% -->
+          <div style="flex: 1; min-width: 0; padding-top: 8px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start;">
+            <p style="font-size: 16px; line-height: 1.65; color: var(--neutral-60);">Tight body copy or a list of services sits in the narrower column. Gap between columns is small — 24px — because the heading dominates.</p>
+            <button class="btn btn-outline btn-sm">About us →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size: 12px; font-family: monospace; color: var(--neutral-50); margin-bottom: 48px;">flex: 2 / flex: 1 · gap: 24px · align-items: flex-start · section padding: 72px</p>
+
+    <div class="kit-divider"></div>
+
+    <!-- 4. Image left + Text right (~1:2) -->
+    <p class="kit-label">D — Image + Text (≈1:2) — image left, content right</p>
+    <div style="border: 1px solid var(--neutral-20); border-radius: 16px; overflow: hidden; margin-bottom: 40px;">
+      <div style="padding: 72px 48px; background: white;">
+        <div style="display: flex; gap: 56px; align-items: center;">
+          <!-- Image placeholder — ~35% -->
+          <div style="flex: 0 0 35%; aspect-ratio: 4/3; background: var(--neutral-10); border: 1px solid var(--neutral-20); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: var(--neutral-40); font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;">Image</div>
+          <!-- Text block — ~65% -->
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 24px;">
+            <div>
+              <p style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--neutral-50); margin-bottom: 16px;">About us</p>
+              <h2 style="font-size: clamp(32px, 3vw, 44px); font-weight: 700; line-height: 1.05; letter-spacing: -0.04em; color: var(--color-ink); margin-bottom: 20px;">The image takes a third.<br>The text takes the rest.</h2>
+              <p style="font-size: 18px; line-height: 1.65; color: var(--neutral-60);">Image column is always smaller — roughly 1:2 ratio. The gap between image and text is 48–56px. Align both columns to center vertically when image is shorter than text block.</p>
+            </div>
+            <button class="btn btn-outline btn-md">Learn more →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size: 12px; font-family: monospace; color: var(--neutral-50); margin-bottom: 48px;">flex: 0 0 35% / flex: 1 · gap: 56px · align-items: center · section padding: 72px</p>
+
+    <div class="kit-divider"></div>
+
+    <!-- 5. Text left + Image right (mirrored) -->
+    <p class="kit-label">E — Text + Image (≈2:1) — content left, image right (alternate direction)</p>
+    <div style="border: 1px solid var(--neutral-20); border-radius: 16px; overflow: hidden; margin-bottom: 40px;">
+      <div style="padding: 72px 48px; background: white;">
+        <div style="display: flex; gap: 56px; align-items: center;">
+          <!-- Text block — ~65% -->
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 24px;">
+            <div>
+              <p style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--neutral-50); margin-bottom: 16px;">Features</p>
+              <h2 style="font-size: clamp(32px, 3vw, 44px); font-weight: 700; line-height: 1.05; letter-spacing: -0.04em; color: var(--color-ink); margin-bottom: 20px;">Alternate the image position between sections</h2>
+              <p style="font-size: 18px; line-height: 1.65; color: var(--neutral-60);">For multi-feature pages, alternate image left / image right across sections. This keeps the scan rhythm dynamic without changing column proportions.</p>
+            </div>
+            <button class="btn btn-primary btn-md">Explore features</button>
+          </div>
+          <!-- Image placeholder — ~35% -->
+          <div style="flex: 0 0 35%; aspect-ratio: 4/3; background: var(--neutral-10); border: 1px solid var(--neutral-20); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: var(--neutral-40); font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;">Image</div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size: 12px; font-family: monospace; color: var(--neutral-50); margin-bottom: 48px;">Same as D but reversed · alternate between sections for feature deep-dives</p>
+
+    <div class="kit-divider"></div>
+
+    <!-- 6. Three column cards -->
+    <p class="kit-label">F — Three columns equal (1/3 each) — feature / blog grid</p>
+    <div style="border: 1px solid var(--neutral-20); border-radius: 16px; overflow: hidden; margin-bottom: 40px;">
+      <div style="padding: 72px 48px; background: white;">
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+          <div class="card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div class="feature-title">Card title one</div>
+            <p class="feature-desc">Short description that fits in two or three lines at most inside a card.</p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <div class="feature-title">Card title two</div>
+            <p class="feature-desc">Gap between cards is 24–32px. Cards are equal height via grid row stretch.</p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="feature-title">Card title three</div>
+            <p class="feature-desc">Section header lives above the grid, not inside a column. Full width, centered or left-aligned.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size: 12px; font-family: monospace; color: var(--neutral-50); margin-bottom: 48px;">grid: repeat(3, 1fr) · gap: 24–32px · section padding: 72px · tablets: 2 cols · mobile: 1 col</p>
+
+    <div class="kit-divider"></div>
+
+    <!-- 7. Horizontal list row -->
+    <p class="kit-label">G — Horizontal row list — project / work row</p>
+    <div style="border: 1px solid var(--neutral-20); border-radius: 16px; overflow: hidden; margin-bottom: 40px;">
+      <div style="padding: 72px 48px; background: white;">
+        <div style="display: flex; flex-direction: column; gap: 0;">
+          <!-- Row header -->
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 40px;">
+            <h2 style="font-size: clamp(34px, 3.5vw, 48px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: var(--color-ink);">Selected work</h2>
+            <button class="btn btn-outline btn-sm">View all →</button>
+          </div>
+          <!-- List rows -->
+          <div style="display: flex; flex-direction: column; gap: 0;">
+            <div style="display: flex; align-items: center; padding: 28px 0; border-top: 1px solid var(--neutral-20); gap: 72px;">
+              <div style="flex: 2; font-size: 24px; font-weight: 600; letter-spacing: -0.03em; color: var(--color-ink);">Brand Identity System</div>
+              <div style="flex: 1.5; font-size: 16px; color: var(--neutral-60); line-height: 1.5;">Complete visual system for a B2B SaaS company launching in 2024.</div>
+              <div style="flex: 0 0 auto;"><span class="tag">Branding</span></div>
+            </div>
+            <div style="display: flex; align-items: center; padding: 28px 0; border-top: 1px solid var(--neutral-20); gap: 72px;">
+              <div style="flex: 2; font-size: 24px; font-weight: 600; letter-spacing: -0.03em; color: var(--color-ink);">Marketing Site Redesign</div>
+              <div style="flex: 1.5; font-size: 16px; color: var(--neutral-60); line-height: 1.5;">Rebuilt from scratch with a new design system and CMS architecture.</div>
+              <div style="flex: 0 0 auto;"><span class="tag">Web Design</span></div>
+            </div>
+            <div style="display: flex; align-items: center; padding: 28px 0; border-top: 1px solid var(--neutral-20); border-bottom: 1px solid var(--neutral-20); gap: 72px;">
+              <div style="flex: 2; font-size: 24px; font-weight: 600; letter-spacing: -0.03em; color: var(--color-ink);">Webflow Template Pack</div>
+              <div style="flex: 1.5; font-size: 16px; color: var(--neutral-60); line-height: 1.5;">A set of 12 templates built for agencies and independent studios.</div>
+              <div style="flex: 0 0 auto;"><span class="tag">Templates</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size: 12px; font-family: monospace; color: var(--neutral-50); margin-bottom: 48px;">flex row · gap: 72px between columns · rows separated by border-top: 1px solid --neutral-20 · row padding: 28px 0</p>
+
+    <div class="kit-divider"></div>
+
+    <!-- Spacing rules summary -->
+    <p class="kit-label">Whitespace rules — confirmed from live sites</p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px;">
+      <div style="background: var(--neutral-10); border: 1px solid var(--neutral-20); border-radius: 12px; padding: 24px;">
+        <p style="font-size: 14px; font-weight: 600; color: var(--color-ink); margin-bottom: 12px;">Section vertical padding</p>
+        <p style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink); margin-bottom: 4px;">72px</p>
+        <p style="font-size: 13px; color: var(--neutral-60);">Standard for all content sections. Footer bottom: 48px.</p>
+      </div>
+      <div style="background: var(--neutral-10); border: 1px solid var(--neutral-20); border-radius: 12px; padding: 24px;">
+        <p style="font-size: 14px; font-weight: 600; color: var(--color-ink); margin-bottom: 12px;">2-column gap</p>
+        <p style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink); margin-bottom: 4px;">48–72px</p>
+        <p style="font-size: 13px; color: var(--neutral-60);">Equal columns: 48–56px. Asymmetric / heading rows: up to 72px.</p>
+      </div>
+      <div style="background: var(--neutral-10); border: 1px solid var(--neutral-20); border-radius: 12px; padding: 24px;">
+        <p style="font-size: 14px; font-weight: 600; color: var(--color-ink); margin-bottom: 12px;">3-column card gap</p>
+        <p style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink); margin-bottom: 4px;">24–32px</p>
+        <p style="font-size: 13px; color: var(--neutral-60);">Feature grids, blog grids, pricing cards.</p>
+      </div>
+      <div style="background: var(--neutral-10); border: 1px solid var(--neutral-20); border-radius: 12px; padding: 24px;">
+        <p style="font-size: 14px; font-weight: 600; color: var(--color-ink); margin-bottom: 12px;">Content max-width</p>
+        <p style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink); margin-bottom: 4px;">1440px</p>
+        <p style="font-size: 13px; color: var(--neutral-60);">Container. Reading column (body text): max 640–760px.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       SECTION 32: ARTICLE / KNOWLEDGE BASE DETAIL LAYOUT
+       Corrected pattern — audited against kb.agents.gxg-labs.com/entity/*
+  ================================================================ -->
+  <div class="kit-section" id="kb-detail" style="max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter) 48px;">
+    <p class="kit-section-title">32 — Article / Knowledge Base Detail Layout (corrected)</p>
+    <p style="font-size: 15px; color: var(--neutral-60); margin-bottom: 24px; max-width: 720px;">
+      Long-form entry + persistent metadata sidebar, as used by <code style="background: var(--neutral-10); padding: 2px 8px; border-radius: 4px; font-size: 13px;">kb.agents.gxg-labs.com/entity/*</code>. Two errors found in the live template are corrected here: a translucent, blurred sticky header that let scrolled headings bleed through, and spacing values ignoring the <code style="background: var(--neutral-10); padding: 2px 8px; border-radius: 4px; font-size: 13px;">space-*</code> scale (7, 9, 14, 17, 23, 29, 38, 44, 82px…) instead of using it.
+    </p>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px;">
+      <div style="border: 1px solid #FCA5A5; background: #FEF2F2; border-radius: 12px; padding: 16px;">
+        <p style="font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #B42318; margin-bottom: 8px;">Don't — glass sticky header</p>
+        <p style="font-family: monospace; font-size: 12px; color: #7A271A; line-height: 1.6; margin: 0;">background: rgba(255,255,255,.97);<br>backdrop-filter: blur(14px);</p>
+        <p style="font-size: 12px; color: #7A271A; margin: 8px 0 0;">Scrolled H1/body text bleeds through as a visible ghost.</p>
+      </div>
+      <div style="border: 1px solid #cfeeda; background: #eaf8ee; border-radius: 12px; padding: 16px;">
+        <p style="font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #087443; margin-bottom: 8px;">Do — opaque sticky header</p>
+        <p style="font-family: monospace; font-size: 12px; color: #065f36; line-height: 1.6; margin: 0;">background: var(--color-bg); /* #FFFFFF, 100% */<br>border-bottom: 1px solid var(--color-border);</p>
+        <p style="font-size: 12px; color: #065f36; margin: 8px 0 0;">No blur, no transparency. Content never bleeds through.</p>
+      </div>
+    </div>
+
+    <p class="kit-label">Live pattern — content column + sticky sidebar</p>
+    <div style="border: 1px solid var(--neutral-20); border-radius: 16px; overflow: hidden;">
+      <div style="background: var(--neutral-0); border-bottom: 1px solid var(--neutral-20); padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between;">
+        <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">GxG</span>
+        <span style="display: inline-flex; align-items: center; height: 36px; padding: 0 var(--space-4); border: 0.8px solid var(--color-ink); border-radius: var(--radius-pill); font-size: 13px; font-weight: 600;">&larr; All entries</span>
+      </div>
+      <div style="padding: var(--space-8) var(--space-6); background: var(--neutral-0);">
+        <div style="display: grid; grid-template-columns: minmax(0,1fr) 260px; gap: var(--space-8); align-items: start;">
+
+          <!-- Content column -->
+          <div>
+            <div style="display: flex; gap: var(--space-2); margin-bottom: var(--space-4);">
+              <span style="display: inline-flex; align-items: center; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--neutral-10); border: 1px solid var(--neutral-20); font-size: 12px; font-weight: 600;">Blueprint</span>
+              <span style="display: inline-flex; align-items: center; padding: 4px 12px; border-radius: var(--radius-pill); background: #eaf8ee; border: 1px solid #cfeeda; color: #087443; font-size: 12px; font-weight: 600;">Published</span>
+            </div>
+            <h3 style="font-size: 32px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: var(--space-4);">Entry Title Goes Here</h3>
+            <p style="font-size: 16px; color: var(--neutral-70); line-height: 1.5; margin-bottom: var(--space-6); max-width: 60ch;">One or two sentences summarizing the entry, in the standard paragraph color and a comfortable reading line-height.</p>
+            <h4 style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin: var(--space-10) 0 var(--space-4);">Section heading</h4>
+            <p style="font-size: 15px; color: var(--neutral-70); line-height: 1.6; margin-bottom: var(--space-4);">Body copy under a section heading uses the same reading rhythm as the lede, just smaller.</p>
+            <div style="background: var(--neutral-100); color: #F9FAFB; border-radius: 12px; padding: var(--space-6); font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12px; line-height: 1.6;">git-repository<br>&nbsp;&nbsp;skill + data</div>
+          </div>
+
+          <!-- Sidebar -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+            <div style="border: 1px solid var(--neutral-20); border-radius: var(--radius-card); padding: var(--space-6);">
+              <p style="font-size: 15px; font-weight: 600; margin-bottom: var(--space-4);">Taxonomy</p>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);">
+                <span style="display: inline-flex; align-items: center; padding: 4px 12px; border: 1px solid var(--neutral-20); border-radius: var(--radius-pill); font-size: 12px; color: var(--neutral-60);">Working Systems</span>
+                <span style="display: inline-flex; align-items: center; padding: 4px 12px; border: 1px solid var(--neutral-20); border-radius: var(--radius-pill); font-size: 12px; color: var(--neutral-60);">Agent Architecture</span>
+              </div>
+            </div>
+            <div style="border: 1px solid var(--neutral-20); border-radius: var(--radius-card); padding: var(--space-6);">
+              <p style="font-size: 15px; font-weight: 600; margin-bottom: var(--space-4);">Similar entries</p>
+              <div>
+                <div style="padding: var(--space-3) 0; border-bottom: 1px solid var(--neutral-20);">
+                  <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--neutral-50); margin-bottom: 4px;">Blueprint</p>
+                  <p style="font-size: 14px; font-weight: 600; margin: 0;">Related entry title</p>
+                </div>
+                <div style="padding: var(--space-3) 0;">
+                  <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--neutral-50); margin-bottom: 4px;">Insight</p>
+                  <p style="font-size: 14px; font-weight: 600; margin: 0;">Second related entry</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <p style="font-size: 12px; color: var(--neutral-50); margin-top: 12px; font-family: monospace;">
+      grid: minmax(470px,760px) 300px, gap: var(--space-18) · aside top: header-height + var(--space-6) · side-card: padding var(--space-6), gap var(--space-4) between cards · row padding var(--space-3) · tag padding 4px 12px, gap var(--space-2) · code block padding var(--space-6)
+    </p>
+  </div>
+
+  <!-- Final footer for the kit page -->
+  <div style="background: var(--neutral-100); padding: 32px var(--gutter); text-align: center; margin-top: 0;">
+    <div style="max-width: 1440px; margin: 0 auto;">
+      <div style="display:flex; height:2px; max-width:300px; margin:0 auto 20px; overflow:hidden;"><div style="flex:1;background:#0062FF;"></div><div style="flex:1;background:#C04DFF;"></div><div style="flex:1;background:#FF14B1;"></div><div style="flex:1;background:#24E0FF;"></div><div style="flex:1;background:#E2E603;"></div></div>
+      <p style="font-size: 13px; color: var(--neutral-50);">GxG Design System · UI Kit v1.0 · gxg-labs.com + showcasy.webflow.io · Based on live computed styles</p>
+    </div>
+  </div>
+
+</body>
+</html>

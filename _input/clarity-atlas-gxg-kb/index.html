@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GxG Knowledge - База знаний Hermes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js" defer></script>
+    <style>
+      :root {
+        --white: #fff;
+        --quiet: #f9fafb;
+        --line: #e5e7eb;
+        --line-strong: #d1d5db;
+        --soft: #b6bcc6;
+        --muted: #6b7280;
+        --copy: #374151;
+        --ink: #030712;
+        --pink: #ff14b1;
+        --violet: #c04dff;
+        --blue: #0062ff;
+        --aqua: #24e0ff;
+        --yellow: #e2e603;
+        --green: #087443;
+        --green-bg: #eaf8ee;
+        --red: #b42318;
+        --red-bg: #fff2f0;
+        --font: "Inter Tight", Arial, sans-serif;
+        --radius: 20px;
+        --pill: 999px;
+        --header: 72px;
+        --gutter: clamp(20px, 5vw, 72px);
+        --max: 1440px;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--white);
+        font: 400 16px/1.5 var(--font);
+        letter-spacing: .01em;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      button, input, select { color: inherit; font: inherit; }
+      button { cursor: pointer; }
+      [hidden] { display: none !important; }
+      :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+      .skip {
+        position: fixed;
+        top: -56px;
+        left: 20px;
+        z-index: 40;
+        padding: 12px 20px;
+        color: var(--white);
+        background: var(--ink);
+        border-radius: var(--pill);
+      }
+      .skip:focus { top: 12px; }
+      .container {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding-right: var(--gutter);
+        padding-left: var(--gutter);
+      }
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        height: var(--header);
+        border-bottom: 1px solid var(--line);
+        background: rgba(255,255,255,.97);
+      }
+      .header-row {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-shrink: 0;
+        text-decoration: none;
+      }
+      .mark {
+        position: relative;
+        display: inline-block;
+        padding-bottom: 8px;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -.055em;
+      }
+      .mark::after {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        content: "";
+        background: linear-gradient(90deg, var(--pink), var(--violet) 25%, var(--blue) 50%, var(--aqua) 75%, var(--yellow));
+      }
+      .brand-name {
+        padding-left: 16px;
+        border-left: 1px solid var(--line);
+        color: var(--copy);
+        font-weight: 500;
+      }
+      .read-only {
+        margin-left: auto;
+        padding: 9px 15px;
+        border: 1px solid var(--line);
+        border-radius: var(--pill);
+        color: var(--copy);
+        background: var(--quiet);
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .header-link, .button {
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 11px 20px;
+        text-decoration: none;
+        font-weight: 600;
+        border: 1px solid var(--ink);
+        border-radius: var(--pill);
+        background: var(--white);
+        transition: opacity .2s;
+      }
+      .button.dark { background: var(--ink); color: var(--white); }
+      .button.soft { border-color: var(--line); color: var(--copy); }
+      .button:hover, .header-link:hover, .tag:hover { opacity: .62; }
+      .mobile { display: none; }
+
+      .hero {
+        padding: clamp(48px, 6vw, 74px) 0 42px;
+      }
+      .hero-row {
+        display: grid;
+        grid-template-columns: minmax(430px, 1fr) minmax(380px, .84fr);
+        gap: clamp(40px, 7vw, 94px);
+        align-items: end;
+      }
+      .eyebrow { margin: 0 0 18px; color: var(--copy); font-size: 18px; font-weight: 500; }
+      h1, h2, h3, h4, p { margin-top: 0; }
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(60px, 6.6vw, 92px);
+        line-height: .97;
+        letter-spacing: -.055em;
+      }
+      .hero h1 span { color: var(--soft); }
+      .hero-copy {
+        margin: 0 0 26px;
+        color: var(--copy);
+        font-size: 21px;
+        line-height: 1.36;
+      }
+      .search {
+        height: 62px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 5px 6px 5px 22px;
+        border: 1px solid var(--ink);
+        border-radius: var(--pill);
+      }
+      .search svg { flex-shrink: 0; color: var(--muted); }
+      .search input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        font-size: 17px;
+      }
+      .search input::placeholder { color: var(--muted); }
+      .search button {
+        height: 50px;
+        padding: 0 22px;
+        border: 0;
+        border-radius: var(--pill);
+        color: var(--white);
+        background: var(--ink);
+        font-weight: 600;
+      }
+      .search-status {
+        min-height: 23px;
+        margin: 15px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .catalog {
+        border-top: 1px solid var(--line);
+        padding: 38px 0 74px;
+      }
+      .catalog-grid {
+        display: grid;
+        grid-template-columns: 276px minmax(0, 1fr);
+        gap: clamp(30px, 4vw, 54px);
+      }
+      .filter-panel {
+        align-self: start;
+        position: sticky;
+        top: calc(var(--header) + 26px);
+      }
+      .filter-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 26px;
+      }
+      .filter-head h2 {
+        margin: 0;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: -.03em;
+      }
+      .clear {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        font-size: 14px;
+      }
+      .filter-group {
+        padding: 0 0 22px;
+        margin: 0 0 22px;
+        border-bottom: 1px solid var(--line);
+      }
+      .filter-group h3 {
+        margin: 0 0 13px;
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: .1em;
+      }
+      .choice {
+        min-height: 39px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 4px 0;
+        color: var(--copy);
+      }
+      .choice input { accent-color: var(--ink); width: 16px; height: 16px; }
+      .choice .count { margin-left: auto; color: var(--muted); font-size: 13px; }
+      .filter-panel select, .filter-panel input[type="date"] {
+        width: 100%;
+        height: 44px;
+        padding: 0 12px;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: var(--white);
+      }
+      .dates { display: grid; gap: 8px; }
+      .range-row {
+        display: flex;
+        justify-content: space-between;
+        color: var(--copy);
+        font-size: 14px;
+        margin-bottom: 9px;
+      }
+      input[type="range"] { width: 100%; accent-color: var(--ink); }
+      .results-head {
+        min-height: 52px;
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        gap: 20px;
+        margin-bottom: 22px;
+      }
+      .results-head h2 {
+        margin: 0 0 5px;
+        font-size: clamp(31px, 3vw, 40px);
+        line-height: 1;
+        letter-spacing: -.045em;
+      }
+      .results-subtitle { color: var(--muted); margin: 0; }
+      .filter-trigger { display: none; }
+      .entity-list { display: grid; gap: 14px; }
+      .entity-card {
+        display: block;
+        padding: 25px 27px 23px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        color: inherit;
+        text-decoration: none;
+        transition: border-color .18s;
+      }
+      .entity-card:hover { border-color: var(--ink); }
+      .entity-card.archived { opacity: .5; }
+      .entity-card.archived .entity-title { text-decoration: line-through; }
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        gap: 18px;
+        margin-bottom: 10px;
+      }
+      .badges { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+      .badge {
+        min-height: 29px;
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 12px;
+        border-radius: var(--pill);
+        background: var(--quiet);
+        border: 1px solid var(--line);
+        color: var(--copy);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .badge.published { color: var(--green); background: var(--green-bg); border-color: #cfeeda; }
+      .badge.draft { color: var(--muted); }
+      .badge.archived { color: var(--red); background: var(--red-bg); }
+      .entity-title {
+        margin: 0 0 9px;
+        font-size: 27px;
+        line-height: 1.13;
+        letter-spacing: -.03em;
+      }
+      .entity-summary {
+        max-width: 72ch;
+        margin: 0 0 20px;
+        color: var(--copy);
+        line-height: 1.55;
+      }
+      .card-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+      .tag {
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 13px;
+        border: 1px solid var(--line);
+        border-radius: var(--pill);
+        background: var(--white);
+        color: var(--copy);
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .tag.domain { border-color: #caddff; background: #f3f7ff; color: #004cc7; }
+      .tag.pillar { border-color: #ebd0ff; background: #fbf5ff; color: #7132a8; }
+      .meta { color: var(--muted); font-size: 14px; white-space: nowrap; }
+      .pagination {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 27px;
+      }
+      .pagination p { color: var(--muted); margin: 0; }
+      .pagination-actions { display: flex; gap: 8px; }
+      .pagination .button { min-height: 44px; padding: 8px 16px; }
+
+      .state {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: clamp(34px, 5vw, 52px);
+        text-align: center;
+      }
+      .state-icon {
+        width: 58px;
+        height: 58px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 22px;
+        border-radius: 50%;
+        background: var(--quiet);
+        font-size: 26px;
+      }
+      .state h3 {
+        margin: 0 auto 12px;
+        max-width: 560px;
+        font-size: clamp(29px, 3vw, 38px);
+        line-height: 1.08;
+        letter-spacing: -.04em;
+      }
+      .state p { max-width: 510px; margin: 0 auto 25px; color: var(--copy); }
+      .state .button { margin: 0 4px; }
+      .skeleton-list { display: grid; gap: 14px; }
+      .skeleton {
+        height: 181px;
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+      }
+      .pulse {
+        height: 14px;
+        margin-bottom: 16px;
+        border-radius: var(--pill);
+        background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 46%, #f3f4f6 65%);
+        background-size: 220% 100%;
+        animation: shimmer 1.3s infinite linear;
+      }
+      .pulse.short { width: 31%; }
+      .pulse.title { width: 62%; height: 25px; }
+      .pulse.body { width: 87%; }
+      @keyframes shimmer { to { background-position: -220% 0; } }
+
+      /* Detail */
+      .detail {
+        padding: 44px 0 82px;
+      }
+      .back {
+        min-height: 45px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 38px;
+        color: var(--copy);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .detail-layout {
+        display: grid;
+        grid-template-columns: minmax(470px, 760px) 300px;
+        justify-content: center;
+        gap: clamp(38px, 5vw, 72px);
+      }
+      .detail-header h1 {
+        margin: 0 0 17px;
+        font-size: clamp(45px, 4.5vw, 62px);
+        line-height: 1;
+        letter-spacing: -.055em;
+      }
+      .detail-summary {
+        margin-bottom: 26px;
+        color: var(--copy);
+        font-size: 20px;
+        line-height: 1.43;
+      }
+      .detail-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 44px; }
+      .detail-actions .button { min-height: 46px; padding: 9px 17px; font-size: 15px; }
+      .markdown { color: var(--copy); line-height: 1.67; }
+      .markdown h2 {
+        color: var(--ink);
+        margin: 44px 0 16px;
+        font-size: 33px;
+        line-height: 1.14;
+        letter-spacing: -.04em;
+      }
+      .markdown h3 {
+        color: var(--ink);
+        margin: 31px 0 12px;
+        font-size: 24px;
+        letter-spacing: -.025em;
+      }
+      .markdown a { text-decoration: underline; text-underline-offset: 4px; }
+      .markdown pre {
+        overflow-x: auto;
+        padding: 22px;
+        color: #f9fafb;
+        background: var(--ink);
+        border-radius: 15px;
+      }
+      .markdown code { font: 14px/1.55 "SFMono-Regular", Consolas, monospace; }
+      .markdown :not(pre) > code {
+        padding: 3px 7px;
+        color: var(--ink);
+        background: var(--quiet);
+        border-radius: 6px;
+      }
+      .markdown img { max-width: 100%; border: 1px solid var(--line); border-radius: 14px; }
+      .markdown table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 22px 0;
+      }
+      .markdown th, .markdown td { border-bottom: 1px solid var(--line); padding: 12px 8px; text-align: left; }
+      .detail-side {
+        position: sticky;
+        top: calc(var(--header) + 29px);
+        align-self: start;
+      }
+      .side-card {
+        padding: 23px;
+        margin-bottom: 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+      }
+      .side-card h2 {
+        margin: 0 0 18px;
+        font-size: 20px;
+        letter-spacing: -.03em;
+      }
+      .facts { margin: 0; }
+      .fact {
+        display: grid;
+        grid-template-columns: 94px 1fr;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .fact:last-child { border: 0; }
+      .fact dt { color: var(--muted); }
+      .fact dd { margin: 0; overflow-wrap: anywhere; }
+      .confidence {
+        height: 5px;
+        margin-top: 7px;
+        overflow: hidden;
+        border-radius: var(--pill);
+        background: var(--line);
+      }
+      .confidence span { height: 100%; display: block; background: var(--blue); }
+      .link-list { display: grid; gap: 8px; }
+      .related-link {
+        display: block;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+        text-decoration: none;
+      }
+      .related-link:last-child { border-bottom: 0; }
+      .relation-type {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: .07em;
+      }
+      .related-link strong { font-size: 15px; }
+      .data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      .data-table td { padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .data-table td:first-child { width: 44%; color: var(--muted); }
+      dialog {
+        width: min(520px, calc(100% - 28px));
+        padding: 0;
+        border: 0;
+        border-radius: var(--radius);
+        box-shadow: 0 18px 52px rgba(15,23,42,.14);
+      }
+      dialog::backdrop { background: rgba(3,7,18,.34); }
+      .dialog-header {
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 23px;
+        border-bottom: 1px solid var(--line);
+      }
+      .dialog-header h2 { margin: 0; font-size: 22px; }
+      .close {
+        width: 44px;
+        height: 44px;
+        border: 0;
+        background: transparent;
+        font-size: 27px;
+      }
+      .dialog-body { padding: 20px 23px 26px; }
+      .version {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 7px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .version:last-child { border: 0; }
+      .version p { margin: 0; color: var(--muted); font-size: 14px; }
+      .drawer { height: 100%; max-height: 100%; margin: 0 0 0 auto; border-radius: 0; }
+      .drawer .filter-panel { position: static; padding: 22px; }
+
+      @media (max-width: 1080px) {
+        .hero-row { grid-template-columns: 1fr; gap: 35px; }
+        .detail-layout { grid-template-columns: minmax(0, 760px); }
+        .detail-side { position: static; }
+      }
+      @media (max-width: 860px) {
+        :root { --gutter: 40px; }
+        .catalog-grid { grid-template-columns: 1fr; }
+        .filter-panel.desktop { display: none; }
+        .filter-trigger { display: inline-flex; }
+      }
+      @media (max-width: 767px) {
+        :root { --gutter: 20px; --header: 62px; }
+        .header-row { gap: 10px; }
+        .mark { font-size: 23px; }
+        .brand-name, .read-only, .header-link { display: none; }
+        .mobile { display: inline-flex; margin-left: auto; }
+        .hero { padding: 40px 0 36px; }
+        .hero h1 { font-size: clamp(48px, 15vw, 60px); }
+        .hero-copy { font-size: 19px; }
+        .search {
+          height: auto;
+          display: grid;
+          grid-template-columns: 22px 1fr;
+          padding: 12px;
+          border-radius: 17px;
+        }
+        .search input { height: 40px; }
+        .search button { grid-column: 1 / -1; width: 100%; }
+        .catalog { padding-top: 28px; }
+        .results-head { margin-bottom: 19px; }
+        .results-head h2 { font-size: 34px; }
+        .entity-card { padding: 21px 20px; }
+        .card-top { display: block; }
+        .entity-title { font-size: 24px; }
+        .pagination { flex-direction: column; align-items: start; gap: 16px; }
+        .detail { padding: 29px 0 56px; }
+        .back { margin-bottom: 23px; }
+        .detail-header h1 { font-size: clamp(39px, 12vw, 48px); }
+        .detail-summary { font-size: 18px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#content">Перейти к содержимому</a>
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="brand" href="#" aria-label="GxG Knowledge, список записей">
+          <span class="mark">GxG</span>
+          <span class="brand-name">Knowledge</span>
+        </a>
+        <span class="read-only">Только чтение &middot; данные Hermes</span>
+        <a class="header-link" href="#" id="headerBack" hidden>&larr; Все записи</a>
+        <button class="button soft mobile" id="mobileFilters" type="button">Фильтры</button>
+      </div>
+    </header>
+
+    <main id="content">
+      <section id="listView">
+        <div class="hero">
+          <div class="container hero-row">
+            <div>
+              <p class="eyebrow">База знаний Hermes</p>
+              <h1>Знания,<br><span>связанные в систему.</span></h1>
+            </div>
+            <div>
+              <p class="hero-copy">Инсайты, промпты, эксперименты, инструменты и источники GxG в едином читаемом каталоге.</p>
+              <form id="searchForm" role="search">
+                <label class="skip" for="query">Поиск по знаниям</label>
+                <div class="search">
+                  <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                  <input id="query" name="q" type="search" placeholder="Найти инсайт, промпт или источник..." autocomplete="off">
+                  <button type="submit">Искать</button>
+                </div>
+              </form>
+              <p class="search-status" id="catalogStatus" aria-live="polite">Загружаем структуру базы знаний...</p>
+            </div>
+          </div>
+        </div>
+        <div class="catalog">
+          <div class="container catalog-grid">
+            <aside class="filter-panel desktop" aria-label="Фильтры списка">
+              <div class="filter-head"><h2>Фильтры</h2><button class="clear" type="button" data-reset>Сбросить</button></div>
+              <div id="filterFields"></div>
+            </aside>
+            <section aria-labelledby="entriesTitle">
+              <div class="results-head">
+                <div>
+                  <h2 id="entriesTitle">Записи</h2>
+                  <p class="results-subtitle" id="resultLabel">Последние активные материалы</p>
+                </div>
+                <button class="button soft filter-trigger" type="button" data-open-filters>Фильтры</button>
+              </div>
+              <div id="entityList" class="entity-list" aria-live="polite"></div>
+              <nav class="pagination" id="pagination" aria-label="Страницы записей" hidden></nav>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail" id="detailView" hidden>
+        <div class="container">
+          <a class="back" href="#">&larr; Вернуться к списку</a>
+          <div id="detailContent"></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="drawer" id="filterDrawer" aria-label="Фильтры">
+      <div class="dialog-header"><h2>Фильтры</h2><button class="close" type="button" data-close-filters aria-label="Закрыть">&times;</button></div>
+      <div class="filter-panel">
+        <div class="filter-head"><span></span><button class="clear" type="button" data-reset>Сбросить</button></div>
+        <div id="mobileFilterFields"></div>
+      </div>
+    </dialog>
+    <dialog id="versionsDialog" aria-labelledby="versionsTitle">
+      <div class="dialog-header"><h2 id="versionsTitle">История изменений</h2><button class="close" type="button" data-close-versions aria-label="Закрыть">&times;</button></div>
+      <div class="dialog-body" id="versionsBody"></div>
+    </dialog>
+
+    <script>
+      window.addEventListener("DOMContentLoaded", () => {
+        const DEFAULT_BASE = "https://yojcyedwlgbperliefkd.supabase.co/rest/v1/";
+        const config = window.GXG_KB_CONFIG || {};
+        const apiBase = config.apiBase || DEFAULT_BASE;
+        const pageSize = 12;
+        const versionedTypeKeys = new Set(["insight", "prompt", "experiment", "policy"]);
+        const relationLabels = {
+          references: "ссылается на",
+          depends_on: "зависит от",
+          contradicts: "противоречит",
+          implements: "реализует",
+          related_to: "связано с"
+        };
+        const state = {
+          types: [], axes: [], terms: [], entities: [], total: 0, detail: null,
+          filters: { q: "", type: "", status: "active", term: "", from: "", to: "", confidence: "0", page: 1 }
+        };
+        const el = (id) => document.getElementById(id);
+        const listView = el("listView");
+        const detailView = el("detailView");
+        const filterDrawer = el("filterDrawer");
+        const versionsDialog = el("versionsDialog");
+        const entityList = el("entityList");
+
+        function esc(value) {
+          return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+          }[char]));
+        }
+        function attr(value) { return encodeURIComponent(String(value ?? "")); }
+        function safeURL(value) {
+          try {
+            const url = new URL(value);
+            return /^https?:$/.test(url.protocol) ? url.href : "";
+          } catch (error) { return ""; }
+        }
+        function date(value) {
+          return value ? new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric" }).format(new Date(value)) : "Не указано";
+        }
+        function typeFor(id) { return state.types.find((type) => String(type.id) === String(id)) || {}; }
+        function apiHeaders() {
+          const headers = { Accept: "application/json" };
+          if (config.anonKey) {
+            headers.apikey = config.anonKey;
+            headers.Authorization = "Bearer " + config.anonKey;
+          }
+          return headers;
+        }
+        async function api(resource, params = new URLSearchParams(), options = {}) {
+          const url = apiBase.replace(/\/?$/, "/") + resource + "?" + params.toString();
+          const response = await fetch(url, {
+            headers: { ...apiHeaders(), ...(options.count ? { Prefer: "count=exact" } : {}) }
+          });
+          if (!response.ok) {
+            const error = new Error("API " + response.status);
+            error.status = response.status;
+            throw error;
+          }
+          return { data: await response.json(), range: response.headers.get("content-range") };
+        }
+        function parseRange(range, fallback) {
+          const match = range && range.match(/\/(\d+)$/);
+          return match ? Number(match[1]) : fallback;
+        }
+        function setStatus(text) { el("catalogStatus").textContent = text; }
+        function readURL() {
+          const url = new URL(window.location.href);
+          for (const key of Object.keys(state.filters)) {
+            const value = url.searchParams.get(key);
+            if (value !== null) state.filters[key] = key === "page" ? Math.max(1, Number(value) || 1) : value;
+          }
+          el("query").value = state.filters.q;
+        }
+        function writeURL() {
+          const url = new URL(window.location.href);
+          Object.entries(state.filters).forEach(([key, value]) => {
+            const defaultValue = key === "status" ? "active" : key === "confidence" ? "0" : key === "page" ? 1 : "";
+            if (String(value) && String(value) !== String(defaultValue)) url.searchParams.set(key, value);
+            else url.searchParams.delete(key);
+          });
+          history.replaceState(null, "", url.pathname + url.search + url.hash);
+        }
+        function skeletons(target) {
+          target.innerHTML = `<div class="skeleton-list">${Array.from({ length: 3 }, () =>
+            `<div class="skeleton"><div class="pulse short"></div><div class="pulse title"></div><div class="pulse body"></div><div class="pulse short"></div></div>`
+          ).join("")}</div>`;
+        }
+        function errorMessage(error, action) {
+          if (error.status === 401 || error.status === 403) return ["Нет доступа к базе знаний", "Проверьте подключение публичного ключа или права просмотра."];
+          if (error.status === 429) return ["Слишком много запросов", "Подождите минуту и повторите попытку."];
+          return ["Не удалось загрузить данные", action || "Проверьте соединение и повторите попытку."];
+        }
+        function renderState(target, title, copy, retry) {
+          target.innerHTML = `<div class="state"><div class="state-icon" aria-hidden="true">+</div><h3>${esc(title)}</h3><p>${esc(copy)}</p>${retry ? `<button class="button dark" type="button" data-retry>Повторить</button>` : ""}</div>`;
+        }
+
+        async function loadSchema() {
+          const active = "is_active=eq.true";
+          const [types, axes, terms] = await Promise.all([
+            api("kb_entity_types", new URLSearchParams([["select", "id,key,label"], ["is_active", "eq.true"], ["order", "id"]])),
+            api("kb_taxonomy_axes", new URLSearchParams([["select", "id,key,label"], ["is_active", "eq.true"], ["order", "id"]])),
+            api("kb_taxonomy_terms", new URLSearchParams([["select", "id,axis_id,key,label"], ["is_active", "eq.true"], ["order", "key"]]))
+          ]);
+          state.types = types.data;
+          state.axes = axes.data;
+          state.terms = terms.data;
+          renderFilters();
+        }
+        function filtersMarkup() {
+          const statuses = [["active", "Активные"], ["published", "Опубликовано"], ["draft", "Черновик"], ["archived", "Архив"], ["all", "Все статусы"]];
+          const typeOptions = state.types.map((type) =>
+            `<label class="choice"><input type="radio" name="type" value="${attr(type.id)}" ${String(state.filters.type) === String(type.id) ? "checked" : ""}><span>${esc(type.label)}</span></label>`
+          ).join("");
+          const axes = state.axes.map((axis) => {
+            const terms = state.terms.filter((term) => String(term.axis_id) === String(axis.id));
+            if (!terms.length) return "";
+            return `<div class="filter-group"><h3>${esc(axis.label)}</h3>${terms.map((term) =>
+              `<label class="choice"><input type="radio" name="term" value="${attr(term.id)}" ${String(state.filters.term) === String(term.id) ? "checked" : ""}><span>${esc(term.label)}</span></label>`
+            ).join("")}</div>`;
+          }).join("");
+          return `<div class="filter-group"><h3>Тип сущности</h3>
+            <label class="choice"><input type="radio" name="type" value="" ${!state.filters.type ? "checked" : ""}><span>Все типы</span></label>${typeOptions}</div>
+            ${axes}
+            <div class="filter-group"><h3>Статус</h3>${statuses.map(([key, label]) =>
+              `<label class="choice"><input type="radio" name="status" value="${key}" ${state.filters.status === key ? "checked" : ""}><span>${label}</span></label>`
+            ).join("")}</div>
+            <div class="filter-group"><h3>Обновлено</h3><div class="dates">
+              <input type="date" name="from" aria-label="С даты" value="${esc(state.filters.from)}">
+              <input type="date" name="to" aria-label="До даты" value="${esc(state.filters.to)}">
+            </div></div>
+            <div class="filter-group"><h3>Уверенность агента</h3><div class="range-row"><span>Не ниже</span><strong data-confidence-label>${esc(state.filters.confidence)}%</strong></div>
+              <input name="confidence" type="range" min="0" max="100" step="5" value="${esc(state.filters.confidence)}">
+            </div>`;
+        }
+        function renderFilters() {
+          el("filterFields").innerHTML = filtersMarkup();
+          el("mobileFilterFields").innerHTML = filtersMarkup();
+        }
+        function queryParams() {
+          const params = new URLSearchParams();
+          params.set("select", "id,title,summary,entity_type_id,status,confidence,source_url,created_at,updated_at");
+          params.set("order", "updated_at.desc");
+          params.set("limit", String(pageSize));
+          params.set("offset", String((state.filters.page - 1) * pageSize));
+          if (state.filters.status === "active") params.set("status", "neq.archived");
+          else if (state.filters.status && state.filters.status !== "all") params.set("status", "eq." + state.filters.status);
+          if (state.filters.type) params.set("entity_type_id", "eq." + state.filters.type);
+          if (state.filters.from) params.set("updated_at", "gte." + state.filters.from);
+          if (state.filters.to) params.append("updated_at", "lte." + state.filters.to + "T23:59:59");
+          if (Number(state.filters.confidence)) params.set("confidence", "gte." + (Number(state.filters.confidence) / 100));
+          if (state.filters.q) {
+            const q = state.filters.q.replace(/[(),.*]/g, " ").trim();
+            params.set("or", `(title.ilike.*${q}*,summary.ilike.*${q}*,body_md.ilike.*${q}*)`);
+          }
+          return params;
+        }
+        async function taxonomyFor(ids) {
+          if (!ids.length) return {};
+          const params = new URLSearchParams();
+          params.set("select", "entity_id,term_id,kb_taxonomy_terms(key,label,axis_id,kb_taxonomy_axes(key,label))");
+          params.set("entity_id", "in.(" + ids.join(",") + ")");
+          params.set("limit", "1000");
+          const rows = (await api("kb_entity_taxonomy", params)).data;
+          return rows.reduce((map, row) => {
+            const term = row.kb_taxonomy_terms || {};
+            const axis = term.kb_taxonomy_axes || {};
+            (map[row.entity_id] ||= []).push({ id: row.term_id, label: term.label, axis: axis.key, axisLabel: axis.label });
+            return map;
+          }, {});
+        }
+        async function termEntityIds() {
+          if (!state.filters.term) return null;
+          const params = new URLSearchParams([["select", "entity_id"], ["term_id", "eq." + state.filters.term], ["limit", "1000"]]);
+          return (await api("kb_entity_taxonomy", params)).data.map((row) => row.entity_id);
+        }
+        async function loadEntities() {
+          skeletons(entityList);
+          el("pagination").hidden = true;
+          try {
+            const ids = await termEntityIds();
+            if (ids && !ids.length) return renderEntities([]);
+            const params = queryParams();
+            if (ids) params.set("id", "in.(" + ids.join(",") + ")");
+            const response = await api("kb_entities", params, { count: true });
+            const tax = await taxonomyFor(response.data.map((entity) => entity.id));
+            state.entities = response.data.map((entity) => ({ ...entity, taxonomy: tax[entity.id] || [] }));
+            state.total = parseRange(response.range, state.entities.length);
+            renderEntities(state.entities);
+          } catch (error) {
+            const [title, copy] = errorMessage(error);
+            renderState(entityList, title, copy, true);
+            setStatus(title);
+          }
+        }
+        function highlight(value) {
+          const text = esc(value);
+          if (!state.filters.q) return text;
+          const escaped = state.filters.q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          return text.replace(new RegExp("(" + escaped + ")", "ig"), "<mark>$1</mark>");
+        }
+        function statusLabel(status) {
+          return ({ published: "Опубликовано", draft: "Черновик", archived: "Архив" }[status] || status || "Черновик");
+        }
+        function tagsMarkup(tags) {
+          return tags.map((tag) =>
+            `<button class="tag ${esc(tag.axis || "")}" type="button" data-term="${attr(tag.id)}">${esc(tag.axisLabel ? tag.axisLabel + ": " : "")}${esc(tag.label)}</button>`
+          ).join("");
+        }
+        function renderEntities(entities) {
+          const hasFilters = Boolean(state.filters.q || state.filters.type || state.filters.term || state.filters.from || state.filters.to || Number(state.filters.confidence) || state.filters.status !== "active");
+          if (!entities.length) {
+            renderState(entityList,
+              hasFilters ? "По вашему запросу ничего не найдено" : "База знаний пуста",
+              hasFilters ? "Измените запрос или сбросьте фильтры, чтобы увидеть больше записей." : "Агенты Hermes ещё не добавили записи.",
+              false);
+            if (hasFilters) entityList.querySelector(".state").insertAdjacentHTML("beforeend", `<button class="button dark" type="button" data-reset>Сбросить фильтры</button>`);
+            setStatus(hasFilters ? "Результатов не найдено" : "Записей пока нет");
+            return;
+          }
+          el("resultLabel").textContent = state.filters.q ? `Результаты для «${state.filters.q}»` : "Последние материалы, собранные агентами Hermes";
+          setStatus(`${state.total} ${state.total === 1 ? "запись" : "записей"} в каталоге`);
+          entityList.innerHTML = entities.map((entity) => {
+            const type = typeFor(entity.entity_type_id);
+            return `<article class="entity-card ${esc(entity.status || "")}">
+              <div class="badges"><span class="badge">${esc(type.label || "Сущность")}</span><span class="badge ${esc(entity.status)}">${esc(statusLabel(entity.status))}</span></div>
+              <a href="#entity/${attr(entity.id)}" class="card-title-link"><h3 class="entity-title">${highlight(entity.title)}</h3></a>
+              ${entity.summary ? `<p class="entity-summary">${highlight(entity.summary)}</p>` : ""}
+              <div class="card-foot"><div class="tags">${tagsMarkup(entity.taxonomy)}</div><span class="meta">Обновлено ${esc(date(entity.updated_at || entity.created_at))}</span></div>
+            </article>`;
+          }).join("");
+          renderPagination();
+        }
+        function renderPagination() {
+          const pages = Math.max(1, Math.ceil(state.total / pageSize));
+          if (pages <= 1) return;
+          const nav = el("pagination");
+          nav.hidden = false;
+          nav.innerHTML = `<p>Страница ${state.filters.page} из ${pages}</p><div class="pagination-actions">
+            <button class="button soft" type="button" data-page="${state.filters.page - 1}" ${state.filters.page === 1 ? "disabled" : ""}>Назад</button>
+            <button class="button soft" type="button" data-page="${state.filters.page + 1}" ${state.filters.page === pages ? "disabled" : ""}>Далее</button>
+          </div>`;
+        }
+
+        function renderMarkdown(markdown) {
+          if (!markdown) return `<p>Полный текст для этой записи пока не опубликован.</p>`;
+          if (!window.marked || !window.DOMPurify) return `<p>${esc(markdown)}</p>`;
+          return DOMPurify.sanitize(marked.parse(markdown));
+        }
+        async function relationsFor(id) {
+          const source = new URLSearchParams([["select", "target_entity_id,relation_type"], ["source_entity_id", "eq." + id]]);
+          const target = new URLSearchParams([["select", "source_entity_id,relation_type"], ["target_entity_id", "eq." + id]]);
+          const [outgoing, incoming] = await Promise.all([api("kb_entity_relations", source), api("kb_entity_relations", target)]);
+          const relations = [
+            ...outgoing.data.map((row) => ({ id: row.target_entity_id, type: row.relation_type, reverse: false })),
+            ...incoming.data.map((row) => ({ id: row.source_entity_id, type: row.relation_type, reverse: true }))
+          ];
+          if (!relations.length) return [];
+          const titleParams = new URLSearchParams([["select", "id,title,entity_type_id"], ["id", "in.(" + [...new Set(relations.map((r) => r.id))].join(",") + ")"]]);
+          const titles = (await api("kb_entities", titleParams)).data;
+          return relations.map((relation) => ({ ...relation, entity: titles.find((entity) => String(entity.id) === String(relation.id)) || {} }));
+        }
+        async function similarFor(entity, tags) {
+          const termIds = tags.map((tag) => tag.id);
+          if (!termIds.length) return [];
+          const joinParams = new URLSearchParams([["select", "entity_id"], ["term_id", "in.(" + termIds.join(",") + ")"], ["limit", "20"]]);
+          const rows = (await api("kb_entity_taxonomy", joinParams)).data;
+          const ids = [...new Set(rows.map((row) => row.entity_id).filter((id) => String(id) !== String(entity.id)))].slice(0, 3);
+          if (!ids.length) return [];
+          return (await api("kb_entities", new URLSearchParams([["select", "id,title,entity_type_id"], ["id", "in.(" + ids.join(",") + ")"]]))).data;
+        }
+        async function showDetail(id) {
+          listView.hidden = true;
+          detailView.hidden = false;
+          el("headerBack").hidden = false;
+          const content = el("detailContent");
+          skeletons(content);
+          try {
+            const [entityResponse, tax] = await Promise.all([
+              api("kb_entities", new URLSearchParams([["select", "*"], ["id", "eq." + id], ["limit", "1"]])),
+              taxonomyFor([id])
+            ]);
+            if (!entityResponse.data.length) {
+              renderState(content, "Запись не найдена", "Она могла быть архивирована или удалена.", false);
+              return;
+            }
+            const entity = entityResponse.data[0];
+            const tags = tax[id] || [];
+            const [relations, similar] = await Promise.all([relationsFor(id), similarFor(entity, tags)]);
+            state.detail = { entity, tags };
+            const type = typeFor(entity.entity_type_id);
+            const structured = entity.data && typeof entity.data === "object" ? Object.entries(entity.data) : [];
+            content.innerHTML = `<div class="detail-layout">
+              <article>
+                <header class="detail-header">
+                  <div class="badges"><span class="badge">${esc(type.label || "Сущность")}</span><span class="badge ${esc(entity.status)}">${esc(statusLabel(entity.status))}</span></div>
+                  <h1 tabindex="-1">${esc(entity.title)}</h1>
+                  ${entity.summary ? `<p class="detail-summary">${esc(entity.summary)}</p>` : ""}
+                  <div class="detail-actions">
+                    ${safeURL(entity.source_url) ? `<a class="button soft" href="${esc(safeURL(entity.source_url))}" target="_blank" rel="noopener noreferrer">Открыть источник</a>` : ""}
+                    ${versionedTypeKeys.has(type.key) ? `<button class="button soft" type="button" data-versions="${attr(entity.id)}">История изменений</button>` : ""}
+                  </div>
+                </header>
+                <div class="markdown">${renderMarkdown(entity.body_md)}</div>
+              </article>
+              <aside class="detail-side">
+                <section class="side-card"><h2>О записи</h2><dl class="facts">
+                  <div class="fact"><dt>Создано</dt><dd>${esc(date(entity.created_at))}</dd></div>
+                  <div class="fact"><dt>Обновлено</dt><dd>${esc(date(entity.updated_at))}</dd></div>
+                  ${entity.confidence != null ? `<div class="fact"><dt>Уверенность</dt><dd>${Math.round(entity.confidence * 100)}%<div class="confidence"><span style="width:${Math.round(entity.confidence * 100)}%"></span></div></dd></div>` : ""}
+                </dl></section>
+                ${tags.length ? `<section class="side-card"><h2>Таксономия</h2><div class="tags">${tagsMarkup(tags)}</div></section>` : ""}
+                ${relations.length ? `<section class="side-card"><h2>Связанные записи</h2><div class="link-list">${relations.map((relation) =>
+                  `<a class="related-link" href="#entity/${attr(relation.id)}"><span class="relation-type">${relation.reverse ? "обратная связь: " : ""}${esc(relationLabels[relation.type] || relation.type)}</span><strong>${esc(relation.entity.title || "Запись #" + relation.id)}</strong></a>`
+                ).join("")}</div></section>` : ""}
+                ${similar.length ? `<section class="side-card"><h2>Похожие записи</h2><div class="link-list">${similar.map((item) =>
+                  `<a class="related-link" href="#entity/${attr(item.id)}"><span class="relation-type">${esc(typeFor(item.entity_type_id).label || "Сущность")}</span><strong>${esc(item.title)}</strong></a>`
+                ).join("")}</div></section>` : ""}
+                ${structured.length ? `<section class="side-card"><h2>Поля</h2><table class="data-table">${structured.map(([key, value]) =>
+                  `<tr><td>${esc(key)}</td><td>${esc(typeof value === "object" ? JSON.stringify(value) : value)}</td></tr>`).join("")}</table></section>` : ""}
+              </aside>
+            </div>`;
+            content.querySelector("h1").focus();
+          } catch (error) {
+            const [title, copy] = errorMessage(error, "Не удалось открыть выбранную запись.");
+            renderState(content, title, copy, true);
+          }
+        }
+        async function showVersions(id) {
+          const body = el("versionsBody");
+          body.innerHTML = "<p>Загружаем версии...</p>";
+          versionsDialog.showModal();
+          try {
+            const params = new URLSearchParams([["select", "*"], ["entity_id", "eq." + id], ["order", "created_at.desc"]]);
+            const versions = (await api("kb_entity_versions", params)).data;
+            body.innerHTML = versions.length ? versions.map((version, index) =>
+              `<div class="version"><div><strong>Версия ${esc(version.version || versions.length - index)}</strong><p>${esc(version.author || version.created_by || "Hermes")}</p></div><time>${esc(date(version.created_at))}</time></div>`
+            ).join("") : "<p>История изменений для записи пока отсутствует.</p>";
+          } catch (error) {
+            const [title, copy] = errorMessage(error, "История версий недоступна.");
+            body.innerHTML = `<strong>${esc(title)}</strong><p>${esc(copy)}</p>`;
+          }
+        }
+        function showList() {
+          detailView.hidden = true;
+          listView.hidden = false;
+          el("headerBack").hidden = true;
+          loadEntities();
+        }
+        function route() {
+          const match = window.location.hash.match(/^#entity\/([^/?]+)/);
+          if (match) showDetail(decodeURIComponent(match[1]));
+          else showList();
+        }
+        function applyFilter(name, value) {
+          state.filters[name] = value;
+          state.filters.page = 1;
+          writeURL();
+          renderFilters();
+          loadEntities();
+        }
+        function resetFilters() {
+          state.filters = { q: "", type: "", status: "active", term: "", from: "", to: "", confidence: "0", page: 1 };
+          el("query").value = "";
+          writeURL();
+          renderFilters();
+          loadEntities();
+          if (filterDrawer.open) filterDrawer.close();
+        }
+        document.addEventListener("change", (event) => {
+          const field = event.target.closest("input[name]");
+          if (!field || !["type", "term", "status", "from", "to", "confidence"].includes(field.name)) return;
+          if (field.name === "confidence") {
+            document.querySelectorAll("[data-confidence-label]").forEach((label) => { label.textContent = field.value + "%"; });
+          }
+          applyFilter(field.name, field.value);
+        });
+        document.addEventListener("click", (event) => {
+          if (event.target.closest("[data-reset]")) resetFilters();
+          const tag = event.target.closest("[data-term]");
+          if (tag) { event.preventDefault(); applyFilter("term", decodeURIComponent(tag.dataset.term)); window.location.hash = ""; }
+          const page = event.target.closest("[data-page]");
+          if (page && !page.disabled) { state.filters.page = Number(page.dataset.page); writeURL(); loadEntities(); }
+          const version = event.target.closest("[data-versions]");
+          if (version) showVersions(decodeURIComponent(version.dataset.versions));
+          if (event.target.closest("[data-retry]")) {
+            if (detailView.hidden) init();
+            else route();
+          }
+        });
+        el("searchForm").addEventListener("submit", (event) => {
+          event.preventDefault();
+          applyFilter("q", el("query").value.trim());
+        });
+        document.querySelectorAll("[data-open-filters], #mobileFilters").forEach((button) => button.addEventListener("click", () => filterDrawer.showModal()));
+        el("filterDrawer").querySelector("[data-close-filters]").addEventListener("click", () => filterDrawer.close());
+        el("versionsDialog").querySelector("[data-close-versions]").addEventListener("click", () => versionsDialog.close());
+        window.addEventListener("hashchange", route);
+        window.addEventListener("popstate", () => { readURL(); renderFilters(); route(); });
+
+        async function init() {
+          readURL();
+          skeletons(entityList);
+          try {
+            await loadSchema();
+            route();
+          } catch (error) {
+            const [title, copy] = errorMessage(error, "Не удалось получить структуру базы знаний.");
+            renderState(entityList, title, copy, true);
+            setStatus(title);
+          }
+        }
+        init();
+      });
+    </script>
+  </body>
+</html>
