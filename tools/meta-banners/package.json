@@ -1,0 +1,12 @@
+{
+  "name": "meta-banners",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "postinstall": "playwright install chromium"
+  },
+  "dependencies": { "playwright": "1.58.2" }
+}
