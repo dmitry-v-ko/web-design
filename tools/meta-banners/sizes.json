@@ -1,0 +1,7 @@
+[
+  { "id": "feed-square", "width": 1080, "height": 1080, "ratio": "1:1" },
+  { "id": "feed-portrait", "width": 1080, "height": 1350, "ratio": "4:5" },
+  { "id": "stories-reels", "width": 1080, "height": 1920, "ratio": "9:16", "safeZone": { "top": 0.14, "bottom": 0.35, "left": 0.06, "right": 0.06 }, "source": "https://business-auth.facebook.com/business/ads-guide/update/image/instagram-reels", "checkedAt": "2026-12-02" },
+  { "id": "landscape-wide", "width": 1200, "height": 628, "ratio": "1.91:1" },
+  { "id": "landscape", "width": 1080, "height": 566, "ratio": "1.91:1" }
+]

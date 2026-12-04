@@ -1,0 +1,17 @@
+{
+  "name": "studio",
+  "background": "#192b28",
+  "brand": "FORMA / STUDIO",
+  "colors": { "text": "#f4efdf", "accent": "#d8ef9b" },
+  "fonts": { "header": "Georgia, serif", "text": "Arial, sans-serif" },
+  "text": {
+    "header": "Время создавать.",
+    "subheader": "Ваша первая чашка из глины.",
+    "body": "Два часа в студии. Материалы и обжиг включены.",
+    "highlight": "Суббота · 18:00",
+    "badge": "МАСТЕР-КЛАСС / КЕРАМИКА",
+    "cta-text": "Выберите свой вечер →",
+    "caption": "Можно без опыта. Приходите за впечатлениями.",
+    "disclaimer": "Учебный пример. Предварительная запись обязательна."
+  }
+}
