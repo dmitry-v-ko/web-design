@@ -1,6 +1,6 @@
 # Finance assistant: one neutral assistant or two gender profiles?
 
-Date: 2026-12-03. Status: reviewed twice ([review 1](finance-assistant-gender-pyramid-review.md), [review 2](finance-assistant-gender-pyramid-review-2.md)). Decisions on review 2, with what stays unverified, are in [finance-assistant-gender-pyramid-fixes-2.md](finance-assistant-gender-pyramid-fixes-2.md); the revised text has not been re-reviewed. Earlier versions: [v1](finance-assistant-gender-pyramid-v1.md), [v2](finance-assistant-gender-pyramid-v2.md). Russian summary: [finance-assistant-gender-summary-ru.md](finance-assistant-gender-summary-ru.md).
+Date: 2026-12-03; motivation section added 2026-12-07. Status: the motivation material (Level 1 block, section 2.1B, sources S85–S96) is new and not yet independently reviewed; the rest was reviewed twice ([review 1](finance-assistant-gender-pyramid-review.md), [review 2](finance-assistant-gender-pyramid-review-2.md)). Decisions on review 2, with what stays unverified, are in [finance-assistant-gender-pyramid-fixes-2.md](finance-assistant-gender-pyramid-fixes-2.md); the revised text has not been re-reviewed. Earlier versions: [v1](finance-assistant-gender-pyramid-v1.md), [v2](finance-assistant-gender-pyramid-v2.md), [v3](finance-assistant-gender-pyramid-v3.md) (before the motivation section). Russian summary: [finance-assistant-gender-summary-ru.md](finance-assistant-gender-summary-ru.md).
 
 Question from the owner: we are building a mobile finance assistant on top of the bank. What must we get right so it is not skewed toward masculine or feminine logic, and should it be one neutral assistant with personal settings or two profiles (male and female)?
 
@@ -43,6 +43,20 @@ No study I found compared one assistant with two gender profiles, so (a) and (b)
 
 Even the clearest of these trait gaps (d about 0.4) means that guessing which of a random man and woman scores higher is wrong about 39 times in 100. So these differences justify **asking and adapting**, not two profiles (product inference). Protection against anxious over-reliance and against thrill-driven trading is needed for everyone.
 
+**Owner's question of 7 December: when AI is a helper, are men more about achievement ("AI helps me achieve more") and women more about safety ("AI helps me avoid problems")?** **Partly confirmed, and small.** The safety half holds weakly. The achievement half mostly does not. With AI, the clearer difference is how sure people are that AI will pay off. Details and sources in 2.1B.
+
+| Part of the claim | Higher on average | Size and overlap | Verdict | Sources |
+|---|---|---|---|---|
+| Prevention focus (guarding against losses) | Women | d = 0.29 in 1,024 German adults, overlap 88%; "highly consistent" in a Dutch panel (size not seen) | Confirmed, small | S85, S86 |
+| Promotion focus (striving for gains) | No difference | d = 0.02; elsewhere smaller than the prevention gap and only in European samples | Not confirmed | S85, S86 |
+| Achievement and security as life values | Men achievement; women security, less consistently | all sex gaps in values small: median d = 0.15, largest 0.32 (power); overlap about 94% | Direction confirmed, very small | S87 |
+| AI helps productivity / will help me personally | Men | 35% against 25%; positive personal impact 29% against 17% (US) | Confirmed, small | S20 |
+| AI's risks outweigh its benefits | Women | about 11% higher; only among risk-averse people; no significant gap when the benefit is certain | Confirmed, but it is about uncertain benefit | S88 |
+
+**A better description than "achievement against safety":** both groups want AI to help them get more done. On average men expect it to pay off; women more often need the gain shown and the risks controlled before they use it [S88, S23]. **The larger difference is experience with AI:** knowledge, confidence, use and trust (d about 0.4–0.8 in single studies; trust d = 0.42 across three studies) [S20, S88, S90, S91]. It changes with use, so the product can act on it. One of the largest known psychological sex differences, interest in things against people (d = 0.93) [S94], has not been tested for assistants. **None of these differences is large enough to justify gender profiles**: even at d = 0.78, guessing from gender who is less familiar with AI is wrong about 29 times in 100.
+
+**What follows (product inference):** every recommendation shows both what the user can gain and what protects them, in numbers, and says what is certain and what is not. The first tasks are low-stakes and reversible. The assistant explains how it works and where it can be wrong. Users may choose "risks first" or "opportunity first". Instruments are still chosen by suitability; gender is not an input. **The earlier answer, no separate profiles, does not change.**
+
 | # | Conclusion | Confidence | Sources |
 |---|---|---|---|
 | C1 | Average differences in communication and most risk measures are small, some medium; none identifies what one customer needs. | High | S1–S10, S42, S43 |
@@ -54,8 +68,9 @@ Even the clearest of these trait gaps (d about 0.4) means that guessing which of
 | C7 | No evidence that assigning a style by gender beats letting users choose. | Low | S19, S48, S49, S75, S78 |
 | C8 | The gap in risk-taking goes with how risky and rewarding things look, not only with a taste for risk. Show both sides of every product in numbers. | Medium | S63, S64, S69 |
 | C9 | In experiments, induced anxiety made people lean harder on advice and judge it worse. Treat the worried user with extra care, whatever their gender. | Medium-low (not a finance app; design step untested) | S74 |
+| C10 | Motivation: women lean slightly more to prevention (d about 0.3); there is no promotion gap. With AI the gap is mostly about expected and certain benefit, knowledge and trust. Show gains and protections together; make benefits concrete and verifiable. | Medium-low | S20, S23, S85–S96 |
 
-**What changed from the previous version.** The one-assistant answer holds. Added: anxiety and excitement are asked or observed per person; worried users get safeguards, not just a softer voice; thrill features are limited for everyone.
+**What changed from the previous version.** The one-assistant answer holds. Added on 7 December: the achievement-against-safety check (2.1B, C10); presentation now pairs gain and protection for every user. Added earlier: Added: anxiety and excitement are asked or observed per person; worried users get safeguards, not just a softer voice; thrill features are limited for everyone.
 
 **What would change the answer:** a test in your market where optional gender-themed presentation, on one advice engine, improves understanding, goal progress and retention (then offer it as a chosen style); a market where women's access to finance lags far behind [S18]; local law; or a large gap on something the assistant must decide.
 
@@ -148,6 +163,51 @@ The authors separate *pursuing* reward from *liking* or responding to it. For fi
 | S64, positive domain, likelihood | 2.94 (0.86) | 3.23 (0.83) | −0.34 |
 
 Positive d means men higher.
+
+### 2.1B Motivation: achievement or safety? (added 7 December 2026)
+
+**The owner's hypothesis.** When AI is a helper, men are more about achievement ("AI helps me achieve more") and women more about safety ("AI helps me avoid problems").
+
+**Verdict: partly confirmed, and small.** Women lean slightly more toward safety. Men do not lean more toward achievement in the motivation measures, and only slightly in values. With AI, the gap that shows up is about how sure people are of the benefit, and about knowledge and trust.
+
+Terms: *promotion focus* is striving for gains and progress; *prevention focus* is guarding against losses and keeping things secure. "Abstract only" means I did not see the paper's tables.
+
+**Regulatory focus (promotion and prevention).**
+- *For.* German validation of the Regulatory Focus Questionnaire, 1,024 adults recruited online: women higher on prevention, d = 0.29 (95% CI 0.13 to 0.46) [S86]. My conversion: overlap 88%; guessing the more prevention-focused member of a random man–woman pair from gender is right 58 times in 100.
+- *For.* A secondary analysis of the authors' own data and the representative Dutch LISS panel calls women's higher prevention focus "highly consistent"; regulatory focus partly explained some behavioural differences between men and women [S85, abstract only; sizes not seen].
+- *Against the achievement half.* Promotion: no difference in the German sample, d = 0.02 (−0.18 to 0.15) [S86]. In the Dutch analysis the promotion gap was much smaller and appeared only in European samples [S85].
+- *Quality.* The German sample is 80% women and online; the Dutch result is abstract only. Self-report.
+- *Products move focus too.* In four experiments with more than 800 adults, merely evaluating a product (individual stocks in a trading account against funds in a retirement account) activated a promotion or prevention orientation and changed risk-taking; priming one orientation steered product choice [S95, abstract only]. **Product inference:** how a product is framed moves motivation in the moment, for everyone.
+
+**Values (achievement, security).**
+- 127 samples, 70 countries, 77,528 people: men rate achievement, power, stimulation, hedonism and self-direction higher; women rate benevolence, universalism and, less consistently, security higher. All gaps are small (median d = 0.15, largest 0.32 for power); sex explains less than age and much less than culture [S87, abstract and table titles; the per-value d for achievement and security not seen]. At d = 0.15 the groups overlap about 94%.
+
+**Technology acceptance.**
+- 355 workers over five months with new software: men's intention to use it was driven mainly by their own attitude toward using it (β = .59, women .34); women's also by colleagues' opinion (.31, men .10) and by their sense of control and ability (.27, men .02) [S89]. This fits "will it pay off for me" for men and "can I handle it, do others back it" for women, not a safety motive. Old study, one workplace, 1990s software.
+- Robo-advisers, against the hypothesis: a meta-analysis of 41 studies (17,558 people) reports that women perceive *greater* usefulness and show more algorithmic trust, and that perceived risk had no significant effect on adoption [S92, abstract only]. Among 214 Italian students and staff gender did not moderate acceptance [S27]. In 454 Indian fintech users (72% men) perceived risk shaped attitude more for men than for women [S93, partly read].
+
+**AI as an assistant (direct evidence).**
+- *US, 5,119 adults, February 2026.* Chatbots help their productivity: men 35%, women 25%. Expected personal impact over 20 years: positive 29% and 17%, negative 27% and 33%. Very or extremely confident using chatbots: 22% and 15%. Heard a lot about AI: 55% and 41% [S20].
+- *US and Canada, about 3,000 adults, November 2023.* Agreement that AI's risks outweigh its benefits (for them and their community) was about 11% higher among women, similar to the gap on trade (about 10%). The gap appeared only among risk-averse respondents (who chose a sure $1,000 over a 50% chance of $2,000); risk-accepting men and women did not differ. In a preregistered experiment, women's support for a company adopting AI fell more as the chance of job gains fell: at 30% chance, 2.63 against 2.98 on a 1–5 scale; at 100% the gap was not significant. In open answers women more often said they were unsure of the benefits or saw none; men wrote more about benefits but not significantly more about risks, and men named more varied risks. Men scored higher on factual AI knowledge [S88]. **This supports the safety half only in a specific form: women need the benefit to be certain.**
+- *UK, 9,172 adults, 2023–2024.* Weekly personal use of generative AI: men 20.9%, women 15.5%; among those worried about AI and mental health the gap is 16.8 pp. Concern about AI's social harms predicts women's use more than men's. Among younger adults, optimism about AI's social impact goes with women's use rising from 14% to 34% (significant) and men's from 22% to 38% (not significant); digital literacy goes with men's use rising from 19% to 46% and women's from 18% to 31% (not significant) [S23]. Correlational; preprint.
+- *Italy, 335 adults.* Women reported higher AI anxiety (d about 0.41), less positive attitudes (0.57), less use (0.61) and lower perceived knowledge of AI (0.78) [S91]; my calculation from the paper's table of means, assuming an equal-variance pooled spread. Convenience sample, mostly young.
+- *Trust.* A meta-analysis of trust in AI found men trust AI more, d = 0.42 (0.17 to 0.67), from only 3 studies [S90].
+- *Global review (18 studies, about 143,000 people), as reported in a magazine summary.* Women were about 20% less likely to use generative AI; they reported lower familiarity and confidence and were more likely to see AI use as cheating and to worry about professional penalty [S96; S22 for the later update].
+- *Not used.* Student surveys in which men more often named performance or time-saving motives: seen only in search excerpts, paper not opened.
+
+**Size and quality.** The motive gaps are small (d 0.0 to 0.3). Gaps in AI experience (knowledge, confidence, use, trust) are larger (d about 0.4 to 0.8), but they come from single surveys and small samples, and they change with exposure [S23, S88]. Most data are from the US and Europe.
+
+**Is another difference more meaningful?**
+- *For the assistant, yes:* expected and certain benefit, plus familiarity and confidence. Women's lower support disappears when the benefit is certain [S88], and their use rises with optimism about safeguards [S23]. This is something the product can act on.
+- *One of the largest psychological sex differences:* interest in things against people, d = 0.93 (47 interest inventories, 503,188 people; overlap 64%) [S94, abstract only]. I found no study linking it to the use of finance or AI assistants, so its relevance is untested.
+- *Large enough for profiles? No.* Even at d = 0.78, a gender-based guess about who knows less about AI is wrong about 29 times in 100 (my conversion).
+
+**What follows for the assistant** (product inference; untested unless a source is given).
+- *Tone.* No gendered tone. Every recommendation names the gain and the protection together, in numbers: what this could add, the plausible bad case, and what limits the loss. Say what is certain and what is not.
+- *Framing order.* Offer "show risks first" or "show the opportunity first" as a user setting, or infer it from what the user opens first; default to both side by side. Test whether matching the order to the user improves understanding (regulatory fit is an individual effect [S85, S95]).
+- *Make benefit concrete.* Show what the assistant has done for this user (fees saved, an overdraft avoided). Start with low-stakes, reversible tasks. Show how to undo an action and where the assistant can be wrong. This targets the certainty and familiarity gap for everyone [S20, S88, S91].
+- *Financial instruments.* Unchanged: chosen by goals, horizon, capacity for loss, knowledge and risk answers; gender is not an input. Present every product with both its growth and its protection side, because the framing itself shifts motivation [S95]. Never route women to deposits and men to equities.
+- *Earlier answer.* Unchanged: one assistant, no gender profiles. Add one test to 2.9: framing order (gain-first, protection-first, side by side), outcomes checked by gender in the research panel.
 
 ### 2.2 Trust and delegation
 
@@ -250,6 +310,7 @@ The steps are **product inference**.
 3. **The same metrics by age, income and financial knowledge**, each outcome separately. In one US survey the knowledge gap by income (1.7 quiz questions of 7) exceeds the gap by gender (0.7) [S16]; for interest in AI advice, income did not matter [S25].
 4. **Human review** of sampled conversations; a failed paired test blocks release.
 5. **Test the manner, not only the advice:** compare supportive, direct and chosen-by-user tone; measure understanding and regret by self-reported worry, then check by gender in the research panel. Check that worried users are not sold more.
+6. **Test the framing order:** gain first, protection first, side by side, or the user's choice. Measure understanding, regret and uptake, then check by gender in the research panel (2.1B).
 
 ---
 
@@ -334,7 +395,7 @@ Type: industry article on a proprietary survey. Sample: over 10,000 affluent US 
 ### E. Use of AI and fintech, trust, delegation
 
 **S20.** Pew Research Center (2026). The gender gap in AI. 17 June 2026. https://www.pewresearch.org/internet/2026/06/17/the-gender-gap-in-ai/
-Type: representative survey. Sample: 5,119 US adults, February 2026. Key numbers: ever use chatbots, men 50%, women 47% (2024: 39% and 28%); daily use 27% and 20%; expect a positive personal impact 29% and 17%; use for emotional support or advice 8% and 11%. Limits: US; no finance questions. Access: Full. Supports: C2.
+Type: representative survey. Sample: 5,119 US adults, February 2026. Key numbers: ever use chatbots, men 50%, women 47% (2024: 39% and 28%); daily use 27% and 20%; expect a positive personal impact 29% and 17%; use for emotional support or advice 8% and 11%; chatbots help their productivity 35% and 25%; negative personal impact expected 27% and 33%; extremely or very confident using chatbots 22% and 15%; heard a lot about AI 55% and 41% (added 7 December, re-read). Limits: US; no finance questions; no significance tests shown in the text read. Access: Full. Supports: C2.
 
 **S21.** Pew Research Center (2025). How the U.S. public and AI experts view artificial intelligence, section on risks and opportunities. 3 April 2025. https://www.pewresearch.org/internet/2025/04/03/views-of-risks-opportunities-and-regulation-of-ai/
 Type: survey of US adults and of AI experts. Key numbers: more concerned than excited, women 55%, men 46%; expect personal benefit, men 31%, women 18%. On specific worries the page says gender differences among the general public are mostly minimal; the large gaps are among experts. Limits: sample sizes not shown in the section read. Access: Full section. Supports: C2.
@@ -343,7 +404,7 @@ Type: survey of US adults and of AI experts. Key numbers: more concerned than ex
 Type: systematic review. Key number in the summary of the 2026 update: 76 sources, over 300,000 people; adoption 47.8% for men and 39.3% for women; the relative gap has narrowed to about 16% since early 2025. Limits: I could not open the paper itself; study counts differ between versions (16, 18 and 76). Access: Summary only. Supports: C2 as background; no conclusion rests on it alone.
 
 **S23.** Stephany, F., & Duszynski, J. (2026). Women worry, men adopt? Gendered risk perceptions and generative AI adoption. arXiv 2601.03880. https://arxiv.org/abs/2601.03880
-Type: analysis of a representative UK survey. Sample: about 9,172 adults, 2023–2024. Key number: weekly personal use of generative AI, men 20.9%, women 15.5%; concern about AI's social harms predicts women's use more than men's. Limits: preprint; correlational. Access: Full. Supports: C2.
+Type: analysis of a representative UK survey. Sample: about 9,172 adults, 2023–2024. Key number: weekly personal use of generative AI, men 20.9%, women 15.5%; concern about AI's social harms predicts women's use more than men's; among those worried about AI and mental health the gap is 16.8 pp; among younger adults, higher optimism about AI's social impact goes with women's use 14% to 34% and men's 22% to 38% (added 7 December, re-read). Limits: preprint; correlational. Access: Full. Supports: C2.
 
 **S24.** Yankouskaya, A., Almourad, M. B., Liebherr, M., Al-Beyahi, F., Xu, G., & Ali, R. (2026). Who lets AI take over? Cross-national variation in willingness to delegate socially important roles to artificial intelligence. *AI & Society* 41(6), 6151–6169. https://doi.org/10.1007/s00146-026-02858-5
 Type: cross-national survey. Sample: 30,994 people, 35 countries. Key number: women less willing to delegate in every role, OR 0.55 (doctor) to 0.70 (mental-health adviser); predicted probability for doctor 34.8% versus 49.3%. Limits: no financial role was asked; stated willingness. Access: Full (results section read online). Supports: C2.
@@ -538,6 +599,44 @@ Type: 2×2 mixed experiment, 79 adult investors. Key number: interaction for con
 **S84.** Fehr-Duda, H., de Gennaro, M., & Schubert, R. (2006). Gender, financial risk, and probability weights. *Theory and Decision* 60, 283–313 (2004 working paper: https://www.econstor.eu/bitstream/10419/171475/1/wp-04-031.pdf)
 Type: incentivised lab experiment. Limits: older lab study. Access: Summary only (search-result abstract; the repository refused my automated access; the second reviewer read the working paper's methods and results).
 
+### K. Motivation: achievement or safety (added 7 December 2026)
+
+**S85.** Gutermuth, D., & Hamstra, M. R. W. (2024). Are there gender differences in promotion–prevention self-regulatory focus? *British Journal of Psychology* 115(2), 306–323 (online 20 November 2023). https://doi.org/10.1111/bjop.12688
+Type: literature review plus secondary analysis of the authors' data and the representative Dutch LISS panel. Key finding: women more prevention-focused, "highly consistent"; promotion gap much smaller and only in European samples. Limits: effect sizes, sample sizes and measures not seen. Access: Abstract only (Europe PMC record; publisher and Ovid full text refused).
+
+**S86.** Schmalbach, B., Zenger, M., Spina, R., Steffens-Guerra, I., Kliem, S., Michaelides, M., & Hinz, A. (2017). Gain +1 or avoid −1: Validation of the German Regulatory Focus Questionnaire (RFQ). *BMC Psychology* 5, 40. https://doi.org/10.1186/s40359-017-0207-y (copy read: https://eprints.chi.ac.uk/id/eprint/3153/1/BMC2017%20Gain%20%2B1%20or%20Avoid%20-1%20-%20Validation%20of%20German%20RFQ.pdf)
+Type: online questionnaire study. Sample: 1,024 adults, 80.2% women, mean age about 29. Key numbers: prevention, women higher, d = 0.29 (0.13 to 0.46); promotion d = 0.02 (−0.18 to 0.15). Limits: women over-represented; online convenience sample; Germany. Access: Full.
+
+**S87.** Schwartz, S. H., & Rubel, T. (2005). Sex differences in value priorities: cross-cultural and multimethod studies. *Journal of Personality and Social Psychology* 89(6), 1010–1028. https://doi.org/10.1037/0022-3514.89.6.1010
+Type: 127 samples, 70 countries, N = 77,528. Key numbers: median d = 0.15, maximum 0.32 (power); men higher on achievement; women higher on security, less consistently; culture explains much more. Limits: per-value d for achievement and security not seen. Access: Abstract and table titles only (Academia page; full PDF needs a login).
+
+**S88.** Borwein, S., Magistro, B., Alvarez, R. M., Bonikowski, B., & Loewen, P. J. (2026). Explaining women's skepticism toward artificial intelligence: the role of risk orientation and risk exposure. *PNAS Nexus* 5(1), pgaf399. https://doi.org/10.1093/pnasnexus/pgaf399
+Type: survey with a preregistered experiment and open-ended answers. Sample: about 3,000 analysed (of 6,056) US and Canadian adults, YouGov, November 2023. Key numbers: risks-outweigh-benefits agreement about 11% higher for women; gap only among risk-averse; at 30% chance of job gains support 2.63 (2.52–2.74) women against 2.98 (2.86–3.10) men, no significant gap at 100%; men higher factual AI knowledge. Limits: opt-in panel; workplace adoption, not a personal assistant; women's more frequent "don't know" may partly be response style (the authors argue it is also real uncertainty). Access: Full (PDF text read).
+
+**S89.** Venkatesh, V., Morris, M. G., & Ackerman, P. L. (2000). A longitudinal field investigation of gender differences in individual technology adoption decision-making processes. *Organizational Behavior and Human Decision Processes* 83(1), 33–60. https://doi.org/10.1006/obhd.2000.2896 (copy read: https://zenodo.org/records/897607/files/article.pdf)
+Type: five-month field study. Sample: 355 workers introduced to new software. Key numbers (Table 3, early intention): attitude β = .59 men, .34 women; subjective norm .10 and .31; perceived behavioural control .02 and .27; differences significant. Limits: old, one setting; attitude was not split into usefulness and risk. Access: Full.
+
+**S90.** Kaplan, A. D., Kessler, T. T., Brill, J. C., & Hancock, P. A. (2023). Trust in artificial intelligence: meta-analytic findings. *Human Factors* 65(2), 337–359 (online 2021). https://doi.org/10.1177/00187208211013988
+Type: meta-analysis, 65 articles. Key number: gender, men trust AI more, d = 0.42 (0.17 to 0.67), k = 3. Limits: only three studies for gender; mixed AI types (chatbots, robots, vehicles). Access: Full.
+
+**S91.** Russo, C., Romano, L., Clemente, D., Iacovone, L., Gladwin, T. E., & Panno, A. (2025). Gender differences in artificial intelligence: the role of artificial intelligence anxiety. *Frontiers in Psychology* 16, 1559457. https://doi.org/10.3389/fpsyg.2025.1559457
+Type: online questionnaire. Sample: 335 adults, 52.2% women, mean age 30, mostly Italian. Key numbers (Table 3, men against women): AI anxiety 3.52 and 4.00; positive attitudes 3.40 and 2.97; use 4.37 and 3.21; perceived knowledge 4.17 and 2.99; d values in 2.1B are my calculation. Limits: cross-sectional, convenience sample. Access: Full.
+
+**S92.** Santini, F. de O., Jafar, S. H., Ladeira, W. J., & Rasul, T. (2025). Drivers of robo-advisors adoption in financial services: a meta-analytical study. *International Journal of Bank Marketing* 44(3), 439–453. https://doi.org/10.1108/IJBM-05-2025-0350
+Type: meta-analysis, 41 studies, 17,558 respondents, 20+ countries. Key findings: women perceive greater usefulness of robo-advisers; suggests more algorithmic trust among women; perceived risk and financial literacy not significant. Limits: no coefficients seen. Access: Abstract only.
+
+**S93.** Singh, S., & Kumar, A. (2024). Investing in the future: an integrated model for analysing user attitudes towards robo-advisory services with AI integration. *Vilakshan – XIMB Journal of Management* 22(1), 158–175. https://doi.org/10.1108/XJM-03-2024-0046
+Type: survey, structural model. Sample: 454 Indian fintech users and investors, 72.6% men, mostly students, 2022. Key finding: gender "partly supports" the model; perceived risk, ease of use and social influence shaped attitude more for men. Limits: student-heavy; the group coefficients came from a page-reading tool's summary of the part I could not read, so they are not quoted. Access: Partial (open access; about a third read verbatim).
+
+**S94.** Su, R., Rounds, J., & Armstrong, P. I. (2009). Men and things, women and people: a meta-analysis of sex differences in interests. *Psychological Bulletin* 135(6), 859–884. https://doi.org/10.1037/a0017364
+Type: meta-analysis of 47 interest inventories, 503,188 respondents. Key number: things against people, d = 0.93. Limits: vocational interests, not finance or AI; size varies by inventory (0.08 to 0.79 average). Access: Abstract only (Europe PMC).
+
+**S95.** Zhou, R., & Pham, M. T. (2004). Promotion and prevention across mental accounts: how financial products dictate consumers' investment goals. *Journal of Consumer Research* 31(1), 125–135. https://doi.org/10.1086/383429 (abstract read: https://business.columbia.edu/faculty/research/promotion-and-prevention-across-mental-accounts-how-financial-products-dictate)
+Type: four experiments, more than 800 adults. Key finding: evaluating different financial products activates promotion or prevention and changes risk-taking. Limits: no gender analysis seen. Access: Abstract only.
+
+**S96.** Counts, L. (2025). AI's gender gap. *Berkeley Haas Magazine*, Fall 2025. https://newsroom.haas.berkeley.edu/magazine/fall-2025/ais-gender-gap/
+Type: magazine summary of the 2024 version of S22 (18 studies, about 143,000 people). Key points: women about 20% less likely to use generative AI; lower familiarity and confidence; more likely to view AI use as cheating and to worry about professional penalty. Limits: secondary; no confidence intervals. Access: Full article.
+
 ### How the extension was searched
 
 About 55 web searches over both rounds, plus lookups in Europe PMC, Semantic Scholar, OpenAlex and Crossref and reference following. This is a narrative review, not a systematic one: I kept no date-stamped query log or screening list, so the families below are reconstructed.
@@ -547,6 +646,7 @@ About 55 web searches over both rounds, plus lookups in Europe PMC, Semantic Sch
 - **Seen but not used:** Zhang, Ma, Fu et al. (2026), *Personalizing emotion-aware conversational agents?*, *International Journal of Human–Computer Interaction*, https://doi.org/10.1080/10447318.2026.2675404. A search excerpt says men prioritised practical solutions and women emotional engagement. Relevant to manner of communication; the publisher refused access and Crossref has no abstract, so it is **unchecked** and could count against C7.
 - **Not found:** a test of gender-specific agent profiles; a test of anxiety-matched tone with a gender breakdown.
 - **Still partial:** S75, S79, S81, S82 abstract only; S62 abstract and supplement; S84 summary only; S81 effect sizes and moderators; forward-citation search (rate limit).
+- **Motivation round (7 December 2026):** about 15 web searches plus Europe PMC, OpenAlex and Crossref lookups and direct PDF reads. Query families: sex differences in regulatory focus, values (achievement, security), technology acceptance by gender (usefulness, ease, risk), robo-adviser adoption by gender, gender gaps in generative-AI use, trust and anxiety. Not used: student surveys of ChatGPT motives (search excerpts only); a Colombian regulatory-focus study with a null prevention gap (search excerpt only). Blocked or paywalled: full texts of S85 and S87, the Harvard working paper behind S22, the UTAUT papers of Venkatesh and colleagues from 2000 (MIS Quarterly) and 2003, and the UTAUT gender meta-analyses. Abstract only: S85, S87, S92, S94, S95; S93 partial.
 
 ### Checks against the earlier file (`ai-gender-psychology.md`)
 
