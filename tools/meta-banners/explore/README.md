@@ -44,8 +44,12 @@ numbers refer to `intent/meta-banners-catalogue/criteria.md`, not earlier tasks.
 It covers sample validation, all 60 DOM geometries, font ratios, safe zones,
 PNG inventory/dimensions, sheet content/labels, literal text, named overflow
 failure, unchanged production files and the separate instruction commit.
-AC-20 is a separate `gitleaks git --log-opts='main..HEAD' .` scan from the repo
-root. AC-21 is a read-only GitHub check after opening the draft PR.
+AC-20 is a separate `gitleaks git --log-opts='origin/main..HEAD' .` scan from the
+repo root. Git checks use root-relative paths from the repository root and
+`origin/main`, the PR's GitHub base. Refresh it with `git fetch origin main`
+before verification: the local `main` in the primary worktree may be stale
+and must not be moved behind that worktree's back. AC-21 is a read-only GitHub
+check after opening the draft PR.
 
 Defaults: solid colour only; installed Georgia + Arial (M1/M3), Arial alone
 (M2/M4/M5); no images, network fonts, packages or config fields added. The

@@ -9,6 +9,7 @@ import { chromium } from 'playwright';
 import { prepareConfig } from '../generator.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const repository = path.resolve(root, '../..');
 const directory = path.join(root, 'explore');
 const versions = ['M1', 'M2', 'M3', 'M4', 'M5'];
 const formats = [['feed-square',1080,1080], ['feed-portrait',1080,1350], ['stories-reels',1080,1920], ['landscape-wide',1200,628]];
@@ -138,11 +139,11 @@ test('[AC-12] catalogue: four labelled 5-column by 3-row sheets contain the sixt
 });
 
 test('[AC-15] catalogue: instruction rewrite is exactly one documents-only commit', () => {
-  const result=spawnSync('git',['log','--format=%H','main..HEAD','--','tools/meta-banners/README.md','AGENTS.md'],{cwd:root,encoding:'utf8'});
+  const result=spawnSync('git',['log','--format=%H','origin/main..HEAD','--','tools/meta-banners/README.md','AGENTS.md'],{cwd:repository,encoding:'utf8'});
   assert.equal(result.status,0,result.stderr);
   const commits=result.stdout.trim().split('\n').filter(Boolean);
   assert.equal(commits.length,1);
-  const files=spawnSync('git',['diff-tree','--no-commit-id','--name-only','-r',commits[0]],{cwd:root,encoding:'utf8'}).stdout.trim().split('\n');
+  const files=spawnSync('git',['diff-tree','--no-commit-id','--name-only','-r',commits[0]],{cwd:repository,encoding:'utf8'}).stdout.trim().split('\n');
   assert.ok(files.every(f=>['tools/meta-banners/README.md','AGENTS.md'].includes(f)),files.join(', '));
 });
 
@@ -151,8 +152,8 @@ test('[AC-16] catalogue: composing instructions spell out message selection and 
   for (const term of [/optional catalogue/i,/main message/i,/secondary/i,/at most 4/i,/at least 3 times/i,/14%/,/35%/,/6%/]) assert.match(readme,term);
 });
 
-test('[AC-18] [AC-19] catalogue: production renderer and its input contract stay byte-identical to main', () => {
-  const result=spawnSync('git',['diff','main','--','tools/meta-banners/generator.js','tools/meta-banners/generate.js','tools/meta-banners/sizes.json','tools/meta-banners/samples/config.json'],{cwd:root,encoding:'utf8'});
+test('[AC-18] [AC-19] catalogue: production renderer and its input contract stay byte-identical to GitHub main', () => {
+  const result=spawnSync('git',['diff','origin/main','--','tools/meta-banners/generator.js','tools/meta-banners/generate.js','tools/meta-banners/sizes.json','tools/meta-banners/samples/config.json'],{cwd:repository,encoding:'utf8'});
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stdout,'');
 });
