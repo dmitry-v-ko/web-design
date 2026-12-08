@@ -1,6 +1,6 @@
 # Finance assistant: one onboarding or male and female versions? One assistant or two gender profiles?
 
-Date: 2026-12-03; motivation section and onboarding answer added 2026-12-07. Status: the onboarding material (first block of Level 1, section 2.10, sources S99–S110) answers an independent critic report ([onboarding review](finance-assistant-gender-onboarding-review.md)); decisions are in [finance-assistant-gender-pyramid-fixes-4.md](finance-assistant-gender-pyramid-fixes-4.md), and it has not been re-reviewed; the motivation material (Level 1 block, section 2.1B, sources S85–S98) was reviewed once ([review 3](finance-assistant-gender-pyramid-review-3.md)) and revised; decisions are in [finance-assistant-gender-pyramid-fixes-3.md](finance-assistant-gender-pyramid-fixes-3.md), and the revision has not been re-reviewed; the rest was reviewed twice ([review 1](finance-assistant-gender-pyramid-review.md), [review 2](finance-assistant-gender-pyramid-review-2.md)). Decisions on review 2, with what stays unverified, are in [finance-assistant-gender-pyramid-fixes-2.md](finance-assistant-gender-pyramid-fixes-2.md); the revised text has not been re-reviewed. Earlier versions: [v1](finance-assistant-gender-pyramid-v1.md), [v2](finance-assistant-gender-pyramid-v2.md), [v3](finance-assistant-gender-pyramid-v3.md) (before the motivation section), [v4](finance-assistant-gender-pyramid-v4.md) (before the onboarding answer). Russian summary: [finance-assistant-gender-summary-ru.md](finance-assistant-gender-summary-ru.md).
+Date: 2026-12-03; motivation section and onboarding answer added 2026-12-07. Status: the onboarding material (first block of Level 1, section 2.10, sources S99–S110) answers an independent critic report ([onboarding review](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-onboarding-review.md)); decisions are in [finance-assistant-gender-pyramid-fixes-4.md](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-pyramid-fixes-4.md), and it has not been re-reviewed; the motivation material (Level 1 block, section 2.1B, sources S85–S98) was reviewed once ([review 3](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-pyramid-review-3.md)) and revised; decisions are in [finance-assistant-gender-pyramid-fixes-3.md](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-pyramid-fixes-3.md), and the revision has not been re-reviewed; the rest was reviewed twice ([review 1](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-pyramid-review.md), [review 2](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-pyramid-review-2.md)). Decisions on review 2, with what stays unverified, are in [finance-assistant-gender-pyramid-fixes-2.md](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-pyramid-fixes-2.md); the revised text has not been re-reviewed. Earlier versions: [v1](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-pyramid-v1.md), [v2](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-pyramid-v2.md), [v3](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-pyramid-v3.md) (before the motivation section), [v4](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-pyramid-v4.md) (before the onboarding answer). Russian summary: [finance-assistant-gender-summary-ru.md](finance-assistant-gender-summary-ru.md).
 
 Main question from the owner (7 December 2026): should the AI agent have a male and a female version of onboarding?
 
@@ -64,7 +64,7 @@ Confidence is "medium", not "high", because **no study tested male and female on
 
 **What would change the answer:** a test in your market where a gender-split or gender-labelled onboarding improves understanding, suitable decisions and retention over the single one, without making either sex worse off.
 
-Details: section 2.10. Decisions on the critic's report: [finance-assistant-gender-pyramid-fixes-4.md](finance-assistant-gender-pyramid-fixes-4.md).
+Details: section 2.10. Decisions on the critic's report: [finance-assistant-gender-pyramid-fixes-4.md](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-pyramid-fixes-4.md).
 
 ### The wider question: profiles for tone, manner and instruments
 
@@ -773,8 +773,8 @@ About 55 web searches over both rounds, plus lookups in Europe PMC, Semantic Sch
 - **Not found:** a test of gender-specific agent profiles; a test of anxiety-matched tone with a gender breakdown.
 - **Still partial:** S75, S79, S81, S82 abstract only; S62 abstract and supplement; S84 summary only; S81 effect sizes and moderators; forward-citation search (rate limit).
 - **Motivation round (7 December 2026):** about 15 web searches plus Europe PMC, OpenAlex and Crossref lookups and direct PDF reads. Query families: sex differences in regulatory focus, values (achievement, security), technology acceptance by gender (usefulness, ease, risk), robo-adviser adoption by gender, gender gaps in generative-AI use, trust and anxiety. Not used: a Colombian regulatory-focus study with a null prevention gap (search excerpt only). Blocked or paywalled: full texts of S85 and S87 (review 3 read S87's table), the Harvard working paper behind S22 (review 3 read an 18-study version), the UTAUT papers of Venkatesh and colleagues from 2000 (MIS Quarterly) and 2003, and the UTAUT gender meta-analyses. Abstract only: S85, S87, S92, S94, S95; S93 partial.
-- **Onboarding round (7 December 2026):** about 10 web searches plus OpenAlex, Crossref and Europe PMC lookups and direct PDF reads. Query families: gender-targeted or gender-split onboarding experiments; GenderMag studies (including any in finance); identity-labelled products; tailoring against segmentation; regulatory fit; asking gender and stereotype threat; matching agent and user gender; gender-targeted fintech. Not found: any test of male and female onboarding versions, or a GenderMag study of a finance or banking app. Seen but not used: Zogaj et al. (2023, *Journal of Business Research*, chatbot gender matching; no abstract retrieved), a GenderMag case study of a digital-ID app (search excerpt only), vendor onboarding case studies (not peer-reviewed), news about women-focused robo-advisers closing (anecdote, as S50). Blocked: the S107 full text (publisher and repository bot checks; not bypassed). Decisions: [finance-assistant-gender-pyramid-fixes-4.md](finance-assistant-gender-pyramid-fixes-4.md).
-- **Review 3 round (7 December 2026):** checked every review-3 finding in its source; added S97 and S98; full decisions in [finance-assistant-gender-pyramid-fixes-3.md](finance-assistant-gender-pyramid-fixes-3.md). Figure values of S88 (4.87 against 4.38; 3.40 against 3.53) and S87's per-value d come from review 3; I could not extract them myself.
+- **Onboarding round (7 December 2026):** about 10 web searches plus OpenAlex, Crossref and Europe PMC lookups and direct PDF reads. Query families: gender-targeted or gender-split onboarding experiments; GenderMag studies (including any in finance); identity-labelled products; tailoring against segmentation; regulatory fit; asking gender and stereotype threat; matching agent and user gender; gender-targeted fintech. Not found: any test of male and female onboarding versions, or a GenderMag study of a finance or banking app. Seen but not used: Zogaj et al. (2023, *Journal of Business Research*, chatbot gender matching; no abstract retrieved), a GenderMag case study of a digital-ID app (search excerpt only), vendor onboarding case studies (not peer-reviewed), news about women-focused robo-advisers closing (anecdote, as S50). Blocked: the S107 full text (publisher and repository bot checks; not bypassed). Decisions: [finance-assistant-gender-pyramid-fixes-4.md](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-pyramid-fixes-4.md).
+- **Review 3 round (7 December 2026):** checked every review-3 finding in its source; added S97 and S98; full decisions in [finance-assistant-gender-pyramid-fixes-3.md](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-pyramid-fixes-3.md). Figure values of S88 (4.87 against 4.38; 3.40 against 3.53) and S87's per-value d come from review 3; I could not extract them myself.
 
 ### Checks against the earlier file (`ai-gender-psychology.md`)
 
@@ -785,3 +785,44 @@ That file was built from search snippets. Where I opened the source, I use the s
 - Pew 2025: among the general public, gender differences on specific AI worries are mostly minimal; the large gaps are among experts [S21].
 - Not used, because I could not confirm the gender finding in the source: Noh, Rim and Kim (SAGE Open 2026; the abstract has no gender result and the full text was blocked); the "opposite-gender voice" result of the MIT and OpenAI study (not found in the paper's text search); arXiv 2505.02151 (its abstract is about model overconfidence, not a gender gap).
 - Not opened and not used: a 2026 Credit One Bank poll on sharing financial data with AI (access denied), the UNESCO report "I'd blush if I could" (access blocked), and the OECD/INFE 2023 financial literacy survey (access blocked).
+
+### Sources cited only in the removed review files
+
+The interim reviews were removed from this folder on 2026-12-08; they remain in git history at commit `8702a03`. These external links appeared only in them, so they are kept here. Each group names the review that cited them.
+
+- [finance-assistant-gender-pyramid-review.md](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-pyramid-review.md):
+  - <https://www.researchgate.net/profile/James-Byrnes-2/publication/271767506_Gender_differences_in_risk_taking_A_meta-analysis/links/56e9904208ae95bddc29f1a6/Gender-differences-in-risk-taking-A-meta-analysis.pdf>
+  - <https://www.mdpi.com/2674-1032/5/2/54>
+  - <https://journals.sagepub.com/doi/10.1177/23780231241267131>
+  - <https://link.springer.com/content/pdf/10.1007/s00779-024-01830-8.pdf>
+  - <https://pubmed.ncbi.nlm.nih.gov/25581005/>
+  - <https://www.sas.rochester.edu/psy/people/faculty/reis_harry/assets/pdf/CarothersReis_2012.pdf>
+  - <https://pure.rug.nl/ws/portalfiles/portal/1422560989/bucher-koenen-et-al-2024-fearless-woman-financial-literacy-confidence-and-stock-market-participation.pdf>
+  - <https://www.emerald.com/insight/content/doi/10.1108/APJML-09-2023-0939/full/html>
+
+- [finance-assistant-gender-pyramid-review-2.md](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-pyramid-review-2.md):
+  - <https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11457025/fullTextXML>
+  - <https://link.springer.com/article/10.1007/s10834-020-09678-9>
+  - <https://onlinelibrary.wiley.com/doi/10.1111/add.15449>
+  - <https://journals.sagepub.com/doi/10.1207/S15327957PSPR0601_1>
+  - <https://www.emerald.com/ijbm/article-abstract/43/6/1231/1263446/Gendered-AI-in-banking-services-the-influence-of?redirectedFrom=fulltext>
+  - <https://www.cambridge.org/core/services/aop-cambridge-core/content/view/3386EA020D940A2805EA3785662E7832/S1930297500000346a.pdf/gender_differences_in_risk_assessment_why_do_women_take_fewer_risksthan_men.pdf>
+
+- [finance-assistant-gender-pyramid-review-3.md](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-pyramid-review-3.md):
+  - <https://link.springer.com/article/10.1186/s40359-017-0207-y>
+  - <https://link.springer.com/article/10.1007/s10639-025-13650-1>
+  - <https://knowledge.uchicago.edu/record/14367/files/humlum-vestergaard-2024-the-unequal-adoption-of-chatgpt-exacerbates-existing-inequalities-among-workers.pdf>
+  - <https://www.hbs.edu/ris/Publication%20Files/GenderGapsGenerativeAI%20%285%29_9a0023d1-eb7a-4466-b6d1-bc27fb11e1ad.pdf>
+  - <https://arxiv.org/pdf/2601.03880v2>
+  - <https://www.emerald.com/ijbm/article/44/3/439/1303269/Drivers-of-robo-advisors-adoption-in-financial>
+  - <https://citeseerx.ist.psu.edu/document?doi=06c26dfe7714ce7ebc86ab0fc36f46a629d455b7&repid=rep1&type=pdf>
+  - <https://journals.sagepub.com/doi/10.1177/00187208211013988>
+  - <https://citeseerx.ist.psu.edu/document?doi=01998624d822c9609c906959a30bcd0c06fd068f&repid=rep1&type=pdf>
+  - <https://pubmed.ncbi.nlm.nih.gov/19883140/>
+  - <https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1559457/full>
+  - <https://revistas.usantotomas.edu.co/index.php/diversitas/article/view/2834>
+
+- [finance-assistant-gender-onboarding-review.md](https://github.com/dmitry-v-ko/web-design/blob/8702a03/docs/research/finance-assistant-gender-onboarding-review.md):
+  - <https://pubmed.ncbi.nlm.nih.gov/17592961/>
+  - <https://eprints.lancs.ac.uk/id/eprint/67664>
+  - <https://ideas.repec.org/a/eee/jeborg/v192y2021icp405-416.html>
