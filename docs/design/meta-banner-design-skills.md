@@ -128,3 +128,32 @@ Each starts from a different question, so the 5 versions should differ in
 message, element set, composition and scale, not just in colour or font.
 Expected overlap: all five end with few elements because of the shared rules;
 judge them on hierarchy and typography, as the owner asked.
+
+## 4. Renders
+
+The exploration is in [`tools/meta-banners/explore/`](../../tools/meta-banners/explore/README.md).
+[`versions.json`](../../tools/meta-banners/explore/versions.json) maps M1–M5 one
+to one to the picks above, with source locations and layout module paths.
+[`decisions.md`](../../tools/meta-banners/explore/decisions.md) records the
+before/after beliefs, all nine subtraction decisions per ad, Design Reads,
+AIDA roles, and the grid/type-scale choices.
+
+Three full-catalogue inputs live in `tools/meta-banners/explore/samples/`:
+`ceramics.json`, `lighting.json`, `retreat.json`. Each has brand plus all eight
+blocks. The modules choose three elements (M1/M2/M3/M5) or four (M4).
+
+All 60 full-size PNGs are committed under `tools/meta-banners/explore/out/`,
+named `<M1–M5>-<ceramics|lighting|retreat>-<format>.png`. Formats are
+`feed-square`, `feed-portrait`, `stories-reels`, `landscape-wide`.
+
+Comparison sheets (rows = products; columns = methods):
+
+- [Square](../../tools/meta-banners/explore/out/compare-feed-square.png)
+- [Portrait](../../tools/meta-banners/explore/out/compare-feed-portrait.png)
+- [Stories / Reels](../../tools/meta-banners/explore/out/compare-stories-reels.png)
+- [Landscape](../../tools/meta-banners/explore/out/compare-landscape-wide.png)
+
+Rebuild with `node explore/render.js` then `node explore/sheets.js` from
+`tools/meta-banners`. `npm test` checks all sixty layouts and the artifact
+inventory. The main generator and its input format are unchanged; the owner
+still selects the final layout before any production integration.

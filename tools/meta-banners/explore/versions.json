@@ -1,0 +1,27 @@
+{
+  "M1": {
+    "skill": "Belief shift (message first)",
+    "source": "GxG Agents Mastra v2/ai/skills/belief-shift/SKILL.md",
+    "module": "layouts/m1.js"
+  },
+  "M2": {
+    "skill": "Subtraction: keep, remove, merge, disclose",
+    "source": "GxG Agents Mastra v2/ai/skills/operator-ui-redesign/SKILL.md#steps-2-3",
+    "module": "layouts/m2.js"
+  },
+  "M3": {
+    "skill": "Design Read and dials (register calibration)",
+    "source": ".agents/skills/design-taste-frontend/SKILL.md#0-brief-inference-read-the-room-before-anything-else",
+    "module": "layouts/m3.js"
+  },
+  "M4": {
+    "skill": "AIDA reading path",
+    "source": ".agents/skills/gpt-taste/SKILL.md#2-aida-structure--spacing",
+    "module": "layouts/m4.js"
+  },
+  "M5": {
+    "skill": "Swiss typographic grid and modular scale (not yet a skill in our repos)",
+    "source": "Josef Müller-Brockmann, Grid Systems; docs/design/meta-banner-design-skills.md#M5",
+    "module": "layouts/m5.js"
+  }
+}
