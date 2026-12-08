@@ -8,6 +8,13 @@ const object = value => value !== null && typeof value === 'object' && !Array.is
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 const error = (field, message) => { throw new Error(`${field}: ${message}`); };
 
+export const tokens = {
+  unit: 1 / 80,
+  spacing: [1, 2, 4, 8],
+  type: [1.5, 2, 3, 8, 12],
+  grid: { columns: 6, gutter: 2 }
+};
+
 async function cssValue(page, property, value) {
   if (typeof value !== 'string' || /[;{}<>]|\b(?:var|env|url)\s*\(|^(?:inherit|initial|unset|revert|currentcolor)$/i.test(value.trim())) return false;
   return page.evaluate(({ property, value }) => CSS.supports(property, value), { property, value });
@@ -63,6 +70,11 @@ export function buildHtml(config, size) {
   const inset = side => Math.max(edge, (zone[side] ?? 0) * (['top', 'bottom'].includes(side) ? size.height : size.width));
   const color = config.colors?.text ?? '#ffffff';
   const font = config.fonts?.text ?? 'Arial, sans-serif';
+  const composition = size.width > size.height ? 'landscape' : size.id === 'feed-portrait' ? 'portrait' : 'square';
+  const u = Math.max(12, Math.min(size.width, size.height) * tokens.unit);
+  const step = n => `calc(var(--u) * ${n})`;
+  const [micro, body, support, display, impact] = tokens.type.map(step);
+  const [small, gap] = tokens.spacing.map(step);
   const text = blocks.filter(name => Object.hasOwn(config.text, name)).map(name => {
     const styles = `color:${config.colors?.[name] ?? (name === 'highlight' ? config.colors?.accent ?? color : color)};font-family:${config.fonts?.[name] ?? font}`;
     return `<div data-block="${name}" style="${escape(styles)}">${escape(config.text[name])}</div>`;
@@ -72,21 +84,34 @@ export function buildHtml(config, size) {
 <title>${escape(config.name ?? 'Meta banner')}</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%}
 body{background:#fff}#background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-main{position:absolute;display:flex;align-items:center}
-#content{width:100%;display:flex;flex-direction:column;gap:.42em;line-height:1.25}
-[data-block],.brand{white-space:pre-wrap;overflow-wrap:anywhere;flex:none;max-width:100%;margin:0}
-.brand{font-size:.7em;font-weight:bold;letter-spacing:.08em;margin-bottom:.6em}
-[data-block="header"]{font-size:2.8em;font-weight:800;line-height:1.2;letter-spacing:-.035em}
-[data-block="subheader"]{font-size:1.35em;font-weight:600}
-[data-block="highlight"]{font-size:1.8em;font-weight:800}
-[data-block="badge"]{font-size:.72em;font-weight:700;letter-spacing:.08em}
-[data-block="cta-text"]{font-size:1.05em;font-weight:700}
-[data-block="caption"]{font-size:.85em}
-[data-block="disclaimer"]{font-size:.7em;line-height:1.25}
+main{position:absolute}
+#content{width:100%;height:100%;display:grid;grid-template-columns:repeat(${tokens.grid.columns},minmax(0,1fr));grid-template-rows:auto minmax(min-content,1fr) auto auto auto auto;gap:${gap} ${step(tokens.grid.gutter)};line-height:1.25}
+[data-block],.brand{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;margin:0;font-size:${body}}
+.brand{grid-area:1 / 1 / 2 / 4;font-size:${micro};font-weight:700;letter-spacing:.08em}
+[data-block="badge"]{grid-area:1 / 4 / 2 / 7;font-size:${micro};font-weight:700;letter-spacing:.08em;text-align:right}
+[data-block="header"]{grid-area:2 / 1 / 3 / 7;display:flex;align-items:center;font-size:${impact};font-weight:800;line-height:1.02;letter-spacing:-.045em}
+[data-block="subheader"]{grid-area:3 / 1 / 4 / 4;font-size:${support};font-weight:600;line-height:1.15}
+[data-block="body"]{grid-area:3 / 4 / 4 / 7}
+[data-block="highlight"]{grid-area:4 / 1 / 5 / 7;font-size:${support};font-weight:700}
+[data-block="cta-text"]{grid-area:5 / 1 / 6 / 4;font-size:${body};font-weight:700;border:1px solid currentColor;border-radius:999px;padding:${small};display:flex;align-items:center;justify-content:center;text-align:center}
+[data-block="caption"]{grid-area:5 / 4 / 6 / 7;display:flex;align-items:center;font-size:${micro}}
+[data-block="disclaimer"]{grid-area:6 / 1 / 7 / 7;font-size:${micro}}
+.portrait#content{grid-template-rows:auto minmax(min-content,1fr) auto auto auto auto auto}
+.portrait [data-block="subheader"]{grid-area:3 / 1 / 4 / 7}
+.portrait [data-block="body"]{grid-area:4 / 1 / 5 / 7}
+.portrait [data-block="highlight"]{grid-area:5 / 1 / 6 / 7}
+.portrait [data-block="cta-text"]{grid-area:6 / 1 / 7 / 4}
+.portrait [data-block="caption"]{grid-area:6 / 4 / 7 / 7}
+.portrait [data-block="disclaimer"]{grid-area:7 / 1 / 8 / 7}
+.landscape [data-block="header"]{grid-area:2 / 1 / 5 / 4;font-size:${display}}
+.landscape [data-block="subheader"]{grid-area:2 / 4 / 3 / 7;display:flex;align-items:end}
+.landscape [data-block="body"]{grid-area:3 / 4 / 4 / 7}
+.landscape [data-block="cta-text"]{grid-area:4 / 4 / 5 / 7}
+.landscape [data-block="highlight"]{grid-area:5 / 1 / 6 / 4}
 </style></head><body style="background-color:${escape(config.background.color ?? '#fff')}">
 ${config.background.src ? `<img id="background" alt="" src="${config.background.src}">` : ''}
 <main style="top:${inset('top')}px;bottom:${inset('bottom')}px;left:${inset('left')}px;right:${inset('right')}px;color:${escape(color)};font-family:${escape(font)}">
-<div id="content" style="font-size:${Math.min(size.width, size.height) * .034}px">${config.brand ? `<div class="brand">${escape(config.brand)}</div>` : ''}${text}</div>
+<div id="content" class="${composition}" style="--u:${u}px">${config.brand ? `<div class="brand">${escape(config.brand)}</div>` : ''}${text}</div>
 </main></body></html>`;
 }
 
@@ -97,11 +122,18 @@ export async function renderPage(page, config, size) {
     await document.fonts.ready;
     await Promise.all([...document.images].map(img => img.decode()));
     const area = document.querySelector('main'), content = document.querySelector('#content');
-    const initial = parseFloat(content.style.fontSize);
-    const fits = () => content.getBoundingClientRect().height <= area.getBoundingClientRect().height &&
-      [...content.children].every(n => n.scrollWidth <= n.clientWidth && n.scrollHeight <= n.clientHeight);
+    const initial = parseFloat(content.style.getPropertyValue('--u'));
+    const fits = () => {
+      const bounds = area.getBoundingClientRect();
+      return [...content.children].every(n => {
+        const r = n.getBoundingClientRect();
+        return r.left >= bounds.left - .05 && r.right <= bounds.right + .05 &&
+          r.top >= bounds.top - .05 && r.bottom <= bounds.bottom + .05 &&
+          n.scrollWidth <= n.clientWidth && n.scrollHeight <= n.clientHeight;
+      });
+    };
     let current = initial;
-    while (!fits() && current > 10) { current = Math.max(10, current * .95); content.style.fontSize = `${current}px`; }
+    while (!fits() && current > 3) { current = Math.max(3, current * .95); content.style.setProperty('--u', `${current}px`); }
     if (!fits()) throw new Error('text: слишком много текста для этого формата; сократите текст');
   });
 }

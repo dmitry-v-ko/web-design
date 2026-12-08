@@ -48,6 +48,12 @@ node tools/meta-banners/generate.js tools/meta-banners/samples/config.json
 
 `colors.text` задаёт общий цвет, `colors.accent` — цвет `highlight`; ключи восьми блоков задают индивидуальный цвет. `fonts.text` — общее семейство; ключи блоков переопределяют его. По умолчанию белый текст и Arial/sans-serif. Шрифты должны быть установлены на машине: загрузки из сети нет, при отсутствии семейства Chromium использует fallback. Подбирайте контраст цвета текста и своего фона.
 
+## Layout tokens and composition
+
+`generator.js` exports one `tokens` object for every format: `unit = 1/80`, `spacing = [1, 2, 4, 8]`, `type = [1.5, 2, 3, 8, 12]`, `grid = { columns: 6, gutter: 2 }`. The initial unit is `u = max(12, min(width, height) / 80)` px, exposed as `--u` on `#content`. Six equal columns span the usable area; gutters and row gaps are `2u`, CTA padding is `1u`. Type sizes are `1.5u` for brand, badge, caption and disclaimer; `2u` for body and CTA; `3u` for subheader and highlight; `12u` for square/vertical headlines and `8u` for landscape headlines. Headline leading is 1.02 and tracking −0.045em. At the sample sizes, `u` is 13.5 px in square/vertical formats and 12 px in landscape: headlines are 162/96 px and disclaimers 20.25/18 px.
+
+Brand and badge share the top rail; the disclaimer anchors the bottom. Square and safe-zone stories use a full-width headline and paired support/action rows. Portrait gives the supporting copy its own full-width rows. Landscape puts the headline and highlight in the left three columns, with supporting copy and the outlined CTA pill in the right three. Flexible headline rows carry the negative space; grid cells stretch to their row boundaries, so box bounds include that deliberate space. All text stays left-aligned except the right-aligned badge and centered CTA. The pill uses the configured text colour for its outline, preserving colour overrides on any user background.
+
 ## Имена текстовых блоков
 
 Имена взяты из разделов «Стили внутри креатива» и 04 локального `meta-ad-style-playbook.html`. Принимается только точное написание lowercase-kebab; `Header` и `Header / Display` отклоняются. Каждый блок имеет `data-block="имя"`.
@@ -85,13 +91,25 @@ node tools/meta-banners/generate.js tools/meta-banners/samples/config.json
 
 Дополнительный первичный источник: [Meta Business Help — About text overlays and safe zones](https://www.facebook.com/business/help/980593475366490?id=1240182842783684), на который ссылается Ads Guide Reels. **Ограничение проверки ссылок:** Help Center и часть общих www.facebook.com URL при автоматическом открытии возвращали login/temporary block; их содержимое не удалось независимо прочитать. Числа выше проверены по открывшимся официальным страницам Ads Guide на поддомене business-auth.facebook.com, а не по сторонним пересказам. Для проверки Help Center может понадобиться вход в Meta.
 
-У остальных форматов технический отступ 5.5% меньшей стороны — решение этого генератора, не официальная safe zone Meta. Для длинного текста размер шрифта и интервалы уменьшаются вместе, слова переносятся, текст не обрезается. Если он всё равно не помещается, команда требует сократить текст. Длинные дисклеймеры могут стать мелкими: проверяйте читаемость готового PNG.
+У остальных форматов технический отступ 5.5% меньшей стороны — решение этого генератора, не официальная safe zone Meta. Для длинного текста размер шрифта и интервалы уменьшаются вместе через `--u` (шаг ×0.95, минимум 3 px), сохраняя пропорции токенов; слова переносятся, текст не обрезается. Поля холста и safe zone при этом не уменьшаются. Если текст всё равно не помещается, команда требует его сократить до записи любых файлов. Длинные дисклеймеры могут стать мелкими: проверяйте читаемость готового PNG; минимум 18 px гарантирован тестом для исходного sample config, а не для произвольно длинного текста.
 
 ## Проверка и образцы
 
 `npm test` проверяет AC-1–AC-13, AC-15 и AC-16: реальные запуски CLI, PNG/JPEG-заголовки, пиксели, DOM, computed styles, длинный текст, safe zone и сохранность посторонних файлов. Тесты работают в отдельном временном каталоге, не меняют пользовательский `_output`. AC-14 проверяется чтением этого README и открытием источников; ограничение доступа описано выше.
 
 В `samples/` лежит один PNG на каждый размер и единый `config.json`, использованный для всех пяти. Генерация без ИИ, на сплошном фоне. Установленные шрифты могут менять переносы между ОС.
+
+The redesign tests in `test/redesign.test.js` cover its AC-4–AC-14: both documented configs through the CLI, shared tokens, computed type/spacing/grid edges, hierarchy, CTA, composition coverage, all blocks including brand, long copy, safe bounds and atomic rejection of excessive text. The original tests retain their original criterion IDs; only their vertical-stack assertion becomes pairwise non-intersection to allow two columns.
+
+To refresh the committed samples and comparison, run from the repository root:
+
+```sh
+node tools/meta-banners/generate.js tools/meta-banners/samples/config.json
+cp _output/meta-banners/studio-*.png tools/meta-banners/samples/
+node tools/meta-banners/build-compare.js
+```
+
+`samples/compare.png` shows all five formats at native resolution, old (`ab71182`) on the left and new on the right, labelled by size id. The comparison script uses the existing Playwright dependency and requires that Git revision locally. Inspect it at 25% zoom for headline/action hierarchy, rail alignment, and the composition of each ratio; visual preference remains a human review.
 
 [feed]: https://business-auth.facebook.com/business/ads-guide/update/image/facebook-feed
 [feed-range]: https://business-auth.facebook.com/business/ads-guide/update/image/facebook-video-feeds/outcome-engagement/pixel

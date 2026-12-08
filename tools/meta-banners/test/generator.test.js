@@ -148,7 +148,10 @@ async function assertBounds(size) {
     assert.ok(box.bottom <= size.height * (1 - (size.safeZone?.bottom ?? 0)) + .01);
     assert.ok(box.sw <= box.cw); assert.ok(box.sh <= box.ch);
   }
-  for (let i=1; i<boxes.length; i++) assert.ok(boxes[i].y >= boxes[i-1].bottom);
+  for (let i=0; i<boxes.length; i++) for (const other of boxes.slice(i+1)) {
+    const box = boxes[i];
+    assert.ok(box.right <= other.x || other.right <= box.x || box.bottom <= other.y || other.bottom <= box.y);
+  }
 }
 test('[AC-10] all blocks remain inside vertical safe zone', async () => {
   await loadApi(); const size = sizes.find(s => s.ratio === '9:16');
