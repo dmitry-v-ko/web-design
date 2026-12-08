@@ -49,3 +49,5 @@ When a task is requested, prioritize searching for input files within the '_inpu
 Following processing, after results ask me in next message - if the original file should be deleted.
 
 Newly created files place by default in the '_output' folder. Specify a different destination folder if required.
+
+For Meta ad composition, first read [the generator's message-first guide](tools/meta-banners/README.md#composing-an-ad-message-first).

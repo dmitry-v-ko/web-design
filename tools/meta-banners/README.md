@@ -20,6 +20,49 @@ node tools/meta-banners/generate.js tools/meta-banners/samples/config.json
 
 Повторный запуск заменяет только файлы с тем же `name` и `sizeId`, посторонние файлы остаются. Ошибка JSON, текста, фона или переполнение макета завершают команду с ненулевым кодом до записи результата. Ошибка диска во время записи может оставить часть файлов.
 
+## Composing an ad: message first
+
+The eight text blocks plus `brand` are an **optional catalogue**, not a template
+to fill or a layout to reproduce. `samples/config.json` is a complete input
+reference; it is not a recommended ad composition.
+
+Before choosing blocks, write **one main message** and **one secondary message**
+in plain language. The main message is what a viewer should remember at a glance;
+the secondary supplies one proof, useful detail or reason to believe it. Then
+choose only blocks that serve those messages and drop the rest. Omit unused
+keys from the composed JSON. Do not add new fields for this reasoning: put the
+two messages and the keep/drop decisions in the accompanying design note.
+
+Default to **at most 4 visible elements**, counting `brand` as an element.
+Three is often enough. `header` carries the main message; choose one of
+`highlight`, `subheader`, `body` or `caption` for the secondary. Add brand or
+CTA only when it earns its place. Never fill badge, caption, body or disclaimer
+just because the catalogue offers them. Preserve genuinely required legal
+conditions; if they exceed the budget, revisit the composition instead of
+shrinking or hiding them.
+
+The headline must be **at least 3 times the next text size** in the final
+render, preferably more. Use a few clear sizes, refined type pairing, generous
+whitespace and a single focal point. Do not compensate for too much copy with
+decorative containers or near-equal font sizes. Inspect every output at 25%
+for the main message, and at 100% for secondary copy, spacing and clipping.
+For Stories/Reels keep every text and brand box inside **14% top, 35% bottom,
+6% sides** of the canvas (1080×1920: x 64.8–1015.2, y 268.8–1248).
+
+Example decision: main = “I can make something beautiful myself”; secondary =
+“My first ceramic object takes two hours”. Keep header, body and CTA,
+plus the studio brand; omit the five other text blocks. The JSON below shows
+that selection using the existing input format.
+
+The current shared-grid implementation is not the required design. Compare
+the [five method-driven versions](explore/README.md) and their
+[version-to-skill map](explore/versions.json). The final layout will be fixed
+in the generator **after the owner picks a version**. Until then, the unchanged
+production renderer draws supplied blocks literally; it does not choose the
+message, subtract blocks or enforce this composition guidance for the agent.
+In particular, check the 3:1 ratio in landscape: the current all-block grid
+can put a secondary block too close to the headline size.
+
 ## Конфиг
 
 ```json
@@ -30,14 +73,9 @@ node tools/meta-banners/generate.js tools/meta-banners/samples/config.json
   "colors": { "text": "#f4efdf", "accent": "#d8ef9b", "header": "#ffffff" },
   "fonts": { "text": "Arial, sans-serif", "header": "Georgia, serif" },
   "text": {
-    "header": "Время создавать.",
-    "subheader": "Ваша первая чашка из глины.",
-    "body": "Материалы и обжиг включены.",
-    "highlight": "Суббота · 18:00",
-    "badge": "МАСТЕР-КЛАСС",
-    "cta-text": "Выберите свой вечер →",
-    "caption": "Можно без опыта.",
-    "disclaimer": "Учебный пример. Нужна предварительная запись."
+    "header": "Красота своими руками.",
+    "body": "Первая керамика за 2 часа",
+    "cta-text": "Выбрать занятие →"
   }
 }
 ```
@@ -48,11 +86,14 @@ node tools/meta-banners/generate.js tools/meta-banners/samples/config.json
 
 `colors.text` задаёт общий цвет, `colors.accent` — цвет `highlight`; ключи восьми блоков задают индивидуальный цвет. `fonts.text` — общее семейство; ключи блоков переопределяют его. По умолчанию белый текст и Arial/sans-serif. Шрифты должны быть установлены на машине: загрузки из сети нет, при отсутствии семейства Chromium использует fallback. Подбирайте контраст цвета текста и своего фона.
 
-## Layout tokens and composition
+## Current renderer implementation
 
-`generator.js` exports one `tokens` object for every format: `unit = 1/80`, `spacing = [1, 2, 4, 8]`, `type = [1.5, 2, 3, 8, 12]`, `grid = { columns: 6, gutter: 2 }`. The initial unit is `u = max(12, min(width, height) / 80)` px, exposed as `--u` on `#content`. Six equal columns span the usable area; gutters and row gaps are `2u`, CTA padding is `1u`. Type sizes are `1.5u` for brand, badge, caption and disclaimer; `2u` for body and CTA; `3u` for subheader and highlight; `12u` for square/vertical headlines and `8u` for landscape headlines. Headline leading is 1.02 and tracking −0.045em. At the sample sizes, `u` is 13.5 px in square/vertical formats and 12 px in landscape: headlines are 162/96 px and disclaimers 20.25/18 px.
-
-Brand and badge share the top rail; the disclaimer anchors the bottom. Square and safe-zone stories use a full-width headline and paired support/action rows. Portrait gives the supporting copy its own full-width rows. Landscape puts the headline and highlight in the left three columns, with supporting copy and the outlined CTA pill in the right three. Flexible headline rows carry the negative space; grid cells stretch to their row boundaries, so box bounds include that deliberate space. All text stays left-aligned except the right-aligned badge and centered CTA. The pill uses the configured text colour for its outline, preserving colour overrides on any user background.
+`generator.js` exports the current `tokens` object (`unit`, `spacing`, `type`,
+`grid`) and `buildHtml`/`renderPage`. Those implementation details are useful
+for debugging the existing CLI, not instructions to keep every row, rail,
+badge or CTA container. The exploratory layouts are separate modules and use
+the same config validation and format registry. No input keys or production
+layout code change during the owner-pick phase.
 
 ## Имена текстовых блоков
 
